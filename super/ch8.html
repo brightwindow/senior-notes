@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>초전도공학개론 8장 — 에너지 수요와 탄소중립 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>초전도공학개론 8장 — 에너지 수요와 탄소중립 · 통합 해설</h1>
+<div class="intro">왜 초전도 전력기기가 필요한지, 그 배경을 다루는 장. 계산은 거의 없고 <b>비율을 정확히 읽는 것</b>이 전부다. 2026 기말 <b>3번(13.8%와 42.6%)</b>이 8쪽과 10쪽에서, 2023 중간 4번(탄소중립)이 여기서 나왔다.</div><div class="key"><b>시간이 없으면</b> <b>8쪽과 10쪽(13.8% vs 42.6%)</b> → 15쪽(direct와 substitution) → 부록의 기말 3번 풀이 → 24~25쪽(SMR) → 나머지는 읽고 넘기기.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">8.1 에너지 수요</b><a href="#s1">1~4쪽 · Energy Demand: Data Centers and EVs</a><a href="#s6">5~6쪽 · Energy and Its Units</a><a href="#s7">7쪽 · World Energy Consumption</a><b class="pt">8.2 비중 읽기 (기말 3번)</b><a href="#s8">8쪽 · Primary Energy: 13.8% Low-Carbon</a><a href="#s9">9~11쪽 · Electricity: 42.6% Low-Carbon</a><a href="#s12">12~14쪽 · Decarbonizing? Nuclear Accidents, Plateau</a><a href="#s15">15쪽 · Primary Energy: Direct vs. Substituted</a><b class="pt">8.3 기후와 원자력</b><a href="#s16">16~18쪽 · CO₂, Climate Crisis</a><a href="#s19">19~22쪽 · Not Yet Peaked, Not Quickly Enough</a><a href="#s23">23~25쪽 · 7 SEED, SMR</a><a href="#s26">26~28쪽 · Grid, Nuclear Waste, Naju</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — 저탄소 비중 · 2026 기말 3번</a><a href="#e4" class=apx>기출 — 탄소중립 · 2023 중간 4번 A (서술)</a><a href="#e2" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="s1">1~4쪽<small>Energy Demand: Data Centers and EVs</small></h2>
+<div class="row"><div class="orig">전세계 에너지·전기 소비 증가. 데이터센터 전력: 2022년 460 TWh → 2026년 1,000 TWh 전망(IEA, Electricity 2024). 전기차: 2021년 55 TWh → 2040년 3,000 TWh 예상. 고성장 → 변압기·구리 조달 부담 → 설비 확충·계통연계 지연</div><div class="exp">전기를 쓸 곳은 빨리 느는데 <b>전선과 변압기를 늘리는 속도가 못 따라간다</b>. 좁은 곳에 많은 전기를 보내는 초전도 케이블이 여기서 나온다.</div></div>
+<div class="sol"><div class="solh">왜 전기 수요가 느나 (셋)</div>① AI·클라우드 데이터센터 ② 반도체 공정 ③ 전기차 충전</div>
+<div class="only"><b>필기·자료 바로잡기</b> 4쪽 본문에는 2022년 데이터센터 소비가 <b>260 TWh</b>(전세계의 2.1%)로, 같은 쪽 그림 설명에는 <b>460 TWh</b>로 적혀 있다. 출처로 든 IEA 보고서의 값은 460 TWh다. 전세계 전력 소비를 약 27,000 TWh로 보면 460은 1.7%, 260은 1.0%라 2.1%와는 둘 다 딱 맞지 않는다. 9장 30쪽의 값(2025년 약 485 TWh, 1.5%)과도 460 쪽이 이어진다.</div>
+<h2 id="s6">5~6쪽<small>Energy and Its Units</small></h2>
+<div class="row"><div class="orig">에너지: 일을 할 수 있는 능력. SI 단위 J. 1 kcal = 4.184 kJ, Wh, BTU, 1 eV = 1.6022×10<sup>−19</sup> J. 운동·위치·전기·화학 에너지</div><div class="exp">모양은 바뀌어도 양은 보존된다.</div></div>
+<div class="note"><b>필기</b> "일을 할 수 있는 능력", kcal의 값(4.184 kJ)에 표시.</div>
+<div class="tw"><table><tr><th>단위</th><th>J로</th><th>쓰는 곳</th></tr><tr><td>1 Wh</td><td>3,600 J</td><td>전기요금은 kWh = 3.6 MJ</td></tr><tr><td>1 kcal</td><td>4,184 J</td><td>음식</td></tr><tr><td>1 eV</td><td>1.602×10⁻¹⁹ J</td><td>원자, 핵반응(9장)</td></tr><tr><td>1 TWh</td><td>3.6×10¹⁵ J</td><td>나라 단위 전력량</td></tr></table></div>
+<div class="key"><b>정리</b> kW는 <b>빠르기</b>(전력), kWh는 <b>양</b>(에너지). 수도꼭지의 세기와 받은 물의 양.</div>
+<h2 id="s7">7쪽<small>World Energy Consumption</small></h2>
+<div class="row"><div class="orig">How much energy does the world consume? 1973, 1979 oil crisis; Great Recession; Great Lockdown</div><div class="exp">꾸준히 늘다가 <b>큰 사건 때만</b> 잠깐 줄었다.</div></div>
+<div class="note"><b>필기</b> 1973·1979 "석유파동", Great Recession "대공황", Great Lockdown "COVID".</div>
+<div class="only"><b>필기·자료 바로잡기</b> Great <b>Recession</b>은 2008~2009년 <b>세계 금융위기</b>다. 대공황은 Great <b>Depression</b>(1929~)이고, 그래프는 1965년쯤부터라 대공황이 나올 수 없다.</div>
+<h2 id="s8">8쪽<small>Primary Energy: 13.8% Low-Carbon</small></h2>
+<div class="row"><div class="orig">13.8% of total energy supply from low-carbon sources (2025). Fossil fuels: oil, coal, gas. Low-carbon: nuclear, hydropower, wind, solar, biofuels, other renewables. Renewable: hydropower, wind, solar, biofuels, other renewables</div><div class="exp"><b>전체 에너지</b>를 분모로 한 비중. 자동차 기름, 난방 가스, 공장 열까지 모두 들어간다.</div></div>
+<div class="note"><b>필기</b> 작년 자료 값으로 화석 84%, 저탄소 16%(2019). 재생에너지에서 "nuclear fission"이 지워져 있다.</div>
+<div class="tw"><table><tr><th>묶음</th><th>들어가는 것</th></tr><tr><td>화석연료</td><td>석유, 석탄, 가스</td></tr><tr><td>저탄소(low-carbon)</td><td><b>원자력</b> + 재생에너지</td></tr><tr><td>재생(renewable)</td><td>수력, 풍력, 태양광, 바이오, 기타 (<b>원자력 제외</b>)</td></tr></table></div>
+<div class="only"><b>필기·자료 바로잡기</b> 2026 강의자료 8쪽은 재생에너지 목록에 nuclear fission(원자력)을 넣어 두었는데, 우라늄은 캐서 쓰면 줄어드니 <b>재생에너지가 아니다</b>. 예전 자료에서는 이 단어에 취소선이 그어져 있다. 저탄소에는 들어간다.</div>
+<h2 id="s9">9~11쪽<small>Electricity: 42.6% Low-Carbon</small></h2>
+<div class="row"><div class="orig">42.6% of global electricity production (2025) comes from low-carbon sources</div><div class="exp">이번엔 분모가 <b>전기만</b>이다.</div></div>
+<div class="note"><b>필기</b> 작년 자료 값으로는 약 37%.</div>
+<figure><svg viewBox="0 0 430 160" style="max-width:430px" role="img"><rect x="100" y="40" width="300" height="34" fill="#eef2f6"/><rect x="100" y="40" width="41.400000000000006" height="34" fill="#2563b8"/><text x="92" y="62" fill="#1a1a1a" font-size="13.5" text-anchor="end" font-weight="400">전체 에너지</text><text x="149.4" y="62" fill="#2563b8" font-size="14" text-anchor="start" font-weight="400">저탄소 13.8%</text><rect x="100" y="110" width="300" height="34" fill="#eef2f6"/><rect x="100" y="110" width="127.80000000000001" height="34" fill="#2f7d4a"/><text x="92" y="132" fill="#1a1a1a" font-size="13.5" text-anchor="end" font-weight="400">전기</text><text x="235.8" y="132" fill="#2f7d4a" font-size="14" text-anchor="start" font-weight="400">저탄소 42.6%</text></svg><figcaption>분모가 다르면 비중도 다르다. 모순이 아니다</figcaption></figure>
+<div class="sol"><div class="solh">왜 이렇게 차이 나나</div>원자력·수력·태양광은 거의 다 <b>전기</b>를 만드는 데 쓰인다. 그런데 사람이 쓰는 에너지의 대부분은 전기가 아니라 <b>기름과 가스를 직접 태운 것</b>이다. 분자는 비슷한데 분모가 훨씬 커진다.</div>
+<div class="exam"><b>시험</b> 2026 기말 3번. 부록에 답을 적어 뒀다.</div>
+<h2 id="s12">12~14쪽<small>Decarbonizing? Nuclear Accidents, Plateau</small></h2>
+<div class="row"><div class="orig">TMI ’79, Chernobyl ’86, Fukushima ’11. Future prediction: a plateau (demand flattens around 2030)</div><div class="exp">저탄소 비중이 한동안 제자리였던 이유 하나는 <b>원전 사고 뒤 원자력이 주춤</b>했기 때문이다.</div></div>
+<div class="tw"><table><tr><th>사고</th><th>해</th><th>내용</th></tr><tr><td>스리마일섬 (미국)</td><td>1979</td><td>노심 일부가 녹음</td></tr><tr><td>체르노빌 (옛 소련)</td><td>1986</td><td>최악 등급</td></tr><tr><td>후쿠시마 (일본)</td><td>2011</td><td>지진해일로 냉각 상실, 최악 등급</td></tr></table></div>
+<div class="note"><b>필기</b> plateau에 동그라미: 오르다가 평평해진다는 뜻.</div>
+<h2 id="s15">15쪽<small>Primary Energy: Direct vs. Substituted</small></h2>
+<div class="row"><div class="orig">Primary energy: energy in its raw form, before converting into electricity, heat, transport fuels. Fossil fuel plants: efficiency 33–40%</div><div class="exp"><b>1차 에너지</b>는 땅에서 캔 그대로의 에너지.</div></div>
+<div class="note"><b>필기</b> direct "그대로(1차)", substitution "대체 → 가공(2차)", raw form "가공 이전의 날것".</div>
+<div class="sol"><div class="solh">두 가지 세는 법</div>석탄 100을 태우면 전기는 38쯤 나오고 62는 열로 버려진다. 태양광은 전기로 바로 나온다.<br><b>direct</b>: 태양광 전기 38은 그냥 38로 센다. → 저탄소가 작아 보인다.<br><b>substitution</b>: "이 전기를 석탄으로 만들었다면 100이 필요했겠지" 하고 100으로 센다. → 저탄소가 커 보인다.</div>
+<div class="sol"><div class="solh">예제</div>전기 100 TWh를 절반은 화석(효율 38%), 절반은 태양광으로 만든다.<br>direct: 화석 50/0.38 = 131.6, 태양광 50 → 저탄소 50/181.6 = <b>27.5%</b><br>substitution: 태양광도 131.6 → <b>50%</b></div>
+<div class="key"><b>정리</b> 같은 나라라도 세는 법에 따라 27%가 되기도, 50%가 되기도 한다. <b>숫자보다 분모를 먼저</b> 본다.</div>
+<h2 id="s16">16~18쪽<small>CO₂, Climate Crisis</small></h2>
+<div class="row"><div class="orig">Human emission of CO₂ and other greenhouse gases: primary driver of climate change. January 2020 BioScience article endorsed by over 11,000 scientists: climate crisis</div><div class="exp">사람이 내놓은 온실가스가 기후변화의 <b>가장 큰 원인</b>이라는 것이 이 장의 출발점이다.</div></div>
+<div class="note"><b>필기</b> 온실가스, primary driver, 지구온난화에 표시.</div>
+<h2 id="s19">19~22쪽<small>Not Yet Peaked, Not Quickly Enough</small></h2>
+<div class="row"><div class="orig">Atmospheric CO₂: 80만 년 동안 약 300 ppm 이하 → 지금 400 ppm 이상. The world has not yet peaked. Current policies vs pledges vs 2 °C / 1.5 °C pathways</div><div class="exp">배출량이 아직 <b>꼭대기를 지나지 않았다</b>. 각국 정책과 약속을 다 지켜도 2 °C 경로에는 모자란다는 그림이다.</div></div>
+<div class="note"><b>필기</b> "CO₂·온실가스 줄이기 효과가 더디게 나타나는 중…"</div>
+<div class="sol"><div class="solh">왜 멈춰도 바로 안 식나</div>욕조에 물 붓기와 같다. 배출은 <b>수도꼭지</b>, 농도는 <b>찬 물의 높이</b>. 물을 덜 틀어도 높이는 계속 올라간다. 그래서 "순배출 0"(net-zero)이 목표다.</div>
+<h2 id="s23">23~25쪽<small>7 SEED, SMR</small></h2>
+<div class="row"><div class="orig">정부 7대 SEED: SMR, 핵융합, 한계돌파형 재생에너지, 양자, 우주항공, 첨단바이오, 첨단 공급망. i-SMR: 170 MWe × 4 = 680 MWe, 일체형 가압경수로, 15.5 MPa, 무붕산·피동안전. 설계 승인 ≠ 발전소 운전</div><div class="exp"><b>SMR</b>(소형모듈원자로): 모듈당 약 300 MWe 이하. 공장에서 만들어 현장에서 조립한다.</div></div>
+<div class="note"><b>필기</b> "소형 모듈 원전", 장점(간단하고 안전, 비용·건설 기간 절감, 연료 보충이 드묾)에 묶음 표시. 옆에 "연료 재충전 필요 ×".</div>
+<div class="only"><b>필기·자료 바로잡기</b> 원문은 less <b>frequent</b> refueling, 곧 연료 교체가 <b>덜 잦다</b>는 뜻이지 필요 없다는 뜻이 아니다. 또 예전 자료의 장점 "low operating pressure(낮은 운전압력)"를 2026 자료는 바로잡았다. i-SMR의 1차 계통은 15.5 MPa로 대형 가압경수로와 같다.</div>
+<div class="tw"><table><tr><th></th><th>장점(기대)</th><th>제약</th></tr><tr><td>SMR</td><td>공장 제작, 짧은 공기, 수요지 근처</td><td>경제성 미증명, 인허가, 연료, 사용후핵연료</td></tr><tr><td>핵융합</td><td>폭주 없음, 연료 풍부(9장)</td><td>아직 전기를 만든 적 없음</td></tr><tr><td>재생</td><td>연료비 0</td><td>날씨 따라 출렁임, 수요지와 멂</td></tr></table></div>
+<div class="sol"><div class="solh">24쪽 검산</div>170 × 4 = <b>680 MWe</b> ✓</div>
+<h2 id="s26">26~28쪽<small>Grid, Nuclear Waste, Naju</small></h2>
+<div class="row"><div class="orig">발전기술 실증 → 부지·인허가 → 계통·공급망 → 전력 공급. 고준위 방폐물 특별법(2025): 중간저장 2050, 처분 2060 목표. 나주 핵융합 실증: 총사업비 1조 4,813억 원, 2027–2036년</div><div class="exp">발전소만 지어서는 전기가 안 온다. <b>계통(전선)이 준비돼야</b> 한다. 그 계통을 초전도로 어떻게 돕는지는 10장에서 다룬다.</div></div>
+<h2 id="e1">기출 — 저탄소 비중<small>2026 기말 3번</small></h2>
+<div class="sol"><div class="solh">(1) 13.8%와 42.6%의 뜻</div>42.6% = 저탄소 발전량 ÷ <b>전체 발전량</b>(전기만). 13.8% = 저탄소 에너지 ÷ <b>총에너지공급</b>(수송 연료, 난방, 산업열까지).</div>
+<div class="sol"><div class="solh">(2) 왜 모순이 아닌가</div>분자는 비슷하고 분모가 다르다. 전기는 전체 에너지의 일부이고 나머지는 대부분 화석연료를 직접 태운다. 서로 다른 질문의 답이다.</div>
+<div class="sol"><div class="solh">(3) 600 °C와 27 °C 사이 열기관의 최대 효율</div>절대온도로: 873 K, 300 K → <div class="eqb">η<sub>max</sub> = 1 − <span class="f"><i>T<sub>L</sub></i><i>T<sub>H</sub></i></span> = 1 − <span class="f"><i>300</i><i>873</i></span> = 65.6%</div> 섭씨 그대로 넣으면 틀린다. 실제 화력은 33~40%.</div>
+<div class="sol"><div class="solh">저탄소 전력 비중이 올라도 안심 못 하는 이유</div>① 수송·난방·산업은 아직 화석 ② 전체 수요가 늘면 화석 사용량은 안 줄 수 있음 ③ 발전량의 절반 넘게 여전히 화석</div>
+<h2 id="e4">기출 — 탄소중립<small>2023 중간 4번 A (서술)</small></h2>
+<div class="sol"><div class="solh">답안 뼈대</div><b>뜻</b>: 내놓은 온실가스와 흡수한 양을 맞춰 순배출을 0으로.<br><b>배경</b>: 산업화 이후 CO₂ 농도 급증 → 온난화 → 국제 합의(2050 net-zero).<br><b>방법</b>: 전기화 + 저탄소 발전(재생, 원자력, 장차 핵융합) + 손실 적은 송전.<br><b>기대 효과</b>: 온난화 완화, 화석연료 수입 의존 감소, 새 산업.<br><b>초전도와의 연결</b>: 외곽의 재생에너지를 수요지로 손실 적게 보내는 케이블, 핵융합 자석.</div>
+<h2 id="e2">한 장 요약<small></small></h2>
+<details class="q"><summary>저탄소와 재생에너지의 차이는?</summary><div>저탄소에는 원자력이 들어가고 재생에너지에는 안 들어간다.</div></details>
+<details class="q"><summary>13.8%와 42.6%의 분모는?</summary><div>총에너지공급, 전체 발전량</div></details>
+<details class="q"><summary>direct와 substitution의 차이는?</summary><div>substitution은 비화석 전기를 "화석으로 만들었다면 필요했을 1차 에너지"로 바꿔 센다. 저탄소 비중이 더 크게 나온다.</div></details>
+<details class="q"><summary>SMR의 기준 출력은?</summary><div>모듈당 약 300 MWe 이하</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 2026 강의자료 8장 28쪽. 필기는 작년 자료(7장 "에너지와 초전도 전력기기"의 앞부분)에 적힌 수강생 필기를 옮겼다. 그래서 필기의 비율(16%, 37%)은 2019년과 2021년쯤의 값이고, 시험 답은 2026 자료 값(13.8%, 42.6%)으로 쓴다. 정책·사업 일정은 강의자료에 적힌 그대로이며 따로 확인하지 않았다. 기말 3번 (3)의 온도는 복원본의 계산식에서 가져왔다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> ① 4쪽 260 TWh ↔ 460 TWh ② 필기의 "대공황" → 세계 금융위기 ③ 8쪽 재생에너지 목록의 원자력 ④ 필기의 "연료 재충전 필요 ×" → 덜 잦음</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
