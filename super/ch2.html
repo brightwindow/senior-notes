@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>초전도공학개론 2장 — 자석급 초전도체 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>초전도공학개론 2장 — 자석급 초전도체 · 통합 해설</h1>
+<div class="intro">초전도체는 만 가지쯤 있지만 자석을 만들 수 있는 건 <b>열 개도 안 된다.</b> 그 여섯(NbTi, Nb₃Sn, MgB₂, Bi-2223, Bi-2212, REBCO)을 어떻게 만들고 언제 쓰는지. 필기에 "Pass"가 붙은 쪽이 많다 — 여기서도 시험에 나오는 줄기만 자세히 푼다.</div><div class="key"><b>시간이 없으면</b> <b>10쪽(자석급의 조건)</b> → 12쪽(CICC) → <b>14쪽(적용 가능성 그래프)</b> → 39쪽(W&R, R&W) → 60~62쪽(REBCO 층 구조) → <b>72쪽(비교표)</b> → 부록.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">2.1 자석급이란</b><a href="#s1">1~9쪽 · Introductory Remarks</a><a href="#s10">10~11쪽 · Magnet-Grade Superconductors</a><a href="#s12">12쪽 · Superconducting Cables</a><a href="#s13">13쪽 · Key Properties</a><a href="#s14">14쪽 · Degree of Applicability</a><a href="#s15">15~18쪽 · Hc2 vs Tc, Cost</a><b class="pt">2.2 저온 초전도체</b><a href="#s19">19~24쪽 · Nb-Ti</a><a href="#s25">25~30쪽 · Flux Pinning, Multifilament</a><a href="#s31">31~38쪽 · Nb₃Sn: Bronze Process</a><a href="#s39">39~55쪽 · Nb₃Sn: Design Issues, Strain, Summary</a><b class="pt">2.3 고온 초전도체</b><a href="#s56">56~58쪽 · HTS Conductors</a><a href="#s59">59~62쪽 · REBCO</a><a href="#s63">63~71쪽 · BSCCO, Contrasting LTS and HTS</a><a href="#s72">72쪽 · Summary of Key Properties</a><b class="pt">부록</b><a href="#e1" class=apx>기출 모음</a><a href="#e2" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="s1">1~9쪽<small>Introductory Remarks</small></h2>
+<div class="row"><div class="orig">Superconducting magnets: highly stressed device. 10 T magnet → equivalent magnetic pressure of 40 MPa (nearly 400 atm). Operated from 4.2 K (liquid helium) to 77 K (liquid nitrogen). Be reliable, be economically viable. Interdisciplinary: mechanical, electrical, cryogenic, materials. First events: Bitter 10 T (1930s), Collins helium liquefier (1940s), magnet-grade superconductors by Kunzler (1960s), cryostability by Stekly (1960s), HTS (1986)</div><div class="exp">자석은 전기 기계이면서 <b>압력 용기</b>다.</div></div>
+<div class="sol"><div class="solh">40 MPa 계산</div>자기압 = B²/(2μ₀) = 100/(2·4π×10⁻⁷) = <b>39.8 MPa</b> ≈ 393기압. 자석이 스스로를 터뜨리려는 힘이다. B의 <b>제곱</b>이라 20 T면 160 MPa.</div>
+<h2 id="s10">10~11쪽<small>Magnet-Grade Superconductors</small></h2>
+<div class="row"><div class="orig">Conductors that meet rigorous magnet specifications as well as being readily available commercially. Superconducting? ~10,000; T<sub>c</sub> &gt; 4.2 K, μ₀H<sub>c2</sub> &gt; 10 T? ~100; J<sub>c</sub> &gt; 1 GA/m²? ~10; Magnet-grade? &lt; 10. LTS: Nb-Ti, Nb₃Sn. HTS: Bi2212, Bi2223, REBCO, MgB₂. Classification: filament (single / multi), manufacturing (PIT, IBAD, RABiTS), heat treatment (React-and-Wind, Wind-and-React)</div><div class="exp"><b>자석을 만들 수 있을 만큼</b> 좋은 초전도체.</div></div>
+<div class="sol"><div class="solh">걸러지는 깔때기</div>초전도가 되나(1만) → T<sub>c</sub>, H<sub>c2</sub>가 높나(100) → J<sub>c</sub>가 큰가(10) → <b>길게, 튼튼하게, 싸게 만들 수 있나(10 미만)</b></div>
+<div class="key"><b>2024 중간 3번, 2026 중간 3번</b> 자석급의 조건: ① 높은 T<sub>c</sub>와 H<sub>c2</sub> ② 운전점에서 높은 J<sub>c</sub> ③ 기계적 강인성(로렌츠 힘, 굽힘) ④ 열적 안정성과 보호 가능성 ⑤ 긴 길이를 균일하고 경제적으로 제조</div>
+<div class="exam"><b>시험</b> 2026 중간 3번의 함정: T<sub>c</sub>와 B<sub>c2</sub>가 더 큰 재료가 답이 아니라, <b>운전점(4.2 K, 12 T)의 J<sub>c</sub></b>가 17배 큰 쪽이 답이었다.</div>
+<h2 id="s12">12쪽<small>Superconducting Cables</small></h2>
+<div class="row"><div class="orig">Cable = bundles of wires: CICC (Cable-in-Conduit Conductor), Roebel cables, CORC (Cable-On-Round-Core), TS (Twisted-Stack)</div><div class="exp">큰 전류를 흘리려고 가는 선을 다발로 묶는다.</div></div>
+<figure><svg viewBox="0 0 490 200" style="max-width:490px" role="img"><rect x="72" y="22" width="156" height="156" rx="16" fill="#5b6472" fill-opacity=".25" stroke="#5b6472" stroke-width="2"/><circle cx="150" cy="100" r="68" fill="#fff" stroke="#5b6472"/><circle cx="174.0" cy="100.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="166.97056274847714" cy="116.97056274847714" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="150.0" cy="124.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="133.02943725152286" cy="116.97056274847714" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="126.0" cy="100.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="133.02943725152286" cy="83.02943725152286" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="150.0" cy="76.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="166.97056274847714" cy="83.02943725152286" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="191.0" cy="100.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="186.93972358399918" cy="117.78923330381988" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="175.5630818762081" cy="132.05509078118922" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="159.1233582922089" cy="139.97204439945477" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="140.87664170779112" cy="139.97204439945477" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="124.43691812379193" cy="132.05509078118922" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="113.06027641600082" cy="117.78923330381988" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="109.0" cy="100.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="113.06027641600082" cy="82.21076669618012" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="124.43691812379191" cy="67.94490921881078" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="140.8766417077911" cy="60.02795560054523" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="159.12335829220885" cy="60.02795560054522" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="175.56308187620806" cy="67.94490921881078" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="186.93972358399918" cy="82.21076669618014" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="207.0" cy="100.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="204.21022142882376" cy="117.613968679372" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="196.11396867937202" cy="133.50375938067097" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="183.50375938067097" cy="146.11396867937202" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="167.613968679372" cy="154.21022142882376" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="150.0" cy="157.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="132.386031320628" cy="154.21022142882376" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="116.49624061932903" cy="146.11396867937202" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="103.886031320628" cy="133.50375938067097" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="95.78977857117624" cy="117.61396867937201" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="93.0" cy="100.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="95.78977857117624" cy="82.38603132062804" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="103.88603132062798" cy="66.49624061932903" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="116.49624061932903" cy="53.886031320628" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="132.38603132062798" cy="45.78977857117625" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="150.0" cy="43.0" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="167.613968679372" cy="45.78977857117624" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="183.50375938067094" cy="53.886031320627986" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="196.113968679372" cy="66.49624061932901" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="204.21022142882376" cy="82.38603132062798" r="7.5" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><circle cx="150" cy="100" r="13" fill="#2563b8" fill-opacity=".2" stroke="#2563b8" stroke-width="1.6"/><line x1="225" y1="45" x2="270" y2="40" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><text x="275" y="45" fill="#5b6472" font-size="12.5" text-anchor="start" font-weight="400">관(conduit): 스테인리스</text><line x1="205" y1="85" x2="270" y2="85" stroke="#c0392b" stroke-width="1.2" stroke-dasharray=""/><text x="275" y="90" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="400">초전도 + 구리 소선 다발</text><line x1="163" y1="102" x2="270" y2="130" stroke="#2563b8" stroke-width="1.2" stroke-dasharray=""/><text x="275" y="135" fill="#2563b8" font-size="12.5" text-anchor="start" font-weight="400">중앙 통로 (강제 순환 He)</text><text x="275" y="165" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">소선 사이 틈으로도 He가 흐른다</text></svg><figcaption>CICC 단면. 2024 중간 2번은 이 그림을 그리라고 했다</figcaption></figure>
+<div class="sol"><div class="solh">CICC 답안</div><b>구성</b>: 초전도 소선, 구리 안정화재, 냉매(초임계 He)가 흐르는 틈과 중앙 통로, 이를 감싸는 금속 관.<br><b>장점</b>: 소선이 냉매에 직접 닿아 냉각이 좋고 안정하다. 관이 큰 전자기력을 버틴다. 큰 전류(수십 kA)에 맞다. 가는 소선이라 교류 손실이 작다.<br><b>단점</b>: 관과 틈 때문에 전체 전류밀도가 낮다. 펌프가 필요하고 구조가 복잡해 비싸다.<br><b>용도</b>: 핵융합(ITER), 대형 자석</div>
+<h2 id="s13">13쪽<small>Key Properties</small></h2>
+<div class="row"><div class="orig">Electrical: I<sub>c</sub>(B,T,ε), index n(B,T,ε), joint resistance. Mechanical: 95% I<sub>c</sub> retention strain, Young’s modulus, minimum bending diameter. Thermal: T<sub>c</sub>(B,I,ε), heat capacity, stability margin, Cu-to-Sc ratio</div><div class="exp">고를 때 보는 표의 항목들.</div></div>
+<div class="note"><b>필기</b> V = V<sub>c</sub>(I/I<sub>c</sub>)<sup>n</sup>, E = E<sub>c</sub>(I/I<sub>c</sub>)<sup>n</sup> (E<sub>c</sub> = 0.1 또는 1 μV/cm). ε는 변형률. 맞다. n이 클수록 I<sub>c</sub>를 넘는 순간 전압이 <b>가파르게</b> 뛴다 = 깨끗한 초전도체.</div>
+<h2 id="s14">14쪽<small>Degree of Applicability</small></h2>
+<div class="row"><div class="orig">LTS: critical current density J<sub>c</sub>(B). Cu: material strength of copper alloys; power requirement. Hybrid: combination of Cu & LTS. Pulse: material strength of steel alloys; power. HTS: J<sub>c</sub>(B); material strength of reinforcement steel alloys</div><div class="exp">몇 T짜리를 만들지에 따라 쓸 재료가 정해진다.</div></div>
+<figure><svg viewBox="0 0 440 230" style="max-width:440px" role="img"><line x1="46.0" y1="200" x2="46.0" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="46.0" y="215" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">0</text><line x1="155.14285714285714" y1="200" x2="155.14285714285714" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="155.14285714285714" y="215" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">20</text><line x1="264.2857142857143" y1="200" x2="264.2857142857143" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="264.2857142857143" y="215" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">40</text><line x1="373.4285714285714" y1="200" x2="373.4285714285714" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="373.4285714285714" y="215" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">60</text><line x1="46" y1="200.0" x2="428" y2="200.0" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="204.0" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">0</text><line x1="46" y1="166.95652173913044" x2="428" y2="166.95652173913044" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="170.95652173913044" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">0.2</text><line x1="46" y1="133.91304347826087" x2="428" y2="133.91304347826087" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="137.91304347826087" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">0.4</text><line x1="46" y1="100.86956521739131" x2="428" y2="100.86956521739131" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="104.86956521739131" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">0.6</text><line x1="46" y1="67.82608695652172" x2="428" y2="67.82608695652172" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="71.82608695652172" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">0.8</text><line x1="46" y1="34.78260869565216" x2="428" y2="34.78260869565216" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="38.78260869565216" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">1</text><line x1="46" y1="200" x2="428" y2="200" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="46" y1="200" x2="46" y2="10" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><text x="237.0" y="227" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">자기장 B (T)</text><text x="50" y="21" fill="#1a1a1a" font-size="12" text-anchor="start" font-weight="400">적용 가능성</text><polyline fill="none" stroke="#2563b8" stroke-width="2.2"  points="46.0,34.8 144.2,34.8 182.4,200.0"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="422" y="137" fill="#2563b8" font-size="12.5" text-anchor="end" font-weight="700">LTS</text><polyline fill="none" stroke="#2f7d4a" stroke-width="2.2"  points="46.0,34.8 198.8,34.8 264.3,200.0"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="422" y="154" fill="#2f7d4a" font-size="12.5" text-anchor="end" font-weight="700">Cu</text><polyline fill="none" stroke="#c0392b" stroke-width="2.2"  points="46.0,37.3 226.1,37.3 318.9,200.0"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="422" y="171" fill="#c0392b" font-size="12.5" text-anchor="end" font-weight="700">Hybrid</text><polyline fill="none" stroke="#8e44ad" stroke-width="2.2"  points="46.0,39.7 428.0,39.7"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="422" y="188" fill="#8e44ad" font-size="12.5" text-anchor="end" font-weight="700">HTS</text></svg><figcaption>2023 기말 4번: 이 그래프를 그리라고 했다. 꺾이는 곳만 외운다</figcaption></figure>
+<div class="tw"><table><tr><th>자석</th><th>한계 (0이 되는 곳)</th><th>무엇이 막나</th></tr><tr><td>LTS</td><td>약 25 T</td><td>J<sub>c</sub>(B)가 뚝 떨어짐</td></tr><tr><td>Cu</td><td>약 40 T</td><td>구리의 강도, 엄청난 전력</td></tr><tr><td>Hybrid (Cu 안 + LTS 밖)</td><td>약 50 T</td><td>둘의 합</td></tr><tr><td>HTS</td><td>100 T까지도</td><td>보강재의 강도</td></tr><tr><td>Pulse</td><td>100 T (아주 짧게)</td><td>강재의 강도, 전력</td></tr></table></div>
+<h2 id="s15">15~18쪽<small>Hc2 vs Tc, Cost</small></h2>
+<div class="row"><div class="orig">With (RE)BCO, a 100-T HTS magnet not inconceivable. LTS NMR magnet cost ∝ magnet energy. Nb-Ti and Nb₃Sn are the dominant commercial superconductors even though they must be operated at ~4.2 K or ~1.8 K</div><div class="exp">비용은 자석 <b>에너지</b>에 비례한다. 에너지는 B²에 비례하니 자기장을 2배로 하면 4배로 비싸진다.</div></div>
+<h2 id="s19">19~24쪽<small>Nb-Ti</small></h2>
+<div class="row"><div class="orig">The annual global demand for MRI wire is about 1000 tons. Nb-Ti is the lowest cost superconductor. The primary application is MRI (and NMR); accelerator magnets (Tevatron, RHIC, LHC). LHC: Nb-Ti at 1.9 K, 1232 SC dipoles in 27 km tunnel, 8.36 T. Nb-47wt%Ti composition optimizes H<sub>c2</sub> but not T<sub>c</sub>. 1.8 K advantage: 3 T shift</div><div class="exp">가장 많이 쓰는 초전도체.</div></div>
+<div class="key"><b>NbTi 한 줄</b> <b>잘 휘고 싸다.</b> 단, 4.2 K에서 10 T쯤이 한계. 그래서 LHC는 1.9 K(초유동 헬륨)로 더 식혀 <b>3 T를 벌었다.</b></div>
+<div class="exam"><b>시험</b> 2025 객관식 6번: LHC의 초전도체와 냉매 → <b>Nb-Ti, 1.9 K 초유동 액체헬륨</b></div>
+<h2 id="s25">25~30쪽<small>Flux Pinning, Multifilament</small></h2>
+<div class="row"><div class="orig">Lorentz force will tend to push the vortex lines out. Pinning sites hold the flux lines in place up to maximum value, at I<sub>c</sub>. 1–4 nm thick pinning centers (α-Ti). &lt;50 μm diameter filaments needed for stability. Cu stabilizer matrix. Optional Nb sheet prevents reaction between Ti and Cu. Billet extrusion → drawing</div><div class="exp">빗자루처럼 수천 가닥을 구리 속에 심는다.</div></div>
+<div class="sol"><div class="solh">왜 가는 실 여러 가닥인가</div>굵으면 자속이 갑자기 몰려 들어오는 <b>flux jump</b>로 열이 난다. 50 μm보다 가늘게 쪼개면 멈춘다. 가닥 사이를 채운 구리가 <b>안정화재</b>: 한 가닥이 깨지면 전류를 대신 받아 주고 열을 퍼뜨린다(2025 객관식 8번).</div>
+<h2 id="s31">31~38쪽<small>Nb₃Sn: Bronze Process</small></h2>
+<div class="row"><div class="orig">Applications: ITER, NMR (21.3 T, 900 MHz). Requires &gt; 930 °C to make from Nb + Sn. Breakthrough: the Bronze Process (1969–70): formed at the interface of Nb and bronze (CuSn) at ~700 °C. Ti and/or Ta additions improve high field performance. Grain boundaries are the flux-pinning sites: smaller grain size → higher pinning density</div><div class="exp">Nb와 Sn을 바로 반응시키면 930℃가 넘어 구리와 절연재가 못 견딘다. <b>청동(구리+주석)</b>을 거치면 700℃에서 된다.</div></div>
+<h2 id="s39">39~55쪽<small>Nb₃Sn: Design Issues, Strain, Summary</small></h2>
+<div class="row"><div class="orig">The A15 phase is brittle and must be made by diffusion heat treatment at final size. Glass insulations degrade &gt; 700 ℃. Heat treating the magnet ("wind and react") rather than conductor ("react and wind") increases expense. Four commercial designs: bronze route, internal Sn (highest J<sub>c</sub>, RRP), PIT, Sn-in-tube. Strain: reversible up to 0.6–0.7% then filaments start breaking; precompression by Cu(Sn) contraction. NbTi strain effects small</div><div class="exp">더 센 자기장까지 되지만 <b>깨진다.</b></div></div>
+<div class="tw"><table><tr><th></th><th>Wind-and-React (W&R)</th><th>React-and-Wind (R&W)</th></tr><tr><td>순서</td><td>감고 → 열처리</td><td>열처리 → 감고</td></tr><tr><td>언제</td><td>반응 후 <b>깨지기 쉬운</b> 것: Nb₃Sn, Bi-2212</td><td>휘어도 되는 것, 테이프: NbTi(열처리 끝난 선), Bi-2223, REBCO</td></tr><tr><td>단점</td><td>자석 전체를 700℃ 가까이 구워야 함 → 절연재 제한, 비쌈</td><td>굽힘 반지름 제한</td></tr></table></div>
+<div class="exam"><b>시험</b> 2025 객관식 4번: Nb₃Sn에 W&R을 쓰는 이유 → <b>반응 후의 Nb₃Sn(A15 상)이 취성이라 감으면 부서지기 때문.</b> 아직 말랑말랑할 때 감고 나서 굽는다.</div>
+<div class="fig"><b>쉽게 말하면</b> 도자기와 같다. 구운 뒤에는 못 구부리니 <b>빚은 다음에 굽는다.</b></div>
+<h2 id="s56">56~58쪽<small>HTS Conductors</small></h2>
+<div class="row"><div class="orig">HTS superconductors are all much more expensive than LTS. Current leads: high T<sub>c</sub> and low thermal conductivity. High H<sub>c2</sub>: high magnetic field application. YBCO: T<sub>c</sub> ~92 K, flat tape with thin film = coated conductor. Bi-2212: used at 4 K, round wire. Bi-2223: T<sub>c</sub> ~110 K, flat tape</div><div class="exp">비싸지만 차게 하지 않아도 되거나(77 K), 아주 센 자기장이 필요할 때 쓴다.</div></div>
+<h2 id="s59">59~62쪽<small>REBCO</small></h2>
+<div class="row"><div class="orig">YBCO has an anisotropic layered structure: superconducting electrons move in CuO₂ planes. Poor conductivity perpendicular to this layer so SC must be highly aligned. H<sub>c2</sub>∥/H<sub>c2</sub>⊥ = 5–7. Current drops rapidly with increasing grain misorientation. Two main methods to align grains: RABiTS (texture set by metal substrate), IBAD (texture set by MgO buffer layer)</div><div class="exp">세라믹이라 선으로 뽑을 수 없어 <b>금속 띠 위에 얇게 입힌다.</b></div></div>
+<figure><svg viewBox="0 0 440 150" style="max-width:440px" role="img"><rect x="30" y="20" width="150" height="26" fill="#c0733a" fill-opacity=".45" stroke="#c0733a"/><line x1="182" y1="33.0" x2="205" y2="33.0" stroke="#c0733a" stroke-width="1.2" stroke-dasharray=""/><text x="211" y="38.0" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">구리 안정화층 (50~75 μm)</text><rect x="30" y="49" width="150" height="12" fill="#aab2bd" fill-opacity=".45" stroke="#aab2bd"/><line x1="182" y1="55.0" x2="205" y2="55.0" stroke="#aab2bd" stroke-width="1.2" stroke-dasharray=""/><text x="211" y="60.0" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">은 (약 1 μm)</text><rect x="30" y="64" width="150" height="14" fill="#c0392b" fill-opacity=".45" stroke="#c0392b"/><line x1="182" y1="71.0" x2="205" y2="71.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray=""/><text x="211" y="76.0" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">REBCO (1~3 μm)</text><rect x="30" y="81" width="150" height="14" fill="#2f7d4a" fill-opacity=".45" stroke="#2f7d4a"/><line x1="182" y1="88.0" x2="205" y2="88.0" stroke="#2f7d4a" stroke-width="1.2" stroke-dasharray=""/><text x="211" y="93.0" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">버퍼층 (약 0.2 μm)</text><rect x="30" y="98" width="150" height="34" fill="#5b6472" fill-opacity=".45" stroke="#5b6472"/><line x1="182" y1="115.0" x2="205" y2="115.0" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><text x="211" y="120.0" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">금속 기판 Hastelloy (약 50 μm)</text></svg><figcaption>REBCO 테이프의 층 (두께는 실제 비율이 아님). 초전도층은 전체의 1~2%뿐이다</figcaption></figure>
+<div class="sol"><div class="solh">버퍼층이 하는 일 (2025 객관식 9번)</div>① 결정 방향을 <b>한 방향으로 맞춰 주는 틀</b> ② 기판의 금속(Ni 등)이 초전도층으로 <b>번지는 것을 막음</b></div>
+<div class="sol"><div class="solh">왜 방향이 중요한가</div>이웃한 결정이 10°만 틀어져도 전류가 10분의 1 수준으로 준다. 전류가 CuO₂ 평면으로만 잘 흐르기 때문이다.</div>
+<h2 id="s63">63~71쪽<small>BSCCO, Contrasting LTS and HTS</small></h2>
+<div class="row"><div class="orig">Bi-2212 round wire by PIT; bubbles are an obstacle to current flow (powder is only 60–70% dense) → overpressure (OP) processing. Bi-2223: anisotropy 50–200, aligned tapes by rolling, laminated for strength. LTS: drive is to increase pinning density. HTS: drive is to perfect alignment (REBCO), high texture and density (Bi-2223), high density (Bi-2212)</div><div class="exp"><b>LTS는 못을 많이 박는 싸움, HTS는 줄을 잘 맞추는 싸움.</b></div></div>
+<h2 id="s72">72쪽<small>Summary of Key Properties</small></h2>
+<div class="tw"><table><tr><th></th><th>NbTi</th><th>Nb₃Sn</th><th>MgB₂</th><th>Bi-2223</th><th>Bi-2212</th><th>REBCO</th></tr><tr><td>T<sub>c</sub> (K)</td><td>9.3</td><td>18</td><td>39</td><td>110</td><td>90</td><td>92</td></tr><tr><td>가닥</td><td>Multi</td><td>Multi</td><td>둘 다</td><td>Multi</td><td>Multi</td><td><b>Mono</b></td></tr><tr><td>열처리</td><td>R&W</td><td><b>W&R</b></td><td>둘 다</td><td>R&W</td><td><b>W&R</b></td><td>R&W</td></tr><tr><td>자기장 (T)</td><td>&lt;10</td><td>&lt;20</td><td>&lt;5</td><td>~100</td><td>~100</td><td>~100</td></tr><tr><td>95% I<sub>c</sub> 변형률 (%)</td><td>0.2</td><td>0.2</td><td>0.3</td><td>0.4</td><td>0.3</td><td>0.5</td></tr><tr><td>영률 (GPa)</td><td>80</td><td>80</td><td>100</td><td>120</td><td>40</td><td>140</td></tr><tr><td>한 번에 길이 (m)</td><td>&gt;1000</td><td>&gt;1000</td><td>~200</td><td>~300</td><td>~100</td><td>~200</td></tr><tr><td>초전도 접합</td><td>실용</td><td>실용</td><td>연구</td><td>진행</td><td>실용</td><td>진행</td></tr></table></div>
+<div class="only"><b>필기·자료 바로잡기</b> 72쪽 표에는 NbTi와 Nb₃Sn의 제조법이 PIT로 적혀 있다. <b>NbTi는 빌릿 압출 뒤 인발</b>(28~30쪽)로 만들고, Nb₃Sn은 청동법·내부 주석법·PIT 등 여러 가지다(41쪽).</div>
+<div class="sol"><div class="solh">길이와 접합이 왜 중요한가</div>영구전류로 돌리려면 선을 이은 자리까지 저항이 0이어야 한다. HTS는 이 <b>초전도 접합</b>이 아직 어려워 MRI가 여전히 NbTi를 쓴다.</div>
+<h2 id="e1">기출 모음<small></small></h2>
+<div class="sol"><div class="solh">자석급 초전도체 (2024 중간 3번)</div>정의(10쪽 문장) → 일반 초전도체와의 차이("초전도가 되는 것만으로는 부족하고 운전점의 J<sub>c</sub>, 기계 강도, 보호, 긴 길이 제조까지 만족") → 조건 다섯 → 종류: LTS(NbTi, Nb₃Sn), HTS(Bi-2212, Bi-2223, REBCO, MgB₂)</div>
+<div class="sol"><div class="solh">2025 객관식 3번 "조건이 아닌 것"</div>보통 "T<sub>c</sub>가 77 K 이상일 것" 같은 문장이 오답 보기로 나온다. NbTi는 9.3 K인데도 자석급이다.</div>
+<details class="q"><summary>NbTi와 Nb₃Sn 가운데 15 T 자석에는 무엇을 쓰나?</summary><div>Nb₃Sn. NbTi는 1.9 K로 식혀도 10 T 남짓이 한계.</div></details>
+<details class="q"><summary>Nb₃Sn의 결정립을 작게 하는 이유는?</summary><div>결정립계가 pinning 자리라서, 작을수록 자리가 많아 J<sub>c</sub>가 커진다.</div></details>
+<h2 id="e2">한 장 요약<small></small></h2>
+<details class="q"><summary>안정화재(구리)의 역할은?</summary><div>국소적으로 초전도가 깨졌을 때 전류를 우회시키고 열을 퍼뜨린다.</div></details>
+<details class="q"><summary>CICC의 장단점은?</summary><div>냉각과 강도가 좋고 큰 전류에 맞지만, 전체 전류밀도가 낮고 복잡하다.</div></details>
+<details class="q"><summary>REBCO가 테이프인 이유는?</summary><div>결정 방향을 맞추려고 금속 기판 위에 얇은 막으로 키우기 때문.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 2026 강의자료 2장 72쪽(영어 원문을 줄여 옮김). 필기는 2025 수강생 자료의 13쪽 등 몇 곳뿐이고, 재료 공정 쪽은 대부분 "Pass"로 표시되어 있어 짧게 묶었다. 그림은 새로 그렸다(사진은 싣지 않음). CICC의 장단점은 강의자료에 자세히 없어 일반 지식으로 보충했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 72쪽 표의 NbTi 제조법(PIT → 압출·인발).</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>

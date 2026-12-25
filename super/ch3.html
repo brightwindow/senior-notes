@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>초전도공학개론 3장 — 퀜치와 안정성 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>초전도공학개론 3장 — 퀜치와 안정성 · 통합 해설</h1>
+<div class="intro">초전도가 갑자기 깨져 자석 전체가 저항이 되는 사고 <b>퀜치</b>. 왜 생기고, 무엇이 망가지고, 얼마나 버틸 여유가 있나. "퀜치란? 원인은? 영향은?"은 2023 기말, 2024 기말, 2025 중간에 <b>세 번</b> 나왔다.</div><div class="key"><b>시간이 없으면</b> 6쪽(장단점) → <b>14~15쪽(퀜치)</b> → 22~24쪽(안정성, 외란) → <b>27쪽(HTS 보호가 어려운 이유)</b> → 29쪽(NI 권선) → 부록 답안.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">3.1 초전도 자석</b><a href="#s1">1~6쪽 · Pros and Cons of Superconducting Magnet</a><a href="#s7">7쪽 · Common Procedure of Magnet Design</a><a href="#s8">8~11쪽 · Magnet Shapes and Applications</a><b class="pt">3.2 퀜치</b><a href="#s12">12~14쪽 · Magnet Quench</a><a href="#s15">15쪽 · Consequences of Quench</a><a href="#s16">16~19쪽 · LHC 2008, MIT HTS Insert 2018</a><a href="#s20">20~21쪽 · Key Issues, Effect of Operating Temperature</a><b class="pt">3.3 안정성</b><a href="#s22">22쪽 · Stability</a><a href="#s23">23쪽 · Stability Margin</a><a href="#s24">24쪽 · Disturbance Energy Density Spectra</a><b class="pt">3.4 보호와 NI</b><a href="#s25">25~27쪽 · Challenge in Protection of HTS Magnet</a><a href="#s28">28쪽 · Permissible Temperature Rise</a><a href="#s29">29~30쪽 · REBCO No-Insulation (NI) Winding</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — 퀜치 서술형 · 2023 기말 2번, 2024 기말 6번, 2025 중간</a><a href="#e2" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="s1">1~6쪽<small>Pros and Cons of Superconducting Magnet</small></h2>
+<div class="row"><div class="orig">Pros: zero resistance → (1) zero power loss; (2) potential in persistent-mode operation. Driven-mode (I²R = 0), persistent-mode (dH/dt = 0). Cons: need of a cryogenic (4–77 K) condition: refrigeration and good thermal insulation; R ≠ 0 for a type II superconductor under time-varying conditions → ac loss → extra cooling; generally expensive, e.g., 100 ~ 1000 × Cu</div><div class="exp">장점: 손실 없음, 영구전류. 단점: <b>차갑게 해야 하고, 교류에서는 손실이 있고, 비싸다.</b></div></div>
+<h2 id="s7">7쪽<small>Common Procedure of Magnet Design</small></h2>
+<div class="row"><div class="orig">Superconductor design → electromagnetic design → mechanical and structure design → cryogenic system design → magnet stability analysis → protection circuit design → field shimming (limited cases)</div><div class="exp">재료 → 자기장 → 강도 → 냉각 → 안정성 → 보호 → 미세 조정. 뒤에서 걸리면 앞으로 돌아간다.</div></div>
+<h2 id="s8">8~11쪽<small>Magnet Shapes and Applications</small></h2>
+<div class="row"><div class="orig">Solenoid: most common, most efficient to generate a given magnetic field at the coil center. Toroidal: low fringing field, confined space, large magnetic force between coils. Racetrack: power generators. Saddle: dipole (or multipole) magnets for accelerators, better field uniformity, mechanical strain issues on each end</div><div class="exp">자석 모양 네 가지.</div></div>
+<div class="tw"><table><tr><th>모양</th><th>특징</th><th>쓰임</th><th>자기장</th></tr><tr><td>솔레노이드</td><td>중심 자기장을 가장 효율적으로</td><td>MRI, NMR, 연구용</td><td>1~45 T</td></tr><tr><td>토로이드</td><td>자기장이 밖으로 안 샌다, 코일끼리 미는 힘이 크다</td><td>핵융합(ITER 13 T), SMES</td><td>3~16 T</td></tr><tr><td>레이스트랙</td><td>만들기 쉽다</td><td>발전기, 모터</td><td>&lt;6 T</td></tr><tr><td>새들(안장)</td><td>2극·4극, 균일도 좋음, 끝부분 변형</td><td>가속기(LHC 8.3 T)</td><td>3~15 T</td></tr></table></div>
+<div class="exam"><b>시험</b> 2026 기말 1-8: MRI·NMR = 솔레노이드, LHC = 쌍극자(dipole)</div>
+<h2 id="s12">12~14쪽<small>Magnet Quench</small></h2>
+<div class="row"><div class="orig">An "abnormal termination" of magnet operation: when part of the superconducting coil enters the normal (resistive) state. Why: when the field B inside the magnet is too large; when dB/dt is too large → eddy currents and resultant heating in the copper support matrix; a combination of the two. Normal zone → rapid Joule heating from the enormous current → raising temperature of the surrounding regions → chain reaction → the entire magnet rapidly becomes normal (several seconds)</div><div class="exp"><b>세 번 나온 문제.</b></div></div>
+<figure><svg viewBox="0 0 495 165" style="max-width:495px" role="img"><line x1="105" y1="52" x2="126.0" y2="52.0" stroke="#5b6472" stroke-width="1.6" stroke-dasharray=""/><polygon points="135.0,52.0 126.0,56.5 126.0,47.5" fill="#5b6472"/><line x1="235" y1="52" x2="256.0" y2="52.0" stroke="#5b6472" stroke-width="1.6" stroke-dasharray=""/><polygon points="265.0,52.0 256.0,56.5 256.0,47.5" fill="#5b6472"/><line x1="360" y1="52" x2="381.0" y2="52.0" stroke="#5b6472" stroke-width="1.6" stroke-dasharray=""/><polygon points="390.0,52.0 381.0,56.5 381.0,47.5" fill="#5b6472"/><line x1="437" y1="30" x2="437" y2="12" stroke="#c0392b" stroke-width="1.6" stroke-dasharray=""/><line x1="437" y1="12" x2="185" y2="12" stroke="#c0392b" stroke-width="1.6" stroke-dasharray=""/><line x1="185" y1="12" x2="185.0" y2="21.0" stroke="#c0392b" stroke-width="1.6" stroke-dasharray=""/><polygon points="185.0,30.0 180.5,21.0 189.5,21.0" fill="#c0392b"/><line x1="437" y1="74" x2="437.0" y2="106.0" stroke="#5b6472" stroke-width="1.6" stroke-dasharray=""/><polygon points="437.0,115.0 432.5,106.0 441.5,106.0" fill="#5b6472"/><rect x="10" y="30" width="95" height="44" rx="4" fill="#fff"/><rect x="10" y="30" width="95" height="44" rx="4" fill="#2563b8" fill-opacity=".08" stroke="#2563b8" stroke-width="1.6"/><text x="57.5" y="57.0" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">외란, 과대 B</text><rect x="135" y="30" width="100" height="44" rx="4" fill="#fff"/><rect x="135" y="30" width="100" height="44" rx="4" fill="#c0392b" fill-opacity=".08" stroke="#c0392b" stroke-width="1.6"/><text x="185.0" y="57.0" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">일부가 상전도</text><rect x="265" y="30" width="95" height="44" rx="4" fill="#fff"/><rect x="265" y="30" width="95" height="44" rx="4" fill="#c0392b" fill-opacity=".08" stroke="#c0392b" stroke-width="1.6"/><text x="312.5" y="57.0" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">줄열 I²R</text><rect x="390" y="30" width="95" height="44" rx="4" fill="#fff"/><rect x="390" y="30" width="95" height="44" rx="4" fill="#c0392b" fill-opacity=".08" stroke="#c0392b" stroke-width="1.6"/><text x="437.5" y="57.0" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">이웃 온도 ↑</text><rect x="265" y="115" width="220" height="40" rx="4" fill="#fff"/><rect x="265" y="115" width="220" height="40" rx="4" fill="#5b6472" fill-opacity=".08" stroke="#5b6472" stroke-width="1.6"/><text x="375.0" y="140.0" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">자석 전체가 저항이 된다</text></svg><figcaption>빨간 고리가 한 바퀴 돌 때마다 번진다(양의 되먹임)</figcaption></figure>
+<div class="fig"><b>쉽게 말하면</b> 종이에 떨어진 불씨. 작으면 저절로 꺼지고, 어느 크기를 넘으면 <b>스스로 열을 내며 번져</b> 끌 수 없다.</div>
+<div class="note"><b>필기</b> 비정상 종료(abnormal termination)에는 quench, 전원 오류, 제어기 오류가 있다. dB/dt가 크면 유도전류 → I²R로 발열. 연쇄 반응으로 다른 부분도 상전도. 맞다.</div>
+<h2 id="s15">15쪽<small>Consequences of Quench</small></h2>
+<div class="row"><div class="orig">Magnetic energy → heat energy → rapid boil-off of the cryogenic fluid → permanent damage → kilovolt-level inductive voltage spikes → arcing. Permanent damage to the magnet is rare, but components can be damaged by localized heating, high voltages, and arcing</div><div class="exp">자석에 저장된 에너지가 갈 곳을 잃는다.</div></div>
+<div class="tw"><table><tr><th>영향</th><th>왜</th></tr><tr><td>국소 과열, 선재 소손</td><td>저장 에너지 ½LI²이 한 점에 몰림</td></tr><tr><td>냉매 급격한 증발 → 압력 상승</td><td>액체 헬륨은 기체가 되면 약 700배로 부푼다</td></tr><tr><td>고전압, 아크</td><td>전류가 급히 줄어 V = L·di/dt가 수 kV</td></tr><tr><td>기계적 변형</td><td>온도 차에 의한 열응력, 전자기력 불균형</td></tr></table></div>
+<div class="exam"><b>시험</b> 2025 중간 주관식 1번: 영향 + <b>"200 K 아래로 제어해야 하는 이유 3가지"</b>. → ① 200 K까지는 구리의 열팽창이 작아 열응력이 견딜 만하다 ② 인듐 땜납(320 K)·절연재(380 K)가 녹거나 상하지 않는다 ③ 선재의 I<sub>c</sub>가 떨어지지 않아 다시 쓸 수 있다. (28쪽 표가 근거)</div>
+<h2 id="s16">16~19쪽<small>LHC 2008, MIT HTS Insert 2018</small></h2>
+<div class="row"><div class="orig">LHC: the SC cable and the copper were not in contact so that there is no current sharing between SC and stabilizer (SC can withstand resistive state only for 1 s). Cryogenic envelope broke, fluid entered vacuum, sudden pressure increase to 8 bar, which caused strong longitudinal force breaking structure. Why superconducting? Using copper magnets we would require &gt;1000 MW; with superconducting magnets "only" 120 MW (cryogenic 27.5 MW)</div><div class="exp">이음매의 <b>구리가 떨어져 있어서</b> 전류가 우회할 길이 없었다. 안정화재가 왜 필요한지를 보여 준 사고.</div></div>
+<div class="exam"><b>시험</b> 2025 객관식 11번: LHC가 초전도 자석을 쓰는 이유 → 전력이 1000 MW 이상에서 <b>120 MW로</b> 준다(+ 8.3 T는 철심 구리 자석으로 못 만든다).</div>
+<h2 id="s20">20~21쪽<small>Key Issues, Effect of Operating Temperature</small></h2>
+<div class="row"><div class="orig">Mechanical integrity, operational reliability (stability), protection, conductor, cryogenics, price. As T<sub>op</sub> increases: stability and cryogenics get easier; protection and conductor get harder</div><div class="exp">왜 LTS는 4 K, HTS는 20~77 K에서 돌리는지.</div></div>
+<figure><svg viewBox="0 0 430 210" style="max-width:430px" role="img"><line x1="46.0" y1="180" x2="46.0" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="46.0" y="195" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">0</text><line x1="116.85714285714285" y1="180" x2="116.85714285714285" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="116.85714285714285" y="195" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">20</text><line x1="187.7142857142857" y1="180" x2="187.7142857142857" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="187.7142857142857" y="195" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">40</text><line x1="258.57142857142856" y1="180" x2="258.57142857142856" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="258.57142857142856" y="195" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">60</text><line x1="329.4285714285714" y1="180" x2="329.4285714285714" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="329.4285714285714" y="195" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">80</text><line x1="400.2857142857143" y1="180" x2="400.2857142857143" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="400.2857142857143" y="195" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">100</text><line x1="46" y1="180" x2="418" y2="180" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="46" y1="180" x2="46" y2="10" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><text x="232.0" y="207" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">운전 온도 (K)</text><text x="50" y="21" fill="#1a1a1a" font-size="12" text-anchor="start" font-weight="400">어려움·비용</text><polyline fill="none" stroke="#c0392b" stroke-width="2.2"  points="60.2,159.8 61.9,159.7 63.6,159.5 65.3,159.3 67.0,159.2 68.7,159.0 70.4,158.8 72.1,158.6 73.8,158.4 75.6,158.1 77.3,157.9 79.0,157.7 80.7,157.4 82.4,157.2 84.1,156.9 85.8,156.7 87.5,156.4 89.2,156.1 90.9,155.8 92.6,155.5 94.4,155.2 96.1,154.9 97.8,154.6 99.5,154.3 101.2,154.0 102.9,153.6 104.6,153.3 106.3,152.9 108.0,152.6 109.7,152.2 111.4,151.9 113.2,151.5 114.9,151.1 116.6,150.8 118.3,150.4 120.0,150.0 121.7,149.6 123.4,149.2 125.1,148.8 126.8,148.4 128.5,148.0 130.2,147.6 132.0,147.1 133.7,146.7 135.4,146.3 137.1,145.8 138.8,145.4 140.5,144.9 142.2,144.5 143.9,144.0 145.6,143.6 147.3,143.1 149.0,142.6 150.8,142.1 152.5,141.7 154.2,141.2 155.9,140.7 157.6,140.2 159.3,139.7 161.0,139.2 162.7,138.7 164.4,138.1 166.1,137.6 167.8,137.1 169.6,136.6 171.3,136.0 173.0,135.5 174.7,134.9 176.4,134.4 178.1,133.9 179.8,133.3 181.5,132.7 183.2,132.2 184.9,131.6 186.6,131.0 188.4,130.5 190.1,129.9 191.8,129.3 193.5,128.7 195.2,128.1 196.9,127.5 198.6,126.9 200.3,126.3 202.0,125.7 203.7,125.1 205.4,124.5 207.2,123.8 208.9,123.2 210.6,122.6 212.3,122.0 214.0,121.3 215.7,120.7 217.4,120.0 219.1,119.4 220.8,118.7 222.5,118.1 224.2,117.4 226.0,116.8 227.7,116.1 229.4,115.4 231.1,114.7 232.8,114.1 234.5,113.4 236.2,112.7 237.9,112.0 239.6,111.3 241.3,110.6 243.0,109.9 244.8,109.2 246.5,108.5 248.2,107.8 249.9,107.1 251.6,106.3 253.3,105.6 255.0,104.9 256.7,104.2 258.4,103.4 260.1,102.7 261.8,102.0 263.6,101.2 265.3,100.5 267.0,99.7 268.7,99.0 270.4,98.2 272.1,97.4 273.8,96.7 275.5,95.9 277.2,95.1 278.9,94.4 280.6,93.6 282.4,92.8 284.1,92.0 285.8,91.2 287.5,90.4 289.2,89.6 290.9,88.8 292.6,88.0 294.3,87.2 296.0,86.4 297.7,85.6 299.4,84.8 301.2,84.0 302.9,83.1 304.6,82.3 306.3,81.5 308.0,80.7 309.7,79.8 311.4,79.0 313.1,78.1 314.8,77.3 316.5,76.4 318.2,75.6 320.0,74.7 321.7,73.9 323.4,73.0 325.1,72.1 326.8,71.3 328.5,70.4 330.2,69.5 331.9,68.7 333.6,67.8 335.3,66.9 337.0,66.0 338.8,65.1 340.5,64.2 342.2,63.3 343.9,62.4 345.6,61.5 347.3,60.6 349.0,59.7 350.7,58.8 352.4,57.9 354.1,57.0 355.8,56.0 357.6,55.1 359.3,54.2 361.0,53.3 362.7,52.3 364.4,51.4 366.1,50.5 367.8,49.5 369.5,48.6 371.2,47.6 372.9,46.7 374.6,45.7 376.4,44.8 378.1,43.8 379.8,42.8 381.5,41.9 383.2,40.9 384.9,39.9 386.6,39.0 388.3,38.0 390.0,37.0 391.7,36.0 393.4,35.0 395.2,34.0 396.9,33.0 398.6,32.0 400.3,31.0"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="412" y="26" fill="#c0392b" font-size="12.5" text-anchor="end" font-weight="700">보호, 도체</text><polyline fill="none" stroke="#2563b8" stroke-width="2.2"  points="60.2,31.0 61.9,33.3 63.6,35.4 65.3,37.6 67.0,39.7 68.7,41.7 70.4,43.8 72.1,45.8 73.8,47.7 75.6,49.7 77.3,51.5 79.0,53.4 80.7,55.2 82.4,57.0 84.1,58.8 85.8,60.5 87.5,62.3 89.2,63.9 90.9,65.6 92.6,67.2 94.4,68.8 96.1,70.4 97.8,71.9 99.5,73.4 101.2,74.9 102.9,76.4 104.6,77.8 106.3,79.2 108.0,80.6 109.7,82.0 111.4,83.3 113.2,84.6 114.9,85.9 116.6,87.2 118.3,88.5 120.0,89.7 121.7,90.9 123.4,92.1 125.1,93.3 126.8,94.4 128.5,95.6 130.2,96.7 132.0,97.8 133.7,98.8 135.4,99.9 137.1,100.9 138.8,101.9 140.5,102.9 142.2,103.9 143.9,104.9 145.6,105.8 147.3,106.8 149.0,107.7 150.8,108.6 152.5,109.5 154.2,110.4 155.9,111.2 157.6,112.1 159.3,112.9 161.0,113.7 162.7,114.5 164.4,115.3 166.1,116.1 167.8,116.8 169.6,117.6 171.3,118.3 173.0,119.0 174.7,119.7 176.4,120.4 178.1,121.1 179.8,121.8 181.5,122.5 183.2,123.1 184.9,123.7 186.6,124.4 188.4,125.0 190.1,125.6 191.8,126.2 193.5,126.8 195.2,127.4 196.9,127.9 198.6,128.5 200.3,129.0 202.0,129.6 203.7,130.1 205.4,130.6 207.2,131.1 208.9,131.6 210.6,132.1 212.3,132.6 214.0,133.1 215.7,133.6 217.4,134.0 219.1,134.5 220.8,134.9 222.5,135.4 224.2,135.8 226.0,136.2 227.7,136.6 229.4,137.0 231.1,137.4 232.8,137.8 234.5,138.2 236.2,138.6 237.9,139.0 239.6,139.4 241.3,139.7 243.0,140.1 244.8,140.4 246.5,140.8 248.2,141.1 249.9,141.4 251.6,141.8 253.3,142.1 255.0,142.4 256.7,142.7 258.4,143.0 260.1,143.3 261.8,143.6 263.6,143.9 265.3,144.2 267.0,144.5 268.7,144.7 270.4,145.0 272.1,145.3 273.8,145.5 275.5,145.8 277.2,146.0 278.9,146.3 280.6,146.5 282.4,146.8 284.1,147.0 285.8,147.2 287.5,147.5 289.2,147.7 290.9,147.9 292.6,148.1 294.3,148.3 296.0,148.6 297.7,148.8 299.4,149.0 301.2,149.2 302.9,149.4 304.6,149.5 306.3,149.7 308.0,149.9 309.7,150.1 311.4,150.3 313.1,150.5 314.8,150.6 316.5,150.8 318.2,151.0 320.0,151.1 321.7,151.3 323.4,151.5 325.1,151.6 326.8,151.8 328.5,151.9 330.2,152.1 331.9,152.2 333.6,152.3 335.3,152.5 337.0,152.6 338.8,152.8 340.5,152.9 342.2,153.0 343.9,153.2 345.6,153.3 347.3,153.4 349.0,153.5 350.7,153.6 352.4,153.8 354.1,153.9 355.8,154.0 357.6,154.1 359.3,154.2 361.0,154.3 362.7,154.4 364.4,154.5 366.1,154.6 367.8,154.7 369.5,154.8 371.2,154.9 372.9,155.0 374.6,155.1 376.4,155.2 378.1,155.3 379.8,155.4 381.5,155.5 383.2,155.6 384.9,155.7 386.6,155.7 388.3,155.8 390.0,155.9 391.7,156.0 393.4,156.1 395.2,156.1 396.9,156.2 398.6,156.3 400.3,156.4"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="412" y="43" fill="#2563b8" font-size="12.5" text-anchor="end" font-weight="700">안정성, 냉각</text><polyline fill="none" stroke="#2f7d4a" stroke-width="2.2"  points="60.2,107.1 61.9,107.1 63.6,107.1 65.3,107.1 67.0,107.1 68.7,107.1 70.4,107.1 72.1,107.1 73.8,107.1 75.6,107.1 77.3,107.1 79.0,107.1 80.7,107.1 82.4,107.1 84.1,107.1 85.8,107.1 87.5,107.1 89.2,107.1 90.9,107.1 92.6,107.1 94.4,107.1 96.1,107.1 97.8,107.1 99.5,107.1 101.2,107.1 102.9,107.1 104.6,107.1 106.3,107.1 108.0,107.1 109.7,107.1 111.4,107.1 113.2,107.1 114.9,107.1 116.6,107.1 118.3,107.1 120.0,107.1 121.7,107.1 123.4,107.1 125.1,107.1 126.8,107.1 128.5,107.1 130.2,107.1 132.0,107.1 133.7,107.1 135.4,107.1 137.1,107.1 138.8,107.1 140.5,107.1 142.2,107.1 143.9,107.1 145.6,107.1 147.3,107.1 149.0,107.1 150.8,107.1 152.5,107.1 154.2,107.1 155.9,107.1 157.6,107.1 159.3,107.1 161.0,107.1 162.7,107.1 164.4,107.1 166.1,107.1 167.8,107.1 169.6,107.1 171.3,107.1 173.0,107.1 174.7,107.1 176.4,107.1 178.1,107.1 179.8,107.1 181.5,107.1 183.2,107.1 184.9,107.1 186.6,107.1 188.4,107.1 190.1,107.1 191.8,107.1 193.5,107.1 195.2,107.1 196.9,107.1 198.6,107.1 200.3,107.1 202.0,107.1 203.7,107.1 205.4,107.1 207.2,107.1 208.9,107.1 210.6,107.1 212.3,107.1 214.0,107.1 215.7,107.1 217.4,107.1 219.1,107.1 220.8,107.1 222.5,107.1 224.2,107.1 226.0,107.1 227.7,107.1 229.4,107.1 231.1,107.1 232.8,107.1 234.5,107.1 236.2,107.1 237.9,107.1 239.6,107.1 241.3,107.1 243.0,107.1 244.8,107.1 246.5,107.1 248.2,107.1 249.9,107.1 251.6,107.1 253.3,107.1 255.0,107.1 256.7,107.1 258.4,107.1 260.1,107.1 261.8,107.1 263.6,107.1 265.3,107.1 267.0,107.1 268.7,107.1 270.4,107.1 272.1,107.1 273.8,107.1 275.5,107.1 277.2,107.1 278.9,107.1 280.6,107.1 282.4,107.1 284.1,107.1 285.8,107.1 287.5,107.1 289.2,107.1 290.9,107.1 292.6,107.1 294.3,107.1 296.0,107.1 297.7,107.1 299.4,107.1 301.2,107.1 302.9,107.1 304.6,107.1 306.3,107.1 308.0,107.1 309.7,107.1 311.4,107.1 313.1,107.1 314.8,107.1 316.5,107.1 318.2,107.1 320.0,107.1 321.7,107.1 323.4,107.1 325.1,107.1 326.8,107.1 328.5,107.1 330.2,107.1 331.9,107.1 333.6,107.1 335.3,107.1 337.0,107.1 338.8,107.1 340.5,107.1 342.2,107.1 343.9,107.1 345.6,107.1 347.3,107.1 349.0,107.1 350.7,107.1 352.4,107.1 354.1,107.1 355.8,107.1 357.6,107.1 359.3,107.1 361.0,107.1 362.7,107.1 364.4,107.1 366.1,107.1 367.8,107.1 369.5,107.1 371.2,107.1 372.9,107.1 374.6,107.1 376.4,107.1 378.1,107.1 379.8,107.1 381.5,107.1 383.2,107.1 384.9,107.1 386.6,107.1 388.3,107.1 390.0,107.1 391.7,107.1 393.4,107.1 395.2,107.1 396.9,107.1 398.6,107.1 400.3,107.1"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="412" y="60" fill="#2f7d4a" font-size="12.5" text-anchor="end" font-weight="700">기계 강도</text></svg><figcaption>차게(LTS) 돌리면 보호가 쉽고, 덜 차게(HTS) 돌리면 안정성이 쉽다</figcaption></figure>
+<h2 id="s22">22쪽<small>Stability</small></h2>
+<div class="row"><div class="orig">Stability refers to the stable operation of a superconducting magnet to operate in the superconducting state despite the presence of disturbances that tend to drive a section of or the whole magnet out of the superconducting state. I<sub>op</sub> close to I<sub>c</sub>: riskier, more economical; lower I<sub>op</sub>: safer, less economical</div><div class="exp">한계에 바짝 붙이면 싸지만 위험하다.</div></div>
+<div class="key"><b>2024 기말 6.4 답</b> 안정성 = 외란이 와도 초전도 상태를 <b>유지하거나 회복하는 능력</b>. 외란(disturbance) = 초전도를 깨뜨리려는 에너지.</div>
+<h2 id="s23">23쪽<small>Stability Margin</small></h2>
+<div class="row"><div class="orig">Stability margin [J/m³]: Δe<sub>h</sub> = ∫ (T<sub>op</sub> → T<sub>cs</sub>) C<sub>cd</sub>(T)dT. Low stability margin and consequent "easy" premature quench are major problems of NbTi magnets. HTS magnets having large stability rarely quench. Then why do we care about protecting HTS magnets?</div><div class="exp"><b>몇 J까지 받아도 버티나.</b> 온도 여유 × 비열.</div></div>
+<div class="tw"><table><tr><th></th><th>운전 온도</th><th>온도 여유</th><th>안정 여유 Δe<sub>h</sub></th></tr><tr><td>LTS</td><td>4.2 K</td><td>0.5 K</td><td>0.6×10⁻³ J/cm³</td></tr><tr><td>LTS</td><td>10 K</td><td>1 K</td><td>9×10⁻³ J/cm³</td></tr><tr><td>HTS</td><td>4.2 K</td><td>25 K</td><td>1.6 J/cm³</td></tr><tr><td>HTS</td><td>30 K</td><td>10 K</td><td>3.7 J/cm³</td></tr><tr><td>HTS</td><td>70 K</td><td>5 K</td><td>8.1 J/cm³</td></tr></table></div>
+<div class="sol"><div class="solh">왜 천 배나 차이 나나</div>극저온에서 비열은 대략 <b>T³</b>에 비례한다. 4 K 근처에서는 거의 0이라 아주 작은 열에도 온도가 훅 오른다. HTS는 여유 온도도 크고 비열도 크다.</div>
+<div class="exam"><b>시험</b> 2024 기말 6.5 "HTS와 LTS의 안정성 차이" → 위 두 문장. 바늘 떨어지는 정도의 에너지(mJ)로도 LTS는 퀜치한다.</div>
+<h2 id="s24">24쪽<small>Disturbance Energy Density Spectra</small></h2>
+<div class="row"><div class="orig">Disturbances vs. time [ms]: flux jump, wire motion, particle showers, AC loss, nuclear heat, heat leaks. Δe<sub>h</sub> of HTS (~10³ mJ/cm³) is above all disturbances; that of LTS (~1 mJ/cm³) is below many of them</div><div class="exp">어떤 외란이 얼마나 오는지 그린 지도.</div></div>
+<div class="tw"><table><tr><th>외란</th><th>시간</th><th>무엇</th></tr><tr><td>flux jump</td><td>아주 짧음 (0.001~1 ms)</td><td>고정돼 있던 자속이 한꺼번에 움직이며 발열</td></tr><tr><td>wire motion</td><td>짧음 (0.01~10 ms)</td><td>로렌츠 힘에 선이 미끄러지며 마찰열</td></tr><tr><td>AC loss</td><td>중간</td><td>변하는 자기장·전류에 의한 손실</td></tr><tr><td>particle shower</td><td>중간</td><td>가속기의 입자가 부딪힘</td></tr><tr><td>nuclear heat</td><td>김</td><td>핵융합로의 중성자, 감마선</td></tr><tr><td>heat leak</td><td>아주 김</td><td>전류 도입선, 지지대로 새는 열</td></tr></table></div>
+<div class="exam"><b>시험</b> 2024 기말 6.6 "외란의 종류를 쓰고 각각 설명" → 위 표에서 넷 이상</div>
+<h2 id="s25">25~27쪽<small>Challenge in Protection of HTS Magnet</small></h2>
+<div class="row"><div class="orig">Problem: concentration of the entire energy on a local hot spot. Thermal (T<sub>max</sub>), mechanical (ε<sub>max</sub>), cryogenic (P<sub>max</sub>), electrical (V<sub>max</sub>) issues. Solution: 1) fast energy dumping into the outside of a magnet 2) uniform energy dissipation within a magnet. HTS: ~100 times larger stability margin, ~1000 times slower NZP than that of LTS → late detection</div><div class="exp">앞 질문의 답.</div></div>
+<div class="key"><b>2025 객관식 7번 답</b> HTS는 <b>잘 안 깨지지만, 깨지면 더 위험하다.</b> 상전도 영역이 느리게 번져(NZP 1000배 느림) ① 전압이 작아 감지가 늦고 ② 에너지가 한 점에 몰려 탄다. ③ 안정 여유가 커서 히터로 일부러 퍼뜨리기도 어렵다.</div>
+<div class="note"><b>필기</b> MgB₂ 자석(2008, MIT)은 보호 회로 없이 돌리다 4초 만에 영구 손상. "Quench 감지가 늦음"에 밑줄. 맞다.</div>
+<h2 id="s28">28쪽<small>Permissible Temperature Rise</small></h2>
+<div class="row"><div class="orig">≤200 K: considered acceptable for LTS and HTS winding. 320: lowest melting point among indium solders. 335: Cu-laminated YBCO no I<sub>c</sub> degradation. 370: slight degradation. 380: limits of Formvar insulation and Stycast 2850. 430: indium melts. 493: 50Sn-50Pb solder melts</div><div class="exp">목표는 <b>200 K 이하</b>. 허용 온도를 높게 잡을수록 보호는 싸지지만 위험하다.</div></div>
+<h2 id="s29">29~30쪽<small>REBCO No-Insulation (NI) Winding</small></h2>
+<div class="row"><div class="orig">MIT FBML invented the NI technique for high field magnets to enhance the mechanical integrity and stability. Insulated coil: slow NZP → slow quench detection; larger enthalpy → difficult in "activate-heater" protection. NI: "automatic bypass" of quench current through turn-to-turn contacts: self-protecting (2.9 T: J<sub>e</sub> of 1580 A/mm²; 9 T: 895 A/mm²; 26 T, 2015)</div><div class="exp"><b>턴 사이 절연을 아예 빼 버린</b> 권선. 최근 고자기장 자석의 주류.</div></div>
+<div class="sol"><div class="solh">절연을 빼면 왜 안전한가</div>한 턴이 깨지면 전류가 <b>옆 턴으로 새어</b> 돌아간다. 뜨거운 곳에 전류가 안 가니 안 탄다.</div>
+<div class="sol"><div class="solh">공짜는 아니다</div>전류를 올릴 때도 옆으로 샌다 → 자기장이 전원보다 <b>늦게</b> 따라간다(충전 지연 τ = L/R<sub>c</sub>). 자세한 계산은 6장(2026 기말 2번).</div>
+<h2 id="e1">기출 — 퀜치 서술형<small>2023 기말 2번, 2024 기말 6번, 2025 중간</small></h2>
+<div class="sol"><div class="solh">퀜치란</div>"초전도 자석의 일부가 임계온도·임계자기장·임계전류 가운데 하나를 넘어 상전도 상태로 바뀌고, 큰 전류에 의한 줄열이 주변 온도를 올려 상전도 영역이 연쇄적으로 번지면서 자석 전체가 초전도성을 잃는 현상. 자석의 비정상 종료다."</div>
+<div class="sol"><div class="solh">원인</div>① 자기장이 너무 큼 ② dB/dt가 커서 와전류·교류 손실로 발열 ③ 선재 움직임, flux jump 같은 기계·자기적 외란 ④ 냉각 실패, 단열 진공 파괴</div>
+<div class="sol"><div class="solh">영향</div>국소 과열(선재·절연 손상), 유도 고전압과 아크, 냉매의 급격한 증발과 압력 상승, 열응력. (LHC 2008년 사고를 예로)</div>
+<div class="sol"><div class="solh">2025 객관식 5번: quench heater를 쓰는 이유</div>퀜치를 감지하면 히터로 <b>다른 부분까지 일부러 상전도로 만들어</b> 에너지를 자석 전체에 고르게 태우기 위해서</div>
+<h2 id="e2">한 장 요약<small></small></h2>
+<div class="tw"><table><tr><th></th><th>LTS</th><th>HTS</th></tr><tr><td>안정 여유</td><td>작다 → 잘 깨진다</td><td>크다 → 잘 안 깨진다</td></tr><tr><td>NZP 속도</td><td>빠르다 (수 m/s)</td><td>느리다 (수 mm/s)</td></tr><tr><td>감지</td><td>쉽다</td><td>늦다</td></tr><tr><td>보호</td><td>쉽다 (저절로 퍼짐)</td><td><b>어렵다</b> (한 점이 탄다)</td></tr></table></div>
+<details class="q"><summary>안정 여유의 식은?</summary><div>운전온도에서 전류 분류 시작 온도 T<sub>cs</sub>까지 열용량을 적분한 값</div></details>
+<details class="q"><summary>보호의 두 방향은?</summary><div>에너지를 자석 밖으로 빨리 빼거나, 자석 안에 고르게 퍼뜨린다.</div></details>
+<details class="q"><summary>NI 권선의 장단점은?</summary><div>퀜치 전류가 옆 턴으로 우회해 스스로 보호된다. 대신 충전이 느리다.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 2026 강의자료 3장 30쪽(영어 원문을 줄여 옮김). 손글씨는 2025 수강생 필기(31쪽, 12쪽 뒤로 한 쪽씩 밀림)에서 옮겼다. 그림은 새로 그렸다(사진은 싣지 않음). "200 K 이유 3가지"는 28쪽 표와 4장 7쪽을 근거로 만든 답안이다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 틀린 곳을 찾지 못했다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
