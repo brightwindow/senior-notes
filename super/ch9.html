@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>초전도공학개론 9장 — 핵융합과 고온초전도 기술 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>초전도공학개론 9장 — 핵융합과 고온초전도 기술 · 통합 해설</h1>
+<div class="intro">1억 도짜리 플라즈마를 <b>자석으로 허공에 띄워</b> 가두는 이야기. 왜 핵융합인지, 토카막의 자석 셋이 무슨 일을 하는지, 왜 센 자석이면 작게 만들 수 있는지를 본다. 해마다 기말에 나오는 장이고 2026 기말 <b>4번</b>이 여기다.</div><div class="key"><b>시간이 없으면</b> <b>10쪽(출력밀도 ∝ β²B⁴)</b> → <b>13~27쪽(CS, TF, PF)</b> → 5~6쪽(핵분열과 비교) → 9쪽(세 조건) → 66~67쪽(냉동, 급방전 계산) → 30~58쪽은 각국 현황이라 훑기.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">9.1 핵융합의 원리</b><a href="#s1">1~3쪽 · The Sun and Fusion on Earth</a><a href="#s4">4쪽 · D–T Reaction</a><a href="#s5">5~6쪽 · Fusion vs. Fission</a><a href="#s7">7~8쪽 · Mirror, Stellarator, Tokamak</a><a href="#s9">9쪽 · Three Conditions: Lawson Triple Product</a><a href="#s10">10쪽 · B⁴ Scaling</a><b class="pt">9.2 토카막의 자석 (기말 4번)</b><a href="#s11">11~12쪽 · ITER Magnet Layout</a><a href="#s13">13~17쪽 · Central Solenoid: Flux Swing</a><a href="#s18">18~20쪽 · Toroidal Field Magnet</a><a href="#s21">21~24쪽 · Particle Drift and Plasma Current</a><a href="#s25">25~27쪽 · Poloidal Field Magnet</a><a href="#s28">28~29쪽 · Ampere-Turns, Six Tokamaks</a><b class="pt">9.3 세계와 한국의 현황</b><a href="#s30">30~34쪽 · Power Demand, World Status</a><a href="#s35">35~42쪽 · ITER and KSTAR</a><a href="#s43">43~58쪽 · Private Companies, China, Korea</a><b class="pt">9.4 도체, 냉각, 보호</b><a href="#s59">59~63쪽 · ITER CICC, REBCO Cables</a><a href="#s64">64~65쪽 · Bending and Compression Tests</a><a href="#s66">66쪽 · Cryogenic Power</a><a href="#s67">67~70쪽 · 41 GJ Fast Discharge, Fiber Sensors</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — 토카막 · 2026 기말 4번</a><a href="#e4" class=apx>기출 — 2023~2025</a><a href="#e2" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="s1">1~3쪽<small>The Sun and Fusion on Earth</small></h2>
+<div class="row"><div class="orig">태양 중심: 약 1,500만 °C, 150 g/cm³, 자체 중력으로 구속, p–p 연쇄반응. 매초 약 400만 톤의 질량 결손 → 3.6×10<sup>26</sup> W. 지상: D–T 플라즈마를 약 1억 5천만 °C로 가열해 자기장으로 가둠</div><div class="exp">가벼운 원자핵 둘을 <b>붙이면</b> 질량이 조금 줄고, 줄어든 만큼 에너지가 나온다(E = mc²).</div></div>
+<div class="note"><b>필기</b> "줄어든 질량만큼 에너지로 바뀜", 태양의 방출량 옆에 "초당 수소폭탄 약 2천억 개".</div>
+<div class="sol"><div class="solh">검산</div>4×10⁹ kg/s × (3×10⁸)² = <b>3.6×10²⁶ W</b> ✓</div>
+<div class="sol"><div class="solh">왜 지구에서는 태양보다 10배 뜨거워야 하나</div>태양은 거대한 중력으로 <b>꽉 눌러</b> 준다. 지구에는 그런 힘이 없어서 밀도가 희박하다. 대신 온도를 높여 훨씬 세게 부딪히게 한다.</div>
+<h2 id="s4">4쪽<small>D–T Reaction</small></h2>
+<div class="row"><div class="orig">²H + ³H → ⁴He (3.5 MeV) + n (14.1 MeV), Q = 17.6 MeV. α: 자기장에 갇혀 플라즈마 자체 가열. n: 자기장 투과 → 블랭킷에서 열 전달 및 Li로 T 증식</div><div class="exp">중수소(D)와 삼중수소(T)가 붙어 헬륨과 중성자가 된다.</div></div>
+<div class="note"><b>필기</b> 중수소, 삼중수소 이름과 "E"(에너지 방출) 화살표.</div>
+<figure><svg viewBox="0 0 430 170" style="max-width:430px" role="img"><circle cx="60" cy="55" r="16" fill="#2563b8" fill-opacity=".25" stroke="#2563b8"/><circle cx="60" cy="120" r="20" fill="#2f7d4a" fill-opacity=".25" stroke="#2f7d4a"/><text x="60" y="60" fill="#2563b8" font-size="15" text-anchor="middle" font-weight="400">D</text><text x="60" y="125" fill="#2f7d4a" font-size="15" text-anchor="middle" font-weight="400">T</text><line x1="85" y1="60" x2="141.47505627384652" y2="79.11463443114805" stroke="#5b6472" stroke-width="1.6" stroke-dasharray=""/><polygon points="150.0,82.0 140.0,83.4 142.9,74.9" fill="#5b6472"/><line x1="88" y1="115" x2="141.51815029066879" y2="96.00968860653688" stroke="#5b6472" stroke-width="1.6" stroke-dasharray=""/><polygon points="150.0,93.0 143.0,100.3 140.0,91.8" fill="#5b6472"/><circle cx="180" cy="88" r="24" fill="#ffe9c7" stroke="#c0392b"/><text x="180" y="93" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">융합</text><line x1="208" y1="78" x2="261.79766460307195" y2="53.70428050183848" stroke="#c0392b" stroke-width="1.6" stroke-dasharray=""/><polygon points="270.0,50.0 263.6,57.8 259.9,49.6" fill="#c0392b"/><line x1="208" y1="98" x2="261.6068871155332" y2="118.7510530769806" stroke="#5b6472" stroke-width="1.6" stroke-dasharray=""/><polygon points="270.0,122.0 260.0,122.9 263.2,114.6" fill="#5b6472"/><text x="278" y="48" fill="#c0392b" font-size="14" text-anchor="start" font-weight="400">⁴He  3.5 MeV</text><text x="278" y="66" fill="#1a1a1a" font-size="12" text-anchor="start" font-weight="400">자기장에 갇혀 불을 이어 감</text><text x="278" y="124" fill="#5b6472" font-size="14" text-anchor="start" font-weight="400">중성자  14.1 MeV</text><text x="278" y="142" fill="#1a1a1a" font-size="12" text-anchor="start" font-weight="400">밖으로 나가 열과 T를 만듦</text></svg><figcaption>합 17.6 MeV. 중성자가 80%를 가지고 나간다</figcaption></figure>
+<div class="sol"><div class="solh">왜 나누는 비율이 1:4인가</div>운동량이 같으면 <b>가벼운 쪽이 에너지를 더</b> 가진다. 질량이 4:1이니 에너지는 1:4. 17.6의 1/5 = 3.5, 4/5 = 14.1 ✓</div>
+<h2 id="s5">5~6쪽<small>Fusion vs. Fission</small></h2>
+<div class="row"><div class="orig">Q<sub>DT</sub> = 4(7.074) − 2(1.112) − 3(2.827) ≈ 17.6 MeV. 1 kg당 D–T ≈ 338 TJ, 235U ≈ 82 TJ (약 4.1배). 핵융합: 임계 연쇄반응 없음, 이상 시 플라즈마 냉각으로 자동 정지. 과제: 14.1 MeV 중성자의 구조재 방사화, T 격납과 자급(TBR > 1)</div><div class="exp"><b>2025 기말 5번, 2026 기말 4번 (3)</b>.</div></div>
+<div class="note"><b>필기</b> 핵자당 결합에너지 그림에서 철(Fe-56) 근처에 동그라미, 왼쪽은 Fusion, 오른쪽은 Fission. "결합 E ⇒ 안정성", 방출 에너지 = 결합에너지 차이.</div>
+<div class="key"><b>왜 붙여도 나오고 쪼개도 나오나</b> 핵자(양성자, 중성자) 하나당 결합에너지는 <b>철 근처가 최고</b>. 가벼운 건 붙이고 무거운 건 쪼개야 철 쪽으로 가면서 에너지가 나온다. 필기가 맞다.</div>
+<div class="sol"><div class="solh">검산</div>28.296 − 2.224 − 8.481 = <b>17.59 MeV</b> ✓. 1 kg당: 17.6×1.602×10⁻¹³ J ÷ (5.03×1.66×10⁻²⁷ kg) = 3.38×10¹⁴ J ✓</div>
+<div class="tw"><table><tr><th></th><th>핵융합</th><th>핵분열</th></tr><tr><td>사고가 나면</td><td>플라즈마가 식어 <b>저절로 꺼진다</b></td><td>제어봉을 넣고도 남은 열을 계속 식혀야 한다</td></tr><tr><td>폐기물</td><td>구조재가 중성자를 맞아 방사화, T(반감기 약 12년) 관리</td><td>수만 년 이상 가는 고준위 폐기물</td></tr><tr><td>연료</td><td>바닷물의 D + 리튬에서 만드는 T</td><td>우라늄 채굴</td></tr><tr><td>CO₂</td><td>없음</td><td>없음</td></tr></table></div>
+<div class="only"><b>필기·자료 바로잡기</b> "핵융합은 방사성 폐기물이 전혀 없다"고 쓰면 틀린다. 생성물 헬륨은 깨끗하지만 <b>구조재 방사화와 삼중수소</b>가 남는다. 다만 오래가는 고준위 폐기물이 아니라는 점이 다르다. (2024 기말 1.2)</div>
+<h2 id="s7">7~8쪽<small>Mirror, Stellarator, Tokamak</small></h2>
+<div class="row"><div class="orig">Mirror: 양단 강자기장 반사, loss cone 누설. Stellarator: 3D 코일로 나선장, 플라즈마 전류 불필요, 정상 운전, 제작 난도. Tokamak: TF + 플라즈마 전류의 폴로이달 자기장, 최고 실적, 펄스·disruption</div><div class="exp">하전입자가 자기력선을 감고 도는 성질로 가둔다.</div></div>
+<div class="tw"><table><tr><th>방식</th><th>비유</th><th>장점</th><th>약점</th></tr><tr><td>미러</td><td>양 끝을 조인 튜브</td><td>단순</td><td>끝으로 샌다</td></tr><tr><td>스텔러레이터</td><td>코일 자체를 꽈배기로</td><td>계속 운전</td><td>코일 만들기가 매우 어렵다</td></tr><tr><td><b>토카막</b></td><td>도넛 + 플라즈마 전류</td><td>실적이 가장 좋다</td><td>펄스 운전, 갑자기 무너질 수 있다</td></tr></table></div>
+<div class="sol"><div class="solh">8쪽 손실 원뿔</div>sin²α = B<sub>min</sub>/B<sub>max</sub> = 1/4 → α = <b>30°</b>. 자기력선과 30°보다 작은 각으로 움직이는 입자는 새어 나간다.</div>
+<h2 id="s9">9쪽<small>Three Conditions: Lawson Triple Product</small></h2>
+<div class="row"><div class="orig">n = 연료이온 밀도, T = 온도, τ<sub>E</sub> = 에너지 가둠 시간. n T τ<sub>E</sub> ≥ 12T²/(⟨σv⟩E<sub>α</sub>)</div><div class="exp"><b>충분히 많이(n), 충분히 뜨겁게(T), 충분히 오래(τ)</b>. 셋의 곱이 문턱을 넘어야 불이 이어진다.</div></div>
+<div class="note"><b>필기</b> 작년 자료의 "핵융합 에너지 발생에 필요한 세 가지 조건": ① 연료(중수소, 삼중수소) ② 환경(1억 도 이상의 온도) ③ 핵융합 장치(플라즈마를 가두는 용기, 토카막).</div>
+<div class="exam"><b>시험</b> 2024 기말 1.1 "핵융합의 3요소". 작년 자료대로면 <b>연료, 온도(환경), 장치(가둠)</b>. 여기에 n, T, τ<sub>E</sub>를 함께 적어 주면 어느 쪽으로 물어도 맞다.</div>
+<div class="sol"><div class="solh">식은 어디서 오나</div>α 가열 ≥ 열손실: (n²/4)⟨σv⟩E<sub>α</sub> ≥ 3nT/τ<sub>E</sub>. 양변을 정리해 nτ<sub>E</sub>를 남기고 T를 곱하면 원문 식이다.</div>
+<h2 id="s10">10쪽<small>B⁴ Scaling</small></h2>
+<div class="row"><div class="orig">p<sub>m</sub> = B²/(2μ₀). p = βp<sub>m</sub> = 2nT. P<sub>fus</sub>/V = (n²/4)⟨σv⟩E<sub>DT</sub> ∝ β²B⁴. B를 2배 → 출력밀도 16배, 자기압 4배. 5.3 T → 11.2 MPa</div><div class="exp"><b>이 장에서 가장 중요한 식.</b> 센 자석을 쓰면 왜 작게 만들 수 있는지가 여기 있다.</div></div>
+<div class="sol"><div class="solh">두 단계로 외우기</div>① 자기장이 버티는 압력은 B²에 비례, 플라즈마 압력은 그 중 β만큼: p = βB²/(2μ₀)<br>② 온도가 같으면 압력 ∝ 밀도 n, 부딪히는 횟수 ∝ n²: 출력 ∝ p² → <b>β²B⁴</b></div>
+<figure><svg viewBox="0 0 420 220" style="max-width:420px" role="img"><line x1="46.0" y1="190" x2="46.0" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="46.0" y="205" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">1</text><line x1="118.39999999999998" y1="190" x2="118.39999999999998" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="118.39999999999998" y="205" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">1.2</text><line x1="190.79999999999995" y1="190" x2="190.79999999999995" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="190.79999999999995" y="205" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">1.4</text><line x1="263.20000000000005" y1="190" x2="263.20000000000005" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="263.20000000000005" y="205" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">1.6</text><line x1="335.6" y1="190" x2="335.6" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="335.6" y="205" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">1.8</text><line x1="408.0" y1="190" x2="408.0" y2="10" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="408.0" y="205" fill="#5b6472" font-size="11" text-anchor="middle" font-weight="400">2</text><line x1="46" y1="190.0" x2="408" y2="190.0" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="194.0" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">0</text><line x1="46" y1="137.05882352941177" x2="408" y2="137.05882352941177" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="141.05882352941177" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">5</text><line x1="46" y1="84.11764705882352" x2="408" y2="84.11764705882352" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="88.11764705882352" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">10</text><line x1="46" y1="31.176470588235304" x2="408" y2="31.176470588235304" stroke="#e6ebf1" stroke-width="1" stroke-dasharray=""/><text x="40" y="35.176470588235304" fill="#5b6472" font-size="11" text-anchor="end" font-weight="400">15</text><line x1="46" y1="190" x2="408" y2="190" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="46" y1="190" x2="46" y2="10" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><text x="227.0" y="217" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">자기장 (기준의 몇 배)</text><text x="50" y="21" fill="#1a1a1a" font-size="12" text-anchor="start" font-weight="400">몇 배</text><polyline fill="none" stroke="#c0392b" stroke-width="2.2"  points="46.0,179.4 52.1,178.7 58.3,177.9 64.4,177.1 70.5,176.2 76.7,175.3 82.8,174.4 88.9,173.4 95.1,172.4 101.2,171.3 107.4,170.2 113.5,169.0 119.6,167.8 125.8,166.5 131.9,165.2 138.0,163.8 144.2,162.4 150.3,160.8 156.4,159.3 162.6,157.7 168.7,156.0 174.8,154.2 181.0,152.4 187.1,150.5 193.3,148.5 199.4,146.5 205.5,144.4 211.7,142.2 217.8,139.9 223.9,137.6 230.1,135.2 236.2,132.7 242.3,130.1 248.5,127.4 254.6,124.6 260.7,121.8 266.9,118.8 273.0,115.8 279.2,112.6 285.3,109.4 291.4,106.1 297.6,102.6 303.7,99.1 309.8,95.4 316.0,91.7 322.1,87.8 328.2,83.8 334.4,79.7 340.5,75.5 346.6,71.1 352.8,66.7 358.9,62.1 365.1,57.3 371.2,52.5 377.3,47.5 383.5,42.4 389.6,37.2 395.7,31.8 401.9,26.3 408.0,20.6"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="402" y="26" fill="#c0392b" font-size="12.5" text-anchor="end" font-weight="700">출력밀도 ∝ B⁴</text><polyline fill="none" stroke="#2563b8" stroke-width="2.2"  points="46.0,179.4 52.1,179.0 58.3,178.7 64.4,178.3 70.5,177.9 76.7,177.5 82.8,177.1 88.9,176.8 95.1,176.3 101.2,175.9 107.4,175.5 113.5,175.1 119.6,174.7 125.8,174.2 131.9,173.8 138.0,173.3 144.2,172.9 150.3,172.4 156.4,172.0 162.6,171.5 168.7,171.0 174.8,170.5 181.0,170.0 187.1,169.5 193.3,169.0 199.4,168.5 205.5,168.0 211.7,167.5 217.8,167.0 223.9,166.4 230.1,165.9 236.2,165.4 242.3,164.8 248.5,164.3 254.6,163.7 260.7,163.1 266.9,162.5 273.0,162.0 279.2,161.4 285.3,160.8 291.4,160.2 297.6,159.6 303.7,159.0 309.8,158.4 316.0,157.7 322.1,157.1 328.2,156.5 334.4,155.8 340.5,155.2 346.6,154.5 352.8,153.9 358.9,153.2 365.1,152.5 371.2,151.8 377.3,151.2 383.5,150.5 389.6,149.8 395.7,149.1 401.9,148.4 408.0,147.6"/><text stroke="#fff" stroke-width="4" paint-order="stroke" x="402" y="43" fill="#2563b8" font-size="12.5" text-anchor="end" font-weight="700">자기압 ∝ B²</text></svg><figcaption>자기장을 2배로 하면 출력밀도 16배, 대신 구조물이 받는 압력도 4배</figcaption></figure>
+<div class="exam"><b>시험</b> 2026 기말 4번 (2): 5 T를 6 T로 → (6/5)⁴ = <b>2.07배</b>. 자기압은 1.44배.</div>
+<div class="sol"><div class="solh">검산</div>5.3²/(2×4π×10⁻⁷) = 1.118×10⁷ Pa = 11.2 MPa ✓</div>
+<h2 id="s11">11~12쪽<small>ITER Magnet Layout</small></h2>
+<div class="row"><div class="orig">TF: 18개 Nb₃Sn, B₀ 5.3 T, 도체 최대 11.8 T, 68 kA, 41 GJ. CS: 6 모듈 Nb₃Sn, 13.1 T. PF: 6개 NbTi, 최대 지름 24 m</div><div class="exp">도넛 단면을 옆에서 잘라 본 그림으로 위치부터 잡자.</div></div>
+<figure><svg viewBox="0 0 430 250" style="max-width:430px" role="img"><rect x="196" y="55" width="30" height="140" fill="#c0392b" fill-opacity=".25" stroke="#c0392b"/><path d="M179,60 L179,190 Q171,215 136,212 Q71,190 71,125 Q71,60 136,38 Q171,35 179,60 Z" fill="none" stroke="#2563b8" stroke-width="5"/><ellipse cx="129" cy="125" rx="33" ry="52" fill="#f7c6e0" stroke="#c2418a"/><path d="M243,60 L243,190 Q251,215 286,212 Q351,190 351,125 Q351,60 286,38 Q251,35 243,60 Z" fill="none" stroke="#2563b8" stroke-width="5"/><ellipse cx="293" cy="125" rx="33" ry="52" fill="#f7c6e0" stroke="#c2418a"/><rect x="142" y="10" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="52" y="38" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="34" y="93" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="34" y="145" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="52" y="200" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="142" y="226" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="262" y="10" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="352" y="38" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="370" y="93" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="370" y="145" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="352" y="200" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><rect x="262" y="226" width="18" height="14" fill="#2f7d4a" fill-opacity=".5" stroke="#2f7d4a"/><text x="211" y="130" fill="#c0392b" font-size="14" text-anchor="middle" font-weight="400">CS</text><text x="293" y="130" fill="#a02c70" font-size="12" text-anchor="middle" font-weight="400">플라즈마</text><text x="129" y="130" fill="#a02c70" font-size="12" text-anchor="middle" font-weight="400">플라즈마</text><text x="398" y="70" fill="#2f7d4a" font-size="15" text-anchor="middle" font-weight="400">PF</text><text x="330" y="200" fill="#2563b8" font-size="15" text-anchor="start" font-weight="400">TF</text></svg><figcaption>가운데 기둥이 CS, D자가 TF, 바깥을 수평으로 도는 고리(단면은 네모)가 PF</figcaption></figure>
+<h2 id="s13">13~17쪽<small>Central Solenoid: Flux Swing</small></h2>
+<div class="row"><div class="orig">CS = 변압기 1차 권선, 플라즈마 = 1턴 2차 권선. V<sub>loop</sub> = −dΨ/dt. I<sub>CS</sub>: +40 kA → 0 → −42.85 kA, I<sub>p</sub>: 0 → 15 MA. 램프업 2.40 V×100 s = 240 V·s, 평탄부 0.075 V×400 s = 30 V·s, 합 270 V·s</div><div class="exp">CS 전류를 <b>계속 변화시켜야</b> 플라즈마에 전압이 걸린다.</div></div>
+<div class="note"><b>필기</b> "1차 코일", "자속 변화량에 의해 운전 시간 제한", "펄스 운전의 주원인", 13 T 이상의 고자장과 큰 로렌츠 힘을 버텨야 해서 Nb₃Sn과 특수 재킷 사용.</div>
+<div class="fig"><b>쉽게 말하면</b> 주사기로 물을 밀어내는 것과 같다. 끝까지 밀면 더 나올 게 없다. 그래서 +40 kA에서 시작해 −40 kA쯤까지 <b>양쪽을 다 써서</b> 시간을 번다.</div>
+<div class="key"><b>정리</b> CS 전류가 0을 지나 음수가 되어도 <b>변화하는 방향이 같으면</b> 전압도 계속 같은 방향이다. 중요한 건 값이 아니라 기울기.</div>
+<h2 id="s18">18~20쪽<small>Toroidal Field Magnet</small></h2>
+<div class="row"><div class="orig">B<sub>φ</sub>(R) = B₀R₀/R. R = 4.2 m: 7.8 T, 6.2 m: 5.3 T, 8.2 m: 4.0 T. 도체 위 최대 11.8 T. 18개 D형, 직류 68 kA</div><div class="exp">도넛을 <b>따라 도는</b> 방향의 주 자기장. 입자가 이 선을 감고 돌아 벽에 안 닿는다.</div></div>
+<div class="note"><b>필기</b> 입자 가둠, 나선 운동(gyromotion). 코일이 유한 개(ITER 18개)라 자기장이 울퉁불퉁한 <b>리플</b>이 생기고, 고에너지 입자 손실의 원인. 자석끼리 안쪽으로 당기는 구심력이 수만 톤.</div>
+<div class="sol"><div class="solh">검산</div>5.3×6.2/4.2 = 7.82 ✓, 5.3×6.2/8.2 = 4.01 ✓</div>
+<div class="sol"><div class="solh">왜 1/R인가</div>도넛 구멍 안을 지나는 전류 NI는 정해져 있고, 앙페르 법칙 B·2πR = μ₀NI. 안쪽일수록 원둘레가 짧아 <b>세다</b>. 그래서 도체 최대 자기장은 안쪽 다리에 걸린다.</div>
+<div class="sol"><div class="solh">D자인 이유</div>안쪽이 세서 원형이면 힘이 고르지 않아 크게 휜다. D자로 만들면 휨이 줄고, 길쭉한 플라즈마도 담는다.</div>
+<h2 id="s21">21~24쪽<small>Particle Drift and Plasma Current</small></h2>
+<div class="row"><div class="orig">r<sub>L</sub> = mv/(|q|B): D⁺ 8 keV, 5.3 T → 3.4 mm. TF만으로는 표류로 위아래 전하가 갈라져 바깥으로 밀려난다. I<sub>p</sub>가 만든 B<sub>θ</sub>가 자기력선을 비틀어 단락. 저항 η ∝ T<sup>−3/2</sup> → 저항 가열만으로는 부족, NBI·RF 필요</div><div class="exp"><b>비틀린 나선</b>이어야 비로소 갇힌다.</div></div>
+<div class="note"><b>필기</b> "2차 코일 역할 & 폴로이달 자기장 생성", TF만으로는 도넛 바깥으로 흐르는 drift를 못 막음. 초기엔 저항 때문에 전류로 가열되지만 고온이 되면 저항이 떨어져 외부 가열(NBI, RF)이 필수.</div>
+<div class="fig"><b>쉽게 말하면</b> 꿀을 숟가락으로 떠서 <b>돌리면</b> 안 떨어진다. 자기력선이 위아래를 번갈아 지나가니 위로 몰린 전하와 아래로 몰린 전하가 섞여 사라진다.</div>
+<h2 id="s25">25~27쪽<small>Poloidal Field Magnet</small></h2>
+<div class="row"><div class="orig">f = J×B. 바깥으로 팽창하는 hoop force ≈ 351 MN을 수직 자기장 B<sub>Z</sub>로 눌러 평형. D형 단면, X-point로 불순물·열을 디버터로. 위아래로 튀는 수직 불안정(VDE)을 되돌림</div><div class="exp">플라즈마의 <b>위치와 모양</b>을 잡는 손.</div></div>
+<div class="note"><b>필기</b> ① 평형 ② 위치 제어 ③ 형상 제어. hoop force 상쇄, X-point로 불순물 제거, VDE는 고속 피드백으로 억제.</div>
+<div class="sol"><div class="solh">왜 부풀어 오르나</div>고리 모양 전류는 안쪽 자기장이 더 촘촘해 바깥으로 밀린다. 전류 고리는 늘 <b>커지려고</b> 한다. PF가 수직 자기장을 걸어 J×B로 안쪽에 되민다.</div>
+<div class="tw"><table><tr><th></th><th>CS</th><th>TF</th><th>PF</th></tr><tr><td>위치</td><td>도넛 <b>가운데 기둥</b></td><td>도넛을 감싸는 <b>D자 18개</b></td><td>TF <b>바깥을 수평으로</b> 도는 고리 6개</td></tr><tr><td>하는 일</td><td>변압기 1차, 플라즈마 전류를 만들고 유지</td><td>도넛 방향 주 자기장, 가둠</td><td>평형, 위치, 형상</td></tr><tr><td>운전</td><td>펄스(계속 변화)</td><td>직류</td><td>빠른 제어</td></tr><tr><td>ITER 재료</td><td>Nb₃Sn</td><td>Nb₃Sn</td><td>NbTi</td></tr></table></div>
+<div class="exam"><b>시험</b> 이 표가 2025 기말 6번과 2026 기말 4번 (1)의 답이다. 2025년 문제의 "SC"는 CS로 읽으면 된다.</div>
+<h2 id="s28">28~29쪽<small>Ampere-Turns, Six Tokamaks</small></h2>
+<div class="row"><div class="orig">NI = 2πB₀R₀/μ₀ = 2π(5.3)(6.2)/(4π×10⁻⁷) = 164.3 MA. 18×134×68 kA = 164.0 MA. SPARC: R₀ 1.85 m, B₀ 12.2 T, 도체 23 T, REBCO. KSTAR: 1.8 m, 3.5 T, Nb₃Sn</div><div class="exp">SPARC는 ITER의 <b>1/3 크기</b>인데 자기장이 2.3배다.</div></div>
+<div class="sol"><div class="solh">B⁴로 따져 보기</div>(12.2/5.3)⁴ = <b>28배</b>. β가 같다면 같은 부피에서 28배가 나온다. 그래서 REBCO가 "작은 핵융합로"의 열쇠다. 대신 자기압이 23²/11.8² = 3.8배라 구조가 문제다.</div>
+<h2 id="s30">30~34쪽<small>Power Demand, World Status</small></h2>
+<div class="row"><div class="orig">데이터센터 2025년 약 485 TWh → 2030년 약 950 TWh(IEA 2026). 핵융합 장치 174건, 민간 56개사. 미국: 과학·민간 우위, 중국: 공공 재원·공급망 우위</div><div class="exp">왜 지금 뛰어드나: <b>에너지 안보, AI 전력, 탄소중립</b>.</div></div>
+<div class="note"><b>필기</b> "상용화 경쟁의 시대로 전환", 미국은 민간 스타트업, 중국은 국가 주도 인프라.</div>
+<h2 id="s35">35~42쪽<small>ITER and KSTAR</small></h2>
+<div class="row"><div class="orig">Q = P<sub>fus</sub>/P<sub>in</sub> = 500 MW/50 MW = 10. 1985 제네바 회담 → 2006 7개국 협정. 2024 기준선: 2034 연구운전, 2039 D–T. KSTAR: R₀ 1.8 m, 3.5 T, 2008 첫 플라즈마, 1억 °C 48 s. 한국의 ITER 분담 약 9.1%</div><div class="exp"><b>Q</b>는 넣은 가열 출력 대비 나온 핵융합 출력.</div></div>
+<div class="note"><b>필기</b> ITER는 "핵융합 상용 가능성 검증을 위한 실험 단계의 국제 공동 연구 장치", "아직까지는 실험·제작 단계". CDA는 "설계 제작 이전에 시스템의 개념 및 타당성 검토". "단일 국가로는 이 규모의 프로젝트 불가".</div>
+<div class="sol"><div class="solh">Q = 10에서 스스로 데우는 몫</div>α가 500의 1/5 = 100 MW, 외부 50 MW → 100/150 = <b>67%</b> ✓. ITER는 전기를 만들지 않는 <b>실험로</b>다. 이 말을 꼭 붙일 것.</div>
+<h2 id="s43">43~58쪽<small>Private Companies, China, Korea</small></h2>
+<div class="row"><div class="orig">CFS: SPARC(Q > 2 목표) → ARC(순전력 400 MWe 설계). Helion·TAE: FRC. Tokamak Energy: 구형 토카막. 중국 EAST(H-mode 1,066 s), BEST, CRAFT. 한국: 나주 실증 인프라, SUCCEX(도체 시험), CPD(≈4.0 m, ≈8.5 T)</div><div class="exp">회사마다 다르지만 토카막 쪽은 한 방향이다: <b>REBCO로 자기장을 높여 작게</b>.</div></div>
+<div class="key"><b>정리</b> 숫자를 외우기보다 <b>실측·설계·목표</b>를 가리는 눈을 묻는 부분이다. "2027년 가동 목표"는 아직 일어난 일이 아니다.</div>
+<h2 id="s59">59~63쪽<small>ITER CICC, REBCO Cables</small></h2>
+<div class="row"><div class="orig">ITER TF 도체: Nb₃Sn 900 + Cu 522 가닥, 공극률 30%, 68 kA. REBCO는 얇은 띠라 여러 장을 묶어야 30–80 kA. Roebel: 완전 전치. TSTC: 적층 후 꼬기. CORC: 둥근 심에 감기. VIPER: 홈에 쌓고 납땜. SICC: 꼬지 않고 쌓기</div><div class="exp">CICC는 2장에서 본 "관 속의 전선 다발에 헬륨을 흘리는" 도체.</div></div>
+<div class="note"><b>필기</b> SICC: HTS 선재를 꼬지 않고(non-twisted) 쌓아 금속 관에 넣은 형태. 공정이 단순하고 기계적 강성이 우수. 한국이 K-DEMO 및 상용화에 쓰려고 개발.</div>
+<div class="tw"><table><tr><th>구조</th><th>한마디로</th><th>장점</th><th>약점</th></tr><tr><td>Roebel</td><td>띠를 지그재그로 잘라 엮기</td><td>가닥마다 전류가 고름, 손실 적음</td><td>잘라 내는 손실</td></tr><tr><td>TSTC</td><td>쌓아서 비틀기</td><td>단순</td><td>전치 안 됨</td></tr><tr><td>CORC</td><td>둥근 심에 나선으로 감기</td><td>어느 쪽으로나 잘 휜다</td><td>전류밀도 낮음</td></tr><tr><td>VIPER</td><td>꼬인 홈에 쌓고 납땜</td><td>튼튼하고 안정</td><td>무거움</td></tr><tr><td>SICC</td><td>꼬지 않고 쌓기</td><td>만들기 쉽고 단단</td><td>꼬임이 없어 교류 손실</td></tr></table></div>
+<h2 id="s64">64~65쪽<small>Bending and Compression Tests</small></h2>
+<div class="row"><div class="orig">ε ≈ y/R. 20매 적층: 최외곽 테이프가 굽힘 반경 약 0.2 m에서 10% 이상 열화. PIT VIPER 45°: 600 MPa까지 비가역 열화 없음, 700 MPa 후 I<sub>c</sub> 86%</div><div class="exp">REBCO는 <b>세라믹</b>이라 늘어나면 금이 간다. 바깥쪽 띠일수록 많이 늘어난다.</div></div>
+<div class="sol"><div class="solh">어림</div>중립면에서 2 mm 떨어진 띠를 반지름 0.4 m로 굽히면 ε = 0.002/0.4 = <b>0.5%</b>.</div>
+<h2 id="s66">66쪽<small>Cryogenic Power</small></h2>
+<div class="row"><div class="orig">W/Q = (T<sub>h</sub> − T<sub>c</sub>)/T<sub>c</sub>. 4.5 K: 65.7, 20 K: 14.0, 77 K: 2.9 W/W</div><div class="exp">저온에서 1 W를 퍼내는 데 드는 <b>최소</b> 전기.</div></div>
+<div class="tw"><table><tr><th>운전 온도</th><th>계산</th><th>W/W</th></tr><tr><td>4.5 K (LTS)</td><td>(300−4.5)/4.5</td><td><b>65.7</b></td></tr><tr><td>20 K (HTS)</td><td>(300−20)/20</td><td><b>14.0</b></td></tr><tr><td>77 K (액체질소)</td><td>(300−77)/77</td><td><b>2.9</b></td></tr></table></div>
+<div class="key"><b>정리</b> 4.5 K → 20 K로 올리면 65.7/14 = <b>4.7배</b> 덜 든다. HTS를 쓰는 둘째 이유.</div>
+<h2 id="s67">67~70쪽<small>41 GJ Fast Discharge, Fiber Sensors</small></h2>
+<div class="row"><div class="orig">E = ½LI². V₀ = I₀R, τ = L/R, I = I₀e<sup>−t/τ</sup>. 41 GJ, 68 kA → L = 17.7 H. τ = 15 s 가정 → R = 1.18 Ω, V₀ = 80.4 kV. FBG 광섬유: 전압보다 먼저 전조 포착</div><div class="exp">4장의 외부 덤프를 ITER 숫자로.</div></div>
+<div class="sol"><div class="solh">검산</div>L = 2×41×10⁹/68,000² = <b>17.7 H</b>, R = 17.7/15 = <b>1.18 Ω</b>, V₀ = 68 kA×1.18 = <b>80 kV</b> ✓</div>
+<div class="sol"><div class="solh">80 kV의 뜻</div>너무 높아 절연이 못 버틴다. 그래서 실제로는 코일을 <b>여러 묶음으로 나누어</b> 묶음마다 저항을 단다.</div>
+<div class="sol"><div class="solh">왜 광섬유인가</div>HTS는 퀜치가 천천히 번져 전압이 늦게 뜬다(3장). 빛의 파장으로 온도 변화를 직접 보면 <b>더 빨리</b> 안다. 70쪽: 이 시험에서도 실제 방전은 전압 신호가 걸었다.</div>
+<h2 id="e1">기출 — 토카막<small>2026 기말 4번</small></h2>
+<div class="sol"><div class="solh">(1) 세 자석의 위치와 기능</div>25~27쪽 표. 한 줄씩: CS는 전류를 변화시켜 플라즈마 전류를 유도, TF는 도넛 방향 주 자기장으로 가둠, PF는 평형·위치·형상과 hoop force 상쇄.</div>
+<div class="sol"><div class="solh">(2) B가 5 T에서 6 T로</div>p = βB²/(2μ₀), 출력 ∝ p² → β²B⁴ → (6/5)⁴ = <b>2.07배</b></div>
+<div class="sol"><div class="solh">(3) 안전성과 환경성</div>안전: 연쇄반응이 아니라서 이상이 생기면 꺼진다, 노심용융 없음. 환경: CO₂ 없음, 생성물은 헬륨, T의 반감기 약 12년. 단 <b>구조재 방사화와 T 관리</b>는 필요.</div>
+<h2 id="e4">기출 — 2023~2025<small></small></h2>
+<div class="sol"><div class="solh">2024 기말 1.3 자석의 모양과 역할</div>도넛(토로이드) 모양으로 가두고, TF 코일 하나하나는 D자. 1억 도 플라즈마는 어떤 그릇에도 못 담으니 <b>자기장이 그릇</b>이다. 구리로 이만한 자기장을 계속 내면 저항 손실이 너무 커서 초전도를 쓴다.</div>
+<div class="sol"><div class="solh">2023 중간 4번 B 핵융합의 개념과 초전도 자석</div>D + T → He + n + 17.6 MeV를 쓰고(4쪽), 가둠에 자기장이 필요한 까닭 → TF·CS·PF의 역할 → 출력 ∝ B⁴이라 고자기장이 유리, 순서로.</div>
+<div class="sol"><div class="solh">2025 기말 5번</div>5~6쪽 표의 "사고가 나면"과 "폐기물" 두 줄.</div>
+<h2 id="e2">한 장 요약<small></small></h2>
+<details class="q"><summary>출력밀도는 자기장의 몇 제곱에 비례하나?</summary><div>β가 같으면 4제곱</div></details>
+<details class="q"><summary>토카막이 펄스로 운전되는 이유는?</summary><div>CS가 줄 수 있는 자속 변화량에 한계가 있어서</div></details>
+<details class="q"><summary>TF만으로 가둘 수 없는 이유는?</summary><div>표류로 전하가 위아래로 갈라져 바깥으로 밀려난다. 플라즈마 전류의 폴로이달 자기장으로 자기력선을 비틀어야 한다.</div></details>
+<details class="q"><summary>D–T 반응에서 플라즈마를 데우는 것은?</summary><div>헬륨(α, 3.5 MeV). 중성자는 전하가 없어 빠져나간다.</div></details>
+<details class="q"><summary>Q = 10이면 전기가 10배 나온다는 뜻인가?</summary><div>아니다. 넣은 <b>가열 출력</b>의 10배 핵융합 열출력이 나온다는 뜻이다.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 2026 강의자료 9장 70쪽을 줄여 옮긴 것. 필기는 작년 자료(8장 "핵융합과 고온초전도 기술")의 수강생 필기를 옮겼다. 각국 일정과 투자액, 성과는 강의자료에 적힌 그대로이고 따로 확인하지 않았다. 계산이 있는 쪽은 모두 다시 계산했다. 기말 4번의 5 T, 6 T는 복원본 풀이의 비 (6/5)에서 읽은 값이다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> ① "핵융합은 폐기물이 없다"는 흔한 오해 ② 2025 기말의 SC → CS</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
