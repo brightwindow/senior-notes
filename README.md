@@ -40,6 +40,8 @@
 | 자료구조 | Ch.6 우선순위 큐와 힙 | percolate up/down, buildHeap이 O(N)인 이유 |
 | 자료구조 | Ch.7 정렬 | insertion, heapsort, quicksort, 비교 정렬의 하한, radix |
 | 자료구조 | Ch.8 서로소 집합 (Union-Find) | union-by-size, 경로 압축, 미로. 3차 1번 |
+| 자료구조 | Ch.9-1 그래프: 순서와 최단 경로 | 위상 정렬, BFS·DFS, Dijkstra, EC·LC·slack, Floyd. 3차 2~5번 |
+| 자료구조 | Ch.9-2 그래프: 유량, 최소 신장 트리, NP | 최대 유량, Prim, Kruskal. 3차 6번 |
 
 ---
 
