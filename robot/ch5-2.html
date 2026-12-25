@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지능형로봇공학 Ch.5-2 — 6축 로봇의 역기구학 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>지능형로봇공학 Ch.5-2 — 6축 로봇의 역기구학 · 통합 해설</h1>
+<div class="intro">6축 로봇을 <b>둘로 쪼갠다.</b> 손목 세 축이 한 점에서 만나면, 그 점의 위치는 앞의 세 관절만으로 정해진다. 그래서 <b>① 위치로 θ₁~θ₃, ② 방향으로 θ₄~θ₆.</b> 중간고사 6번이 정확히 7~11쪽이다. 필기에 따르면 14쪽 뒤(Pieper)와 23쪽은 시험에서 뺀 부분이다.</div><div class="key"><b>시간이 없으면</b> 7쪽(쪼개기) → <b>8~9쪽(θ₁~θ₃) → 10~11쪽(θ₄~θ₆)</b> → 12쪽 → 부록 중간고사 6번.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 전체 지도 · 5단계</a><b class="pt">PUMA형 로봇</b><a href="#s1">1~5쪽 · Review, Overview</a><a href="#s6">6~7쪽 · 위치와 방향으로 쪼개기</a><a href="#s8">8쪽 · θ₁ — 위에서 내려다본다</a><a href="#s9">9쪽 · θ₂, θ₃ — 옆에서 보면 2링크</a><a href="#s10">10쪽 · θ₄, θ₅, θ₆ — 아는 것을 넘긴다</a><a href="#s11">11쪽 · Z-Y-Z 오일러각으로 마무리</a><a href="#s12">12쪽 · Stanford형 로봇 (RRPRRR)</a><b class="pt">일반 해 (Pieper) — 넘어간 부분</b><a href="#s13">13쪽 · IK solution for general 6DOF arm</a><a href="#s14">14~17쪽 · Pieper's solution</a><b class="pt">PUMA 560을 식으로 끝까지</b><a href="#s18">18쪽 · PUMA 560 — θ₁</a><a href="#s19">19쪽 · PUMA 560 — θ₃</a><a href="#s20">20쪽 · PUMA 560 — θ₂</a><a href="#s21">21~23쪽 · PUMA 560 — θ₄, θ₅, θ₆</a><b class="pt">5축 로봇</b><a href="#s24">24쪽 · Yaskawa L-3 — 5축이라 못 가는 자세가 있다</a><a href="#s25">25쪽 · Yaskawa L-3 — 풀이</a><a href="#s26">26쪽 · Summary</a><b class="pt">부록</b><a href="#e1" class=apx>2026 중간고사 6번 (학생 복원본) · zero-offset 6R PUMA형, 20점</a><a href="#e2" class=apx>모의고사 6번 세 개 · 숫자로 연습</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 전체 지도<small>5단계</small></h2>
+<div class="tw"><table><tr><th>단계</th><th>구하는 것</th><th>무엇으로</th></tr><tr><td>1</td><td>손목 중심 p</td><td>목표 T에서</td></tr><tr><td>2</td><td>θ₁</td><td>위에서 내려다본 그림: atan2</td></tr><tr><td>3</td><td>θ₃, θ₂</td><td>옆에서 본 그림: <b>2링크 팔</b> (Ch.5-1)</td></tr><tr><td>4</td><td>³₆R = (⁰₃R)ᵀ ⁰₆R</td><td>행렬 곱</td></tr><tr><td>5</td><td>θ₄, θ₅, θ₆</td><td><b>Z-Y-Z 오일러각</b> (Ch.3-2)</td></tr></table></div>
+<h2 id="s1">1~5쪽<small>Review, Overview</small></h2>
+<div class="row"><div class="orig">IK for 6R PUMA-type Arms / IK for RRPRRR Stanford Arm / Pieper's general IK solution / PUMA 560 Arm / Yaskawa Motoman L-3 Arm. (4~5쪽은 Ch.5-1과 같은 슬라이드)</div><div class="exp">앞 자료의 "세 축이 한 점에서 만나면 풀린다"를 실제로 해 본다.</div></div>
+<h2 id="s6">6~7쪽<small>위치와 방향으로 쪼개기</small></h2>
+<div class="row"><div class="orig">6 Revolute joints. 3 wrist joint axes intersect orthogonally at a common point! (the wrist center). 2 shoulder axes intersect orthogonally at a common point. We can decouple the problem into inverse-position and inverse-orientation subproblems</div><div class="exp">6개를 한꺼번에 → <b>3개 + 3개</b>.</div></div>
+<div class="fig"><b>왜 쪼개지나</b> 손목을 돌려 보자. 손바닥 방향은 바뀌지만 <b>손목 자체의 위치는 안 바뀐다.</b> 즉 손목 위치는 어깨와 팔꿈치(θ₁, θ₂, θ₃)만의 책임이다.</div>
+<div class="sol"><div class="solh">손목 중심 구하기</div>목표가 도구 끝으로 주어지면, 손목까지의 거리만큼 되돌아간다: <span class="eq">p = p<sub>tool</sub>−d<sub>6</sub>·Z<sub>6</sub></span>. 이 자료는 {6}의 원점이 곧 손목 중심이라 그대로 쓴다.</div>
+<h2 id="s8">8쪽<small>θ₁ — 위에서 내려다본다</small></h2>
+<div class="row"><div class="orig">We denote the wrist center p = (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>). Zero-offset case: θ₁ = atan2(p<sub>y</sub>, p<sub>x</sub>), θ₁ = atan2(p<sub>y</sub>, p<sub>x</sub>)+π. Nonzero-offset case: θ₁ = atan2(p<sub>y</sub>, p<sub>x</sub>) − atan2(d₁, √(r²−d₁²)), θ₁ = π + atan2(p<sub>y</sub>, p<sub>x</sub>) + atan2(−√(p<sub>x</sub>²+p<sub>y</sub>²−d₁²), d₁)</div><div class="exp">위에서 보면 평면 문제다.</div></div>
+<figure><svg viewBox="0 0 400 195" style="max-width:400px" role="img"><line x1="20" y1="170" x2="215" y2="170" stroke="#9aa6b4" stroke-width="1.5" stroke-dasharray=""/><line x1="40" y1="185" x2="40" y2="20" stroke="#9aa6b4" stroke-width="1.5" stroke-dasharray=""/><line x1="40" y1="170" x2="170" y2="50" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><polyline points="40,170 11,138 141,18" fill="none" stroke="#2563b8" stroke-width="0"/><line x1="40" y1="170" x2="17.1" y2="120.0" stroke="#c0392b" stroke-width="5" stroke-dasharray=""/><line x1="17.1" y1="120.0" x2="170" y2="50" stroke="#2563b8" stroke-width="5" stroke-dasharray=""/><line x1="40" y1="170" x2="212.8" y2="90.9" stroke="#2f7d4a" stroke-width="1.6" stroke-dasharray=""/><circle cx="40" cy="170" r="3.5" fill="#1a1a1a"/><circle cx="170" cy="50" r="3.5" fill="#1a1a1a"/><text x="178" y="46" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">p (위에서 봄)</text><text x="11.100000000000001" y="145.0" fill="#c0392b" font-size="13" text-anchor="end" font-weight="400">d₁</text><text x="90" y="62" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">팔</text><text x="222" y="132" fill="#2f7d4a" font-size="12.5" text-anchor="start" font-weight="400">몸 앞 방향 θ₁</text><text x="112" y="122" fill="#9aa6b4" font-size="13" text-anchor="middle" font-weight="400">r</text></svg><figcaption>어깨가 옆으로 d₁만큼 나와 있으면, 목표 방향과 몸 방향이 조금 다르다</figcaption></figure>
+<div class="sol"><div class="solh">유도</div>빗변 r, 한 변 d₁인 직각삼각형. 나머지 변은 <span class="eq">√(r<sup>2</sup>−d<sub>1</sub><sup>2</sup>)</span>. 두 방향의 차이가 atan2(d₁, √(r²−d₁²))라서 빼 준다.<br>둘째 해는 <b>뒤로 돌아서</b> 닿는 자세다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> offset이 있을 때 <b>두 번째 식의 atan2 인수 순서가 잘못</b>됐다.<br>맞는 식: <b><span class="eq">θ<sub>1</sub> = π+atan2(p<sub>y</sub>, p<sub>x</sub>)</span> + <span class="eq">atan2(d<sub>1</sub>, √(p<sub>x</sub><sup>2</sup>+p<sub>y</sub><sup>2</sup>−d<sub>1</sub><sup>2</sup>))</span></b><br>같은 뜻으로 <span class="eq">θ<sub>1</sub> = atan2(p<sub>y</sub>, p<sub>x</sub>)−atan2(d<sub>1</sub>, −√(…))</span>. 확인: p = (4, 3), d₁ = 3이면 슬라이드 식은 163.7°(정기구학에 넣으면 p로 안 돌아옴), 고친 식은 253.7° = −106.3°(돌아옴). 18쪽의 θ₁ 식(±가 루트에 붙음)이 맞는 형태다.</div>
+<div class="note"><b>필기</b> 오른쪽 그림에 <span class="hand">로봇팔</span>(위쪽 변), <span class="hand">몸 중심</span>(원점을 지나는 선). 맞다.</div>
+<h2 id="s9">9쪽<small>θ₂, θ₃ — 옆에서 보면 2링크</small></h2>
+<div class="row"><div class="orig">Once θ₁ is known, θ₂, θ₃ can be found by solving the IK problem for a planar two-link chain. cosθ₃ = (p<sub>x</sub>²+p<sub>y</sub>²+p<sub>z</sub>²−d₁²−a₂²−a₃²)/(2a₂a₃) = D. θ₃ = atan2(±√(1−D²), D). θ₂ = atan2(p<sub>z</sub>, √(p<sub>x</sub>²+p<sub>y</sub>²−d₁²)) − atan2(a₃s₃, a₂+a₃c₃)</div><div class="exp">가로 = 앞으로 뻗은 거리 <span class="eq">√(r<sup>2</sup>−d<sub>1</sub><sup>2</sup>)</span>, 세로 = p<sub>z</sub>. 나머지는 Ch.5-1 13쪽과 한 글자도 다르지 않다.</div></div>
+<div class="exam"><b>뒤로 도는 θ₁을 골랐다면</b> 팔이 몸 뒤로 뻗는 것이니 가로 거리에 <b>마이너스</b>를 붙인다: <span class="eq">θ<sub>2</sub> = atan2(p<sub>z</sub>, −√(…))−atan2(a<sub>3</sub>s<sub>3</sub>, a<sub>2</sub>+a<sub>3</sub>c<sub>3</sub>)</span>. 이걸 안 하면 4개 중 2개가 틀린다.</div>
+<div class="exam"><b>시험</b> θ₁ 두 개 × θ₃ 두 개 = <b>위치 해 4개</b>.</div>
+<h2 id="s10">10쪽<small>θ₄, θ₅, θ₆ — 아는 것을 넘긴다</small></h2>
+<div class="row"><div class="orig">Now we know θ₁, θ₂, θ₃. ⁰₃T⁻¹ ⁰₆T = ³₄T ⁴₅T ⁵₆T = R<sub>X</sub>(−90°)D<sub>X</sub>(a₃)R<sub>Z</sub>(θ₄)D<sub>Z</sub>(d₄)·R<sub>X</sub>(90°)R<sub>Z</sub>(θ₅)·R<sub>X</sub>(−90°)R<sub>Z</sub>(θ₆). R = R<sub>X</sub>(−90°)R<sub>Z</sub>(θ₄)R<sub>X</sub>(90°)R<sub>Z</sub>(θ₅)R<sub>X</sub>(−90°)R<sub>Z</sub>(θ₆). R<sub>X</sub>(90°)R = R<sub>Z</sub>(θ₄)[R<sub>X</sub>(90°)R<sub>Z</sub>(θ₅)R<sub>X</sub>(−90°)]R<sub>Z</sub>(θ₆) = R<sub>Z</sub>(θ₄)R<sub>Y</sub>(θ₅)R<sub>Z</sub>(θ₆)</div><div class="exp">아는 것(⁰₃T, ⁰₆T)은 왼쪽, 모르는 것은 오른쪽. 회전만 보면 이동 D는 다 사라진다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> <span class="eq">R<sub>x</sub>(90°)R<sub>z</sub>(θ<sub>5</sub>)R<sub>x</sub>(−90°) = R<sub>y</sub>(−θ<sub>5</sub>)</span>다. z축을 x축으로 90° 돌리면 <b>−y축</b>이 되기 때문이다. 그대로 쓰면 θ₅의 부호가 반대로 나온다. 코드로 곱해 확인했다.</div>
+<div class="note"><b>필기</b> ⁰₆T에 <span class="hand">given</span>, 앞 세 개에 <span class="hand">θ₁ θ₂ θ₃</span>. 맞다.</div>
+<h2 id="s11">11쪽<small>Z-Y-Z 오일러각으로 마무리</small></h2>
+<div class="row"><div class="orig">Which is Z-Y-Z Euler angle equation! β = −atan2(√(r₃₁²+r₃₁²), r₃₃), α = atan2(r₂₃/sinβ, r₁₃/sinβ), γ = atan2(r₃₂/sinβ, −r₃₁/sinβ)</div><div class="exp">각도 꺼내는 공식은 이미 배운 것(Ch.3-2 34쪽).</div></div>
+<div class="sol"><div class="solh">정리한 공식</div><span class="eq">M = R<sub>x</sub>(90°)·<sup>3</sup><sub>6</sub>R</span>, 즉 M의 1행 = R의 1행, <b>2행 = −(R의 3행), 3행 = R의 2행</b><br><span class="eq">β = atan2(√(m<sub>31</sub><sup>2</sup>+m<sub>32</sub><sup>2</sup>), m<sub>33</sub>)</span> → <b>θ₅ = −β</b><br><span class="eq">θ<sub>4</sub> = atan2(m<sub>23</sub>, m<sub>13</sub>)</span>, <span class="eq">θ<sub>6</sub> = atan2(m<sub>32</sub>, −m<sub>31</sub>)</span> (sinβ &gt; 0일 때)<br>다른 해: <b>(θ₄+180°, −θ₅, θ₆+180°)</b></div>
+<div class="only"><b>필기·자료 바로잡기</b> β 식에 Ch.3-2 34쪽과 같은 오류가 있다: 루트 안은 <b>r₃₁²+r₃₂²</b>, 앞의 −는 없다. (앞의 −와 10쪽의 부호 실수가 겹쳐 우연히 θ₅ = −β와 맞아 보이기도 하는데, α와 γ까지 맞추려면 위처럼 정리하는 게 안전하다.)</div>
+<div class="fig"><b>손목이 쭉 펴지면</b> θ₅ = 0이면 축 4와 축 6이 일직선이 된다. 둘 중 누가 돌아도 같아서 <b>θ₄+θ₆만</b> 정해진다. 이것이 손목 특이점(singularity)이다.</div>
+<h2 id="s12">12쪽<small>Stanford형 로봇 (RRPRRR)</small></h2>
+<div class="row"><div class="orig">θ₁ = atan2(p<sub>y</sub>, p<sub>x</sub>), θ₂ = atan2(s, r) / θ₁ = π+atan2(p<sub>y</sub>, p<sub>x</sub>), θ₂ = π−atan2(s, r). (θ₃+a₂)² = r²+s², θ₃ = √(p<sub>x</sub>²+p<sub>y</sub>²+(p<sub>z</sub>−d₁)²) − a₂. RRPRRR Arm with a prismatic elbow joint</div><div class="exp">팔꿈치가 <b>늘어나는</b> 로봇. 2링크 대신 거리 하나만 맞추면 되니 더 쉽다. r은 가로, s = p<sub>z</sub>−d₁은 세로.</div></div>
+<div class="note"><b>필기</b> 그림에 팔이 뒤로 넘어가는 모양을 스케치하고 θ₃ 식에 밑줄. 음의 길이는 없으니 θ₃은 해가 하나, <b>위치 해는 2개</b>다.</div>
+<h2 id="s13">13쪽<small>IK solution for general 6DOF arm</small></h2>
+<div class="row"><div class="orig">We can NOT get a closed-form IK solution for general 6DOF arm. We can, if 3 neighboring joint axes intersect at a point (sufficient condition). Pieper's theorem …</div><div class="exp">이 조건 한 줄은 시험에 나올 수 있다.</div></div>
+<h2 id="s14">14~17쪽<small>Pieper's solution</small></h2>
+<div class="row"><div class="orig">Wrist center position ⁰P<sub>4ORG</sub> = ⁰₁T ¹₂T ²₃T ³P<sub>4ORG</sub>. f₁, f₂, f₃: θ₃만의 함수. g₁, g₂, g₃: θ₂와 f의 함수. r = g₁²+g₂²+g₃² = (k₁c₂+k₂s₂)2a₁+k₃, z = (k₁s₂−k₂c₂)sα₁+k₄. 1. a₁ = 0이면 r = k₃ (θ₃만의 식) 2. sα₁ = 0이면 z = k₄ 3. 그 밖에는 (r−k₃)²/4a₁² + (z−k₄)²/s²α₁ = k₁²+k₂² → 4차식</div><div class="exp">아이디어만 본다. <b>거리와 높이는 θ₁과 무관</b>하다(허리를 돌려도 안 변한다). 두 식에서 θ₂를 없애면 θ₃ 하나짜리 식이 남고, tan(θ/2) 치환으로 4차 이하 다항식이 되어 풀린다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">직접 X, 넘어가</span>. 식 r, z를 임의의 값으로 확인했고 맞다. 단, 여기서 r은 거리가 아니라 <b>거리의 제곱</b>이다.</div>
+<h2 id="s18">18쪽<small>PUMA 560 — θ₁</small></h2>
+<div class="row"><div class="orig">⁰₁T⁻¹ ⁰₆T = ¹₆T의 (2, 4) 원소: −s₁p<sub>x</sub>+c₁p<sub>y</sub> = d₃. p<sub>x</sub> = ρcosφ, p<sub>y</sub> = ρsinφ → sin(φ−θ₁) = d₃/ρ. θ₁ = Atan2(p<sub>y</sub>, p<sub>x</sub>) − Atan2(d₃, ±√(p<sub>x</sub>²+p<sub>y</sub>²−d₃²))</div><div class="exp"><b>모르는 게 하나만 남는 칸</b>을 찾는 게 요령이다. (2, 4) 칸에는 θ₁밖에 없다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 식 목록의 마지막 줄 "¹p<sub>x</sub> = −a₃s₂₃−a₂s₂−d₄c₂₃"은 <b>¹p<sub>z</sub></b>다(19쪽에는 고쳐져 있다).</div>
+<h2 id="s19">19쪽<small>PUMA 560 — θ₃</small></h2>
+<div class="row"><div class="orig">¹p<sub>x</sub> = a₃c₂₃−d₄s₂₃+a₂c₂, −¹p<sub>z</sub> = a₃s₂₃+d₄c₂₃+a₂s₂, ¹p<sub>y</sub> = d₃. 제곱해서 더하면 a₃c₃−d₄s₃ = K, K = (p<sub>x</sub>²+p<sub>y</sub>²+p<sub>z</sub>²−a₂²−a₃²−d₃²−d₄²)/(2a₂). θ₃ = Atan2(a₃, d₄) − Atan2(K, ±√(a₃²+d₄²−K²))</div><div class="exp">제곱해 더해 θ₂를 없앤다(Ch.5-1 13쪽과 같은 수법). 9쪽보다 복잡한 건 아래팔이 a₃와 d₄로 꺾여 있어서다.</div></div>
+<h2 id="s20">20쪽<small>PUMA 560 — θ₂</small></h2>
+<div class="row"><div class="orig">⁰₃T⁻¹ ⁰₆T = ³₆T의 (1, 4), (2, 4) 원소에서 s₂₃, c₂₃을 풀어 θ₂₃을 구한다. θ₂ = θ₂₃ − θ₃</div><div class="exp">미지수 s₂₃, c₂₃의 <b>연립 일차방정식</b>이다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> c₂₃과 θ₂₃ 식의 <b>부호 하나가 틀렸다.</b><br>슬라이드: <span class="eq">(a<sub>2</sub>s<sub>3</sub>−d<sub>4</sub>)p<sub>z</sub></span> − <span class="eq">(a<sub>3</sub>+a<sub>2</sub>c<sub>3</sub>)(c<sub>1</sub>p<sub>x</sub>+s<sub>1</sub>p<sub>y</sub>)</span><br>맞는 식: <span class="eq">(a<sub>2</sub>s<sub>3</sub>−d<sub>4</sub>)p<sub>z</sub></span> + <span class="eq">(a<sub>3</sub>+a<sub>2</sub>c<sub>3</sub>)(c<sub>1</sub>p<sub>x</sub>+s<sub>1</sub>p<sub>y</sub>)</span><br>같은 쪽의 두 방정식을 직접 풀면 +가 나오고, 정기구학에 다시 넣어도 +일 때만 원래 자세로 돌아온다. TP2 코드를 짤 때 특히 조심.</div>
+<h2 id="s21">21~23쪽<small>PUMA 560 — θ₄, θ₅, θ₆</small></h2>
+<div class="row"><div class="orig">θ₄ = Atan2(−r₁₃s₁+r₂₃c₁, −r₁₃c₁c₂₃−r₂₃s₁c₂₃+r₃₃s₂₃). θ₅: s₅ = −[r₁₃(c₁c₂₃c₄+s₁s₄)+r₂₃(s₁c₂₃c₄−c₁s₄)−r₃₃(s₂₃c₄)], c₅ = −r₁₃c₁s₂₃−r₂₃s₁s₂₃−r₃₃c₂₃. θ₆ = Atan2(s₆, c₆), s₆ = −r₁₁(c₁c₂₃s₄−s₁c₄)−r₂₁(s₁c₂₃s₄+c₁c₄)+r₃₁(s₂₃s₄), c₆ = r₁₁[(c₁c₂₃c₄+s₁s₄)c₅−c₁s₂₃s₅]+r₂₁[(s₁c₂₃c₄−c₁s₄)c₅−s₁s₂₃s₅]−r₃₁(s₂₃c₄c₅+c₂₃s₅)</div><div class="exp">한 관절씩 왼쪽으로 넘기며 푼다. 결과는 10~11쪽 방법과 같다. 다른 손목 해는 (θ₄+180°, −θ₅, θ₆+180°).</div></div>
+<div class="note"><b>필기</b> 23쪽에 <span class="hand">시험 X</span>. θ₄~θ₆ 식은 모두 코드로 확인했고 맞다(20쪽 부호만 고치면 8개 해가 전부 원래 자세로 돌아온다).</div>
+<h2 id="s24">24쪽<small>Yaskawa L-3 — 5축이라 못 가는 자세가 있다</small></h2>
+<div class="row"><div class="orig">Only 5DOF – general goal frame cannot be reached. Ẑ<sub>T</sub> should always be in the plane of the arm. We can rotate Ẑ<sub>T</sub> along a vector K̂ so that the resulting Ẑ<sub>T</sub>′ lies on the plane. M̂ = (1/√(p<sub>x</sub>²+p<sub>y</sub>²))[−p<sub>y</sub> p<sub>x</sub> 0]ᵀ, K = M̂×Ẑ<sub>T</sub>, Ẑ′<sub>T</sub> = K̂×M̂</div><div class="exp">손의 방향이 <b>팔이 놓인 수직 평면</b> 안에만 있을 수 있다. 목표가 평면 밖이면 가장 가까운 방향으로 눕힌다. M̂은 그 평면에 수직인 벡터.</div></div>
+<h2 id="s25">25쪽<small>Yaskawa L-3 — 풀이</small></h2>
+<div class="row"><div class="orig">θ₁ = Atan2(p<sub>y</sub>, p<sub>x</sub>), θ₅ = Atan2(r₂₁c₁−r₁₁s₁, r₂₂c₁−r₁₂s₁), θ₂₃₄ = Atan2(r₁₃c₁+r₂₃s₁, r₃₃), cosθ₃ = (p<sub>x</sub>²+p<sub>y</sub>²+p<sub>z</sub>²−l₂²−l₃²)/(2l₂l₃), θ₂ = −Atan2(p<sub>z</sub>, √(p<sub>x</sub>²+p<sub>y</sub>²)) − Atan2(l₃sinθ₃, l₂+l₃cosθ₃)</div><div class="exp">또 2링크다. 남은 θ₄는 <b>θ₂₃₄ − θ₂ − θ₃</b>. 코드로 확인했고 식이 모두 맞다.</div></div>
+<div class="fig"><b>θ₂에 마이너스가 붙는 이유</b> 이 로봇은 θ₂를 음수로 돌려야 팔이 올라간다(Ch.4-2 21쪽).</div>
+<h2 id="s26">26쪽<small>Summary</small></h2>
+<div class="row"><div class="orig">IK for 6R PUMA-type Arms / IK for RRPRRR Stanford Arm / Pieper's general IK solution / PUMA 560 Arm / Yaskawa Motoman L-3 Arm</div><div class="exp">어떤 로봇이든 답은 "2링크 + 오일러각"이었다.</div></div>
+<h2 id="e1">2026 중간고사 6번 (학생 복원본)<small>zero-offset 6R PUMA형, 20점</small></h2>
+<div class="sol"><div class="solh">문제</div>손목 세 축이 한 점에서 만나는 zero-offset 6R PUMA형. (1) 손목 중심 p = (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>)일 때 θ₁, θ₂, θ₃ (2) ³₆T의 회전 성분이 [r′<sub>ij</sub>]일 때 θ₄, θ₅, θ₆</div>
+<div class="sol"><div class="solh">(1) 답안</div><span class="eq">r = √(p<sub>x</sub><sup>2</sup>+p<sub>y</sub><sup>2</sup>)</span><br><b>θ₁ = atan2(p<sub>y</sub>, p<sub>x</sub>)</b> 또는 <b>+π</b><br><span class="eq">D = <span class="f"><i>r<sup>2</sup>+p<sub>z</sub><sup>2</sup>−a<sub>2</sub><sup>2</sup>−a<sub>3</sub><sup>2</sup></i><i>2a<sub>2</sub>a<sub>3</sub></i></span></span>, <b><span class="eq">θ<sub>3</sub> = atan2(±√(1−D<sup>2</sup>), D)</span></b><br><b><span class="eq">θ<sub>2</sub> = atan2(p<sub>z</sub>, ±r)−atan2(a<sub>3</sub>s<sub>3</sub>, a<sub>2</sub>+a<sub>3</sub>c<sub>3</sub>)</span></b> (θ₁에 π를 더한 해는 −r)<br>위치 해 4개. |D| &gt; 1이면 닿지 않는다.</div>
+<div class="sol"><div class="solh">(2) 답안</div><span class="eq"><sup>3</sup><sub>6</sub>R = R<sub>x</sub>(−90°)R<sub>z</sub>(θ<sub>4</sub>)R<sub>x</sub>(90°)R<sub>z</sub>(θ<sub>5</sub>)R<sub>x</sub>(−90°)R<sub>z</sub>(θ<sub>6</sub>)</span><br>→ <span class="eq">R<sub>x</sub>(90°)·<sup>3</sup><sub>6</sub>R = R<sub>z</sub>(θ<sub>4</sub>)R<sub>y</sub>(−θ<sub>5</sub>)R<sub>z</sub>(θ<sub>6</sub>)</span> : Z-Y-Z 오일러<br><span class="eq">β = atan2(√(r′<sub>21</sub><sup>2</sup>+r′<sub>22</sub><sup>2</sup>), r′<sub>23</sub>)</span> → <b>θ₅ = −β</b><br><b><span class="eq">θ<sub>4</sub> = atan2(−r′<sub>33</sub>, r′<sub>13</sub>)</span>, <span class="eq">θ<sub>6</sub> = atan2(r′<sub>22</sub>, −r′<sub>21</sub>)</span></b><br>나머지 해: (θ₄+π, −θ₅, θ₆+π). 전체 4 × 2 = <b>8개</b>.</div>
+<h2 id="e2">모의고사 6번 세 개<small>숫자로 연습</small></h2>
+<h3>1회 — zero-offset</h3>
+<div class="sol"><div class="solh">위치</div>a₂ = a₃ = 1, p = (1, 1, 1): r = √2, D = (3−2)/2 = 0.5 → θ₃ = ±60°</div>
+<div class="tw"><table><tr><th></th><th>θ₁</th><th>θ₂</th><th>θ₃</th></tr><tr><td>①</td><td>45°</td><td>5.26°</td><td>60°</td></tr><tr><td>②</td><td>45°</td><td>65.3°</td><td>−60°</td></tr><tr><td>③</td><td>−135°</td><td>114.7°</td><td>60°</td></tr><tr><td>④</td><td>−135°</td><td>174.7°</td><td>−60°</td></tr></table></div>
+<div class="sol"><div class="solh">방향</div>M = [−0.0474 −0.6597 −0.7500; 0.7891 0.4356 −0.4330; 0.6124 −0.6124 0.5000]<br>β = 60° → θ₅ = −60°, θ₄ = atan2(−0.433, −0.75) = −150°, θ₆ = atan2(−0.6124, −0.6124) = −135°<br>해: <b>(−150°, −60°, −135°)</b>와 <b>(30°, 60°, 45°)</b></div>
+<h3>2회 — Stanford형</h3>
+<div class="sol"><div class="solh">풀이</div>d₁ = 1, a₂ = 1, p = (√3, 1, 3): r = 2, s = 2, <span class="eq">θ<sub>3</sub> = 2√2−1 = 1.83</span><br><b>(30°, 45°, 1.83), (210°, 135°, 1.83)</b><br>서술: "손목 세 축이 p에서 만나므로 θ₄~θ₆이 p를 바꾸지 않는다 → 위치와 방향을 따로 푼다."</div>
+<h3>3회 — offset이 있는 PUMA</h3>
+<div class="sol"><div class="solh">풀이</div>a₂ = a₃ = 4, d₁ = 3, p = (4, 3, 0): 뻗은 거리 √(25−9) = 4, D = (16−32)/32 = −0.5 → θ₃ = ±120°</div>
+<div class="tw"><table><tr><th></th><th>θ₁</th><th>θ₂</th><th>θ₃</th></tr><tr><td>①</td><td>0°</td><td>−60°</td><td>120°</td></tr><tr><td>②</td><td>0°</td><td>60°</td><td>−120°</td></tr><tr><td>③</td><td>−106.3°</td><td>120°</td><td>120°</td></tr><tr><td>④</td><td>−106.3°</td><td>−120°</td><td>−120°</td></tr></table></div>
+<div class="exam"><b>검산은 필수</b> 역기구학은 <b>정기구학에 다시 넣어</b> p가 나오는지 보면 답이 맞는지 스스로 안다. 네 해 모두 넣어서 확인했다. 시험에서도 하나만이라도 넣어 본다.</div>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.5-2 강의자료 26쪽(영어 원문을 조금 줄임), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 중간고사는 학생이 기억으로 복원한 것. PUMA 560 풀이는 임의의 자세에서 8개 해를 모두 구해 정기구학에 다시 넣어 확인했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: <b>8쪽 두 번째 θ₁의 atan2 순서, 10쪽 R<sub>y</sub>(θ₅) → R<sub>y</sub>(−θ₅), 11쪽 β 식, 18쪽 ¹p<sub>x</sub> → ¹p<sub>z</sub>, 20쪽 c₂₃의 부호</b>. 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
