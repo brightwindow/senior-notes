@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전력공학2 Ch.10 — 전력계통 보호 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>전력공학2 Ch.10 — 전력계통 보호 · 통합 해설</h1>
+<div class="intro">7~9장에서 고장전류를 구했다면, 이 장은 <b>그걸 어떻게 알아채고, 누가, 언제 끊을지</b>를 정한다. 계산은 적고 <b>서술형이 많다.</b> 원칙은 하나다: "고장점에서 가장 가까운 차단기가 먼저 끊고, 실패하면 그다음이 끊는다."</div><div class="key"><b>시간이 없으면</b> 3쪽(주보호·후비보호) → 10~11쪽(CT 2차 개방 금지) → 14~15쪽(CT 오차) → 18쪽(한시 특성) → <b>23쪽(예제 10.4)</b> → 26쪽 → 32~35쪽 → 36쪽 → 부록 서술형.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 이 장의 등장인물 · 누가 무슨 일을 하나</a><a href="#p2">0-2 1차와 2차 · 전류 값을 말할 때 항상 어느 쪽인지</a><b class="pt">10.1 보호시스템의 구성</b><a href="#s1">1쪽 · 표지</a><a href="#s2">2쪽 · 계통 보호의 목적과 구성요소</a><a href="#s3">3쪽 · 주보호와 후비보호</a><a href="#s4">4쪽 · 설계 시 고려 사항</a><b class="pt">10.4 리클로저와 퓨즈</b><a href="#s5">5쪽 · 리클로저</a><a href="#s6">6쪽 · 퓨즈/리클로저 보호방식</a><b class="pt">10.2 계기용 변성기 (PT, CT)</b><a href="#s7">7쪽 · 계기용 변성기</a><a href="#s8">8쪽 · 계기용 변압기 (PT)</a><a href="#s9">9쪽 · PT 모델링</a><a href="#s10">10쪽 · 계기용 변류기 (CT)</a><a href="#s11">11쪽 · CT 2차 개방의 결과</a><a href="#s12">12쪽 · CT 모델링</a><a href="#s13">13쪽 · CT 2차 저항 및 여자 특성</a><a href="#s14">14쪽 · CT 성능 평가 절차</a><a href="#s15">15쪽 · 예제 10.1 ~ 10.2</a><a href="#s16">16쪽 · 영상변류기(ZCT)와 접지형 계기용 변압기(GPT)</a><b class="pt">10.3 과전류 계전기</b><a href="#s17">17쪽 · 과전류 계전기 (OCR)</a><a href="#s18">18쪽 · 한시 특성 4가지</a><a href="#s19">19쪽 · 과전류 계전기의 설정 — TS와 TDS</a><a href="#s20">20쪽 · 예제 10.3</a><b class="pt">10.4 수지상 계통의 협조</b><a href="#s21">21쪽 · 수지상 계통 보호 (전원 1개)</a><a href="#s22">22쪽 · 협조시간간격</a><a href="#s23">23쪽 · 예제 10.4 — 한시 과전류 계전기의 협조</a><b class="pt">10.7 방향 계전기</b><a href="#s24">24쪽 · 방향 과전류 계전기 — 2전원 수지상</a><a href="#s25">25쪽 · 방향 계전기의 원리</a><a href="#s26">26쪽 · 1전원 환상 계통의 보호</a><b class="pt">10.8 임피던스(거리) 계전기</b><a href="#s27">27쪽 · 다전원 환상 계통의 문제</a><a href="#s28">28쪽 · 임피던스(거리) 계전기의 원리</a><a href="#s29">29쪽 · 방향 임피던스 계전기와 mho 계전기</a><a href="#s30">30쪽 · 다전원 환상 계통의 보호</a><a href="#s31">31쪽 · 동작 범위 (reach)</a><a href="#s32">32쪽 · 3영역 설정 ① 1·2영역</a><a href="#s33">33쪽 · 왜 100%가 아니라 80%인가</a><a href="#s34">34쪽 · 3영역 설정 ② 3영역</a><a href="#s35">35쪽 · 예제 10.8</a><b class="pt">10.10~ 차동·표시선·디지털 계전</b><a href="#s36">36쪽 · 차동 계전기의 원리</a><a href="#s37">37쪽 · 평형빔 계전기 (비율 차동)</a><a href="#s38">38쪽 · 비율 차동 특성</a><a href="#s39">39쪽 · 차동 계전기에 의한 모선 보호</a><a href="#s40">40쪽 · 차동 계전기에 의한 변압기 보호</a><a href="#s41">41쪽 · 예제 10.9</a><a href="#s42">42쪽 · 표시선 계전방식 (pilot relaying)</a><a href="#s43">43쪽 · 표시선 계전방식의 예</a><a href="#s44">44쪽 · 디지털 계전</a><a href="#s45">45쪽 · 과제</a><b class="pt">부록</b><a href="#e0" class=apx>한 장 요약 · 시험 직전에 볼 것</a><a href="#e1" class=apx>기출·모의 중 10장 문제 · 중간·기말 복원, 모의고사</a><a href="#e2" class=apx>서술형 답안 · 45쪽 과제 7문제</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 이 장의 등장인물<small>누가 무슨 일을 하나</small></h2>
+<div class="tw"><table><tr><th>이름</th><th>하는 일</th><th>비유</th></tr><tr><td>CT / PT</td><td>큰 전류·전압을 작게 바꿔 측정</td><td>눈</td></tr><tr><td>계전기(relay)</td><td>측정값을 보고 고장인지 판단</td><td>머리</td></tr><tr><td>차단기(CB)</td><td>명령을 받고 실제로 끊음</td><td>손</td></tr><tr><td>퓨즈</td><td>스스로 녹아서 끊음 (판단까지 겸함)</td><td>일회용</td></tr><tr><td>리클로저</td><td>계전기가 내장된, 다시 넣어 보는 차단기</td><td>눈+머리+손</td></tr></table></div>
+<h2 id="p2">0-2 1차와 2차<small>전류 값을 말할 때 항상 어느 쪽인지</small></h2>
+<div class="fig"><b>쉽게 말하면</b> 1차 = 진짜 선로 쪽(수백~수천 A), 2차 = 계전기 쪽(몇 A). CT 비 100:5면 <b>1차 ÷ 20 = 2차</b>. 계전기 설정값(탭)은 전부 2차 기준이다.</div>
+<h2 id="s1">1쪽<small>표지</small></h2>
+<div class="row"><div class="orig">전력공학 II · Ch.10 System Protection (전력계통 보호)</div><div class="exp">중간 범위(보호 기본, 계전기)이면서 기말에도 나온다.</div></div>
+<h2 id="s2">2쪽<small>계통 보호의 목적과 구성요소</small></h2>
+<div class="row"><div class="orig">전력 계통에 고장이 발생하면 전력 설비가 손상될 수 있으며 그 효과가 인접 구간으로 파급될 수 있음. 따라서 전력설비의 이상 상태를 항시 감시하고, 고장이 발생될 때는 고장을 검출하여 그 설비를 전력 계통으로부터 신속히 분리시켜 고장의 파급을 최소화해야 함. 구성요소: 계기용 변성기(PT, CT), 계전기(Relay), 차단기(CB)</div><div class="exp">7장 2쪽과 같은 문장. 과제 서술형 1번의 답이다.</div></div>
+<figure><svg viewBox="0 0 600 85" style="max-width:600px" role="img"><rect x="15" y="15" width="160" height="52" rx="6" fill="#f3f7fc" stroke="#2563b8"/><text x="95.0" y="41.0" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">CT · PT</text><text x="95.0" y="58.0" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">전기적 상태 측정</text><line x1="177" y1="41" x2="209.0" y2="41.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="218.0,41.0 209.0,45.5 209.0,36.5" fill="#c0392b"/><rect x="220" y="15" width="160" height="52" rx="6" fill="#f3f7fc" stroke="#2563b8"/><text x="300.0" y="41.0" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">보호 계전기</text><text x="300.0" y="58.0" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">계통 이상 검출</text><line x1="382" y1="41" x2="414.0" y2="41.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="423.0,41.0 414.0,45.5 414.0,36.5" fill="#c0392b"/><rect x="425" y="15" width="160" height="52" rx="6" fill="#f3f7fc" stroke="#2563b8"/><text x="505.0" y="41.0" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">차단기</text><text x="505.0" y="58.0" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">사고 제거</text></svg><figcaption>측정 → 판단 → 차단</figcaption></figure>
+<h2 id="s3">3쪽<small>주보호와 후비보호</small></h2>
+<div class="row"><div class="orig">주보호: 신속하게 고장 구간을 최소 범위로 한정해서 제거. 후비 보호: 주보호가 실패했을 경우 또는 보호할 수 없을 경우에 일정한 시간을 두고 동작하는 백업. 예: 주보호가 동작하면 차단기 A와 B가 개방되어 사고가 제거. 차단기 B의 동작이 실패한 경우에는 후비 보호로 차단기 C와 E를 개방하여 사고를 제거</div><div class="exp">후비보호가 동작하면 고장은 없어지지만 <b>멀쩡한 구간까지 정전</b>된다. 그래서 일부러 기다렸다가 마지막에 나선다.</div></div>
+<figure><svg viewBox="0 0 590 135" style="max-width:590px" role="img"><line x1="30" y1="60" x2="560" y2="60" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="230" y1="25" x2="230" y2="110" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="30" y1="30" x2="30" y2="90" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="560" y1="30" x2="560" y2="90" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><rect x="67" y="52" width="16" height="16" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="75" y="45" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="700">D</text><rect x="187" y="52" width="16" height="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="195" y="45" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="700">C</text><rect x="257" y="52" width="16" height="16" fill="#fff" stroke="#c0392b" stroke-width="1.8"/><text x="265" y="45" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="700">B</text><rect x="512" y="52" width="16" height="16" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="520" y="45" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="700">A</text><line x1="394" y1="54" x2="406" y2="66" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><line x1="394" y1="66" x2="406" y2="54" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><text x="400" y="84" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="700">고장</text><rect x="222" y="86" width="16" height="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="250" y="99" fill="#2563b8" font-size="12.5" text-anchor="start" font-weight="700">E</text><text x="300" y="120" fill="#2563b8" font-size="12.5" text-anchor="start" font-weight="400">B가 못 끊으면 → C와 E가 대신</text></svg><figcaption>주보호는 A와 B, 후비보호는 C와 E</figcaption></figure>
+<div class="note"><b>필기</b> 그림에 <span class="hand">발전기 고장 ⇒ 1개 제거</span>, <span class="hand">모선이 고장 ⇒ 4개 제거</span>. 모선에는 여러 선로가 붙어서 끊을 게 많다. 맞다.</div>
+<div class="exam"><b>시험</b> 모의고사 7번 단답: "주보호가 실패했을 때 시간 간격을 두고 동작하는 보호" → <b>후비보호</b>.</div>
+<h2 id="s4">4쪽<small>설계 시 고려 사항</small></h2>
+<div class="row"><div class="orig">신뢰도: 오랜 시간 사용되지 않았더라도 고장이 발생한 경우에는 반드시 동작할 것. 선택도: 불필요한 오동작이 없을 것. 속도: 신속하게 동작할 것. 설정된 시간지연은 정확히 지켜져야 함. 경제성, 단순성, 적절한 후비 보호 능력, 정정 및 유지보수가 용이할 것. 정정: 계통 구성 등의 변화가 있는 경우, 이를 반영하여 계전기의 설정을 변경하는 것</div><div class="exp"><b>신뢰도 = 해야 할 때 한다. 선택도 = 안 해야 할 때 안 한다.</b> 둘은 서로 당기는 관계다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(외울 필요 X)</span>, <span class="hand">오동작: 잘못 동작 / 부동작: 동작을 안 함</span>, 속도에 별. 맞다.</div>
+<h2 id="s5">5쪽<small>리클로저</small></h2>
+<div class="row"><div class="orig">리클로저는 자동 재폐로기능을 갖고 있는 차단기(제어기가 내장되어 있음). 일반적인 차단기는 별도의 제어기인 계전기가 필요. 가공 배전선로상에서 일어나는 고장의 80% 이상이 일시적 고장(나뭇가지 접촉, 동물의 개입, 바람에 의한 나선들 간의 접촉 및 번개). 전원이 차단되거나 시간이 지나면 그 원인이 스스로 사라짐. 자동 개방-재폐로 동작으로 수용가의 공급 신뢰도 향상 가능. 순간 정전만 발생. 단점: 감전사고 가능성 증가(배전선로가 물리적으로 사람과 접촉된 경우 재폐로 동작으로 심각한 감전사고로 확대 가능)</div><div class="exp">집 전등이 깜빡하고 다시 들어왔다면 리클로저가 일한 것이다.</div></div>
+<div class="note"><b>필기</b> 일시적 고장에 <span class="hand">(1선 지락 사고)</span>. 맞다.</div>
+<div class="exam"><b>시험</b> <b>중간고사 복원 7번 (3)</b>: "자동 재폐로 기능을 가진 차단기" → <b>리클로저</b>. 과제 서술형에도 있다.</div>
+<h2 id="s6">6쪽<small>퓨즈/리클로저 보호방식</small></h2>
+<div class="row"><div class="orig">퓨즈: 부하 분기점에 위치, 하위 고장에 대한 보호 수행. 리클로저: 퓨즈에서부터 리클로저 사이의 고장에 대한 보호 수행. 일시적 고장: 1회 또는 그 이상의 고속 또는 시간지연 개방 및 재폐로 동작 수행. 영구 고장: 1) 부하 측 고장에 대하여는 퓨즈가 동작, 2) 리클로저와 퓨즈 사이의 고장에 대하여는 리클로저가 시간지연 이후에 영구개방하도록 설정. 일반적으로 2회의 고속개방동작(fast)과 2회의 지연개방동작(delayed)으로 이루어짐. 처음 고속개방동작 이후 0.5초, 두 번째 고속개방동작 이후 2초, 지연개방동작 이후 5~10초</div><div class="exp"><b>빠르게 두 번</b> 끊었다 넣어 본다 → 일시 고장이면 여기서 끝난다(퓨즈가 녹기 전에). 그래도 남아 있으면 <b>느리게 두 번</b> → 그 사이에 퓨즈가 녹는다. 퓨즈 아래쪽 고장이 아니면 리클로저가 완전히 연다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">2F2D</span>, <span class="hand">lock out</span>(영구개방), 퓨즈에 <span class="hand">저렴함, 일회성, 재폐로 기능 X, 감전 사고 적음</span>. 맞다.</div>
+<h2 id="s7">7쪽<small>계기용 변성기</small></h2>
+<div class="row"><div class="orig">고전압/대전류를 저전압/소전류로 변성하여 계기나 계전기에 공급하는 기기. 전압: PT(Potential Transformer) 또는 VT(Voltage Transformer). 전류: CT(Current Transformer). 전압+전류: MOF(Metering Out Fit). 장점: 안전성(전기적 절연), 경제성(계전기가 작고 저렴), 정확도</div><div class="exp">변압기의 특수한 용도다. PT는 선로에 <b>병렬</b>, CT는 <b>직렬</b>.</div></div>
+<h2 id="s8">8쪽<small>계기용 변압기 (PT)</small></h2>
+<div class="row"><div class="orig">고전압을 저전압(정격에서 2차측 전압 = 110V)으로 변성. 권선형: 정확성이 높으나 절연에 대한 신뢰가 낮음. 콘덴서형: 권선형에 비해 부정확하나 절연에 대한 신뢰성이 우수하고 소형, 경량. 점검 시 2차측 과전류 보호를 위해 2차측을 개방. 2차측 단락 시 문제점: 1차측의 전압은 2차측의 상태와 상관없이 일정 → 2차측을 단락시키면 2차측에 과전류가 흐름</div><div class="exp"><b>PT = 전압원</b>. 전압원을 단락하면 큰일 난다 → 열어 둔다.</div></div>
+<div class="note"><b>필기</b> 권선형에 <span class="hand">(일반적), 가격이 비쌈, 주로 송전급</span>, 콘덴서형에 <span class="hand">주로 배전급</span>, <span class="hand">≒ 분압 회로</span>.</div>
+<div class="only"><b>필기·자료 바로잡기</b> <b>송전급과 배전급이 서로 바뀌었다.</b> 전압이 높아질수록 권선형은 절연이 어렵고 비싸져서, <b>콘덴서형(CVT)은 주로 초고압 송전급, 권선형은 주로 배전급 등 낮은 전압</b>에 쓴다. 슬라이드의 "콘덴서형은 절연 신뢰성이 우수"와도 이쪽이 맞는다.</div>
+<h2 id="s9">9쪽<small>PT 모델링</small></h2>
+<div class="row"><div class="orig">이상: PT의 2차측은 무한 임피던스를 갖는 전압 감지장치에 연결되므로 2차측 전압 전체가 감지장치에 걸림. 실제: 고임피던스를 갖는 감지장치와 PT의 직렬 누설 임피던스에 분압됨 → 누설 임피던스를 작게 유지할 필요. PT는 충분히 정밀하게 제작되므로 이상 변압기로 모델링: V′ = (1/n)V</div><div class="exp">전압계는 임피던스가 커야 좋다는 회로이론 그대로. PT는 오차 걱정 없이 <b>권선비로 나누기만</b> 하면 된다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 등가회로 그림에 권선비가 <b>1 : n</b>으로 적혀 있는데, 식 V′ = V/n(2차가 작다)과 맞으려면 <b>n : 1</b>이다. 1 : n은 다음에 나오는 CT의 표기다.</div>
+<div class="note"><b>필기</b> Z′ <span class="hand">누설 임피던스</span>, X<sub>e</sub> <span class="hand">여자 임피던스</span>, Z<sub>B</sub> ≃ ∞. 맞다.</div>
+<h2 id="s10">10쪽<small>계기용 변류기 (CT)</small></h2>
+<div class="row"><div class="orig">대전류를 소전류(정격에서 5A)로 변성. 점검 시 2차측 과전압 보호를 위해 2차측을 단락. 2차측 개방 시 문제점: 1차측에 흐르는 전류는 2차측의 상태와 상관없이 일정 → 2차측 개방 → 2차측 전류는 0 → 1차 기자력(N₁I₁)을 상쇄하는 2차 기자력(N₂I₂)은 0 → 총 기자력 증가</div><div class="exp"><b>CT = 전류원</b>. 전류원을 열면 큰일 난다 → 이어 둔다. PT와 정확히 반대.</div></div>
+<div class="note"><b>필기</b> <span class="hand">상쇄되지 않음</span>, <span class="hand">why?</span>. 그림의 ①②③④는 1차 전류 → 자속 → 2차 유도 → 2차 전류 순서다. 맞다.</div>
+<h2 id="s11">11쪽<small>CT 2차 개방의 결과</small></h2>
+<div class="row"><div class="orig">기자력의 증가로 철심에 자기포화 발생 → 해당 구간에서 자속의 급격한 변화 발생. 이에 2차측에 과전압이 유도(절연파괴 유발)되며, 철손에 의한 온도 상승으로 소손 가능. e₂ = −N dΦ/dt. 따라서 CT 점검 시 2차측의 절연파괴나 소손 방지를 위해 2차측을 단락</div><div class="exp">포화되면 자속이 네모파처럼 된다. 뒤집히는 순간 기울기가 엄청나서 <b>뾰족한 고전압</b>이 나온다.</div></div>
+<div class="key"><b>시험용 한 줄</b> <b>CT 점검 → 2차 단락 (열면 과전압). PT 점검 → 2차 개방 (단락하면 과전류).</b></div>
+<div class="exam"><b>시험</b> 과제 서술형 "CT와 PT 점검 시 주의 사항"과 모의고사 6번 (5).</div>
+<h2 id="s12">12쪽<small>CT 모델링</small></h2>
+<div class="row"><div class="orig">이상: CT 2차측은 0 임피던스를 갖는 전류감지 장치에 연결. 실제: 2차측 전류는 저임피던스를 갖는 감지장치와 CT의 병렬 여자 임피던스로 분류됨 → 여자 임피던스를 크게 유지할 필요. 단말장치의 전체 임피던스 Z<sub>B</sub>(부담, burden)에 따라 정확도가 변경. I: 1차 전류, I′: 2차 전류, I<sub>e</sub>: 여자 전류, Z′: 2차 누설 임피던스, X<sub>e</sub>: 여자 리액턴스</div><div class="exp">들어온 전류 중 일부(I<sub>e</sub>)가 X<sub>e</sub>로 샌다. 계전기는 I′만 본다. <b>샌 만큼이 오차</b>다.</div></div>
+<figure><svg viewBox="0 0 440 150" style="max-width:440px" role="img"><line x1="30" y1="40" x2="71.0" y2="40.0" stroke="#2563b8" stroke-width="2.2" stroke-dasharray=""/><polygon points="80.0,40.0 71.0,44.5 71.0,35.5" fill="#2563b8"/><text x="55" y="30" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="400">(I′ + Iₑ)</text><line x1="80" y1="40" x2="170" y2="40" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><circle cx="170" cy="40" r="3.5" fill="#1a1a1a"/><line x1="170" y1="40" x2="170" y2="62" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><path d="M170,62 a4.5,4.5 0 0 1 0,9 a4.5,4.5 0 0 1 0,9 a4.5,4.5 0 0 1 0,9 a4.5,4.5 0 0 1 0,9" fill="none" stroke="#c0392b" stroke-width="1.8"/><text x="182" y="84.0" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="400">Xₑ</text><line x1="170" y1="98" x2="170" y2="135" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="150" y1="62" x2="150.0" y2="91.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="150.0,100.0 145.5,91.0 154.5,91.0" fill="#c0392b"/><text x="136" y="86" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="400">Iₑ</text><line x1="170" y1="40" x2="205" y2="40" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><path d="M205,40 a4.5,4.5 0 0 1 9,0 a4.5,4.5 0 0 1 9,0 a4.5,4.5 0 0 1 9,0 a4.5,4.5 0 0 1 9,0" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><text x="223.0" y="29" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">Z′</text><line x1="241" y1="40" x2="330" y2="40" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="255" y1="28" x2="291.0" y2="28.0" stroke="#2f7d4a" stroke-width="2.2" stroke-dasharray=""/><polygon points="300.0,28.0 291.0,32.5 291.0,23.5" fill="#2f7d4a"/><text x="278" y="18" fill="#2f7d4a" font-size="12.5" text-anchor="middle" font-weight="400">I′</text><line x1="330" y1="40" x2="330" y2="62" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><path d="M330,62 a4.5,4.5 0 0 1 0,9 a4.5,4.5 0 0 1 0,9 a4.5,4.5 0 0 1 0,9 a4.5,4.5 0 0 1 0,9" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><text x="342" y="84.0" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">Zʙ (부담)</text><line x1="330" y1="98" x2="330" y2="135" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="30" y1="135" x2="330" y2="135" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="100" y="92" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">E′</text></svg><figcaption>CT 등가회로. Iₑ로 새는 만큼 계전기가 적게 본다</figcaption></figure>
+<div class="note"><b>필기</b> 등가회로에 별표. X<sub>e</sub>에 <span class="hand">병렬 여자</span>. 맞다.</div>
+<h2 id="s13">13쪽<small>CT 2차 저항 및 여자 특성</small></h2>
+<div class="row"><div class="orig">CT 비별 2차 저항[Ω]: 50:5 0.061 / 100:5 0.082 / 150:5 0.104 / 200:5 0.125 / 250:5 0.146 / 300:5 0.168 / 400:5 0.211 / 450:5 0.230 / 500:5 0.242 / 600:5 0.296. (가로축 2차 여자전류 I<sub>e</sub>, 세로축 2차 여자전압 E′의 특성 곡선)</div><div class="exp">E′를 알면 곡선에서 I<sub>e</sub>를 읽는다. <b>두 축이 모두 로그</b>다. 0.1과 1의 가운데는 0.55가 아니라 약 0.32다.</div></div>
+<div class="note"><b>필기</b> 제목에 크게 <span class="hand">(log scale!!)</span>, 직선 부분에 <span class="hand">임피던스 일정, saturation 발생</span>. 곧은 부분은 임피던스가 거의 일정, 꺾여서 누운 부분이 포화다.</div>
+<h2 id="s14">14쪽<small>CT 성능 평가 절차</small></h2>
+<div class="row"><div class="orig">1단계: CT 2차 출력전류 I′를 가정. 2단계: E′ = (Z′+Z<sub>B</sub>)I′를 계산. 3단계: E′를 이용하여 여자특성곡선으로부터 I<sub>e</sub>를 구함. 4단계: I = n(I′+I<sub>e</sub>)를 계산. 5단계: I′의 다른 값에 대해 1~4단계를 반복. 근사계산은 페이저보다는 크기를 가지고 수행. CT 오차 = I<sub>e</sub>/(I′+I<sub>e</sub>) × 100%</div><div class="exp">순서만 외우면 된다. Z′는 13쪽 표의 2차 저항.</div></div>
+<div class="eqb">CT 오차 = <span class="f"><i>I<sub>e</sub></i><i>I′ + I<sub>e</sub></i></span> × 100 [%]</div>
+<div class="note"><b>필기</b> 오차식에 <span class="hand">(빠져나간 / 전체) ⇒ 식</span>과 별표. 식의 뜻을 정확히 적었다.</div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 4번</b>이 이 절차 그대로다.</div>
+<h2 id="s15">15쪽<small>예제 10.1 ~ 10.2</small></h2>
+<div class="row"><div class="orig">10.1: 100:5 CT. (a) I′ = 5A, Z<sub>B</sub> = 0.5Ω (b) I′ = 8A, Z<sub>B</sub> = 0.8Ω (c) I′ = 15A, Z<sub>B</sub> = 1.5Ω의 성능과 오차 / 10.2: 8A에서 동작하도록 설정된 과전류 계전기가 100:5 CT에 연결. 부담이 (a) 0.8Ω (b) 3.0Ω일 때 200A의 1차 고장전류를 검출하는가? (자료에는 15쪽이 두 장이다.)</div><div class="exp">10.2가 이 절의 결론이다. <b>부담이 크면 CT가 포화되어 고장을 못 본다.</b></div></div>
+<div class="tw"><table><tr><th></th><th>E′ = (0.082+Z<sub>B</sub>)I′</th><th>곡선에서 I<sub>e</sub></th><th>I = 20(I′+I<sub>e</sub>)</th><th>오차</th></tr><tr><td>(a)</td><td>2.91 V</td><td>0.25 A</td><td>105 A</td><td>4.8 %</td></tr><tr><td>(b)</td><td>7.06 V</td><td>0.40 A</td><td>168 A</td><td>4.8 %</td></tr><tr><td>(c)</td><td>23.73 V</td><td>20 A</td><td>700 A</td><td><b>57.1 %</b></td></tr></table></div>
+<div class="sol"><div class="solh">10.2</div>(a) Z<sub>B</sub> = 0.8Ω: 10.1(b)에서 168A면 계전기에 8A가 간다 → 200A는 <b>동작</b><br>(b) Z<sub>B</sub> = 3.0Ω: <span class="eq">E′ = (0.082+3.0)(8) = 24.7</span> V → <span class="eq">I<sub>e</sub> ≈ 30</span> A → <span class="eq">I = 20(8+30) = 760</span> A가 되어야 8A가 간다 → 200A는 <b>동작하지 않는다</b></div>
+<div class="note"><b>필기</b> 10.1(c)에 <span class="hand">실제로 700A가 흐르면 30A로 기대하지만 I′ = 15A로 관측! (saturation 영역으로 넘어감)</span>, 10.2(b)에 <span class="hand">얘가 더 큰 거 ⇒ 동작 안 할 수 있음</span>.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 700A의 이상적인 2차 전류는 30A가 아니라 <b>700 ÷ 20 = 35A</b>다. 35A 중 20A가 새고 15A만 보여서 오차가 20/35 = 57.1%가 된다. 그리고 교재 10.2(b)는 Z′를 0.05로 넣어 24.4V로 적었는데 10.1과 같은 0.082를 넣으면 24.7V다. 결론은 같다.</div>
+<h2 id="s16">16쪽<small>영상변류기(ZCT)와 접지형 계기용 변압기(GPT)</small></h2>
+<div class="row"><div class="orig">ZCT: 영상 전류를 검출하기 위해 사용 → 지락 계전기에 사용. 3상 선로에 연결한 1개의 CT, 병렬로 연결된 3개의 CT, 중성점 접지에 설치한 한 개의 CT 등을 이용하여 측정. GPT: 영상 전압을 검출하기 위해 사용 → 지락 계전기에 사용</div><div class="exp">세 선을 한꺼번에 고리 안에 넣으면 정상·역상은 합이 0이라 안 보이고 <b>영상분 3I₀만</b> 보인다. GPT는 2차를 Δ로 감되 한 귀퉁이를 열어서(오픈 델타) 3V₀를 꺼낸다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">둘 다 영상 관련 (특히 지락 고장)</span>, Y결선·Δ결선 표시, <span class="hand">영상의 3배 전압!</span> 맞다.</div>
+<div class="exam"><b>시험</b> 모의고사 7번 (1): 영상 전류를 계측하는 변류기 → <b>ZCT</b>.</div>
+<h2 id="s17">17쪽<small>과전류 계전기 (OCR)</small></h2>
+<div class="row"><div class="orig">일정값 이상의 전류가 흐를 경우에 동작. 동작코일의 교류 전류가 알루미늄 원판에 시변 수직자계를 형성 → 원판에 전류가 유기되어 회전력 발생. 입력 전류가 동작기준전류를 초과하면 원판이 각도 θ만큼 회전하여 접점이 닫힘. 입력 전류가 크면 클수록 빨리 닫힘. 전류가 작아지면 스프링에 의해 복귀.</div><div class="exp">가정집 전기 계량기와 같은 원리. 스프링 힘을 이기는 전류가 <b>동작기준(pickup) 전류</b>고, 세게 밀수록 빨리 도니까 저절로 "클수록 빠르게"가 된다.</div></div>
+<h2 id="s18">18쪽<small>한시 특성 4가지</small></h2>
+<div class="row"><div class="orig">한시/시한(time limit) 특성: 계전기에 정해진 최소 동작값 이상의 전압 또는 전류가 인가되었을 때부터 그 접점을 닫을 때까지의 시간. 순한시: 최소 동작값 이상이면 바로 동작. 정한시: 동작값 이상이면 그 값과 상관없이 일정 시간이 경과한 후에 동작. 반한시: 동작 시간이 측정값의 크기에 따라 반비례. 반한시성 정한시: 작은 값에 대해서는 반한시, 큰 값에 대해서는 정한시</div><div class="exp"><b>순</b> = 즉시, <b>정</b> = 정해진 시간, <b>반</b> = 반비례.</div></div>
+<figure><svg viewBox="0 0 420 195" style="max-width:420px" role="img"><line x1="50" y1="20" x2="50" y2="170" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="50" y1="170" x2="330" y2="170" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="44" y="15" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">동작시간</text><text x="335" y="186" fill="#1a1a1a" font-size="12.5" text-anchor="end" font-weight="400">전류</text><polyline points="89.0,46.2 91.3,51.8 93.6,56.9 95.9,61.5 98.2,65.8 100.6,69.8 102.9,73.5 105.2,76.9 107.5,80.1 109.8,83.1 112.1,85.9 114.4,88.5 116.7,90.9 119.0,93.2 121.3,95.4 123.6,97.5 126.0,99.4 128.3,101.3 130.6,103.0 132.9,104.7 135.2,106.3 137.5,107.8 139.8,109.2 142.1,110.6 144.4,111.9 146.8,113.2 149.1,114.4 151.4,115.5 153.7,116.6 156.0,117.7 158.3,118.7 160.6,119.7 162.9,120.6 165.2,121.6 167.5,122.4 169.8,123.3 172.2,124.1 174.5,124.9 176.8,125.6 179.1,126.4 181.4,127.1 183.7,127.8 186.0,128.5 188.3,129.1 190.6,129.7 192.9,130.3 195.3,130.9 197.6,131.5 199.9,132.1 202.2,132.6 204.5,133.1 206.8,133.6 209.1,134.1 211.4,134.6 213.7,135.1 216.0,135.5 218.4,136.0 220.7,136.4 223.0,136.8 225.3,137.3 227.6,137.7 229.9,138.1 232.2,138.4 234.5,138.8 236.8,139.2 239.2,139.5 241.5,139.9 243.8,140.2 246.1,140.6 248.4,140.9 250.7,141.2 253.0,141.5 255.3,141.8 257.6,142.1 259.9,142.4 262.2,142.7 264.6,143.0 266.9,143.3 269.2,143.5 271.5,143.8 273.8,144.1 276.1,144.3 278.4,144.6 280.7,144.8 283.0,145.0 285.3,145.3 287.7,145.5 290.0,145.7 292.3,146.0 294.6,146.2 296.9,146.4 299.2,146.6 301.5,146.8 303.8,147.0 306.1,147.2 308.4,147.4 310.8,147.6 313.1,147.8 315.4,148.0 317.7,148.2 320.0,148.3" fill="none" stroke="#c0392b" stroke-width="2.4"/><text x="345" y="150" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="400">반한시</text><line x1="90" y1="120" x2="330" y2="120" stroke="#2563b8" stroke-width="2.4" stroke-dasharray=""/><text x="345" y="122" fill="#2563b8" font-size="12.5" text-anchor="start" font-weight="400">정한시</text><line x1="90" y1="163" x2="330" y2="163" stroke="#2f7d4a" stroke-width="2.4" stroke-dasharray=""/><text x="345" y="170" fill="#2f7d4a" font-size="12.5" text-anchor="start" font-weight="400">순한시</text></svg><figcaption>세 가지 한시 특성</figcaption></figure>
+<div class="note"><b>필기</b> 순·정·반에 동그라미, 반한시성 정한시에 <span class="hand">후비 보호</span>. 맞다.</div>
+<div class="exam"><b>시험</b> <b>중간고사 복원 7번 (2)</b>: 동작 시간이 측정값에 반비례 → <b>반한시 계전기</b>. 모의고사 7번 (2) → 정한시.</div>
+<h2 id="s19">19쪽<small>과전류 계전기의 설정 — TS와 TDS</small></h2>
+<div class="row"><div class="orig">전류 탭(Current tap) 설정: 동작기준(pickup)전류[A] 선택. 특성 그래프에서 전류는 동작기준전류의 배수로 표현. 시간-다이얼(Time-dial) 설정: 시간지연(한시) 특성 선택. CO-6 정한시, CO-7 약반한시, CO-8 반한시, CO-9 강반한시, CO-11 초반한시</div><div class="exp"><b>TS(전류 탭) = 몇 A부터 움직일까. TDS(시간 다이얼) = 얼마나 느긋하게 움직일까.</b> 그래프의 가로축은 A가 아니라 <b>I′/TS</b>다.</div></div>
+<div class="note"><b>필기</b> 두 설정을 <span class="hand">setting</span>으로 묶고, 가로축에 <span class="hand">(비율값)</span>. 맞다.</div>
+<h2 id="s20">20쪽<small>예제 10.3</small></h2>
+<div class="row"><div class="orig">6A의 전류 탭 설정 및 1의 시간-다이얼 설정을 갖는 CO-8 계전기가 100:5 CT에 연결되는 경우, 예제 10.1의 각 경우에 대한 동작시간</div><div class="exp">배수를 구하고 곡선 1에서 읽는다.</div></div>
+<div class="sol"><div class="solh">풀이</div>(a) <span class="eq"><span class="f"><i>5</i><i>6</i></span> = 0.83</span> → 1보다 작아 <b>동작하지 않음</b><br>(b) <span class="eq"><span class="f"><i>8</i><i>6</i></span> = 1.33</span> → 곡선 1에서 <b>약 6초</b><br>(c) <span class="eq"><span class="f"><i>15</i><i>6</i></span> = 2.5</span> → <b>약 1.2초</b></div>
+<div class="note"><b>필기</b> <span class="hand">※시험에 출제한다면 ⇒ 그 값을 선택한 이유 서술할 것!!</span></div>
+<h2 id="s21">21쪽<small>수지상 계통 보호 (전원 1개)</small></h2>
+<div class="row"><div class="orig">고장 전류는 항상 전원에서 부하 방향으로 흐름. 한시 과전류 계전기(OCR)를 이용하여 보호. 고장점에 가장 가까운 차단기가 먼저 개방함으로써 최소한의 부하만이 차단되도록 시간지연 조정. 시간지연: B1 > B2 > B3. 고장전류가 작은 지락사고에 대한 보호를 위해 접지 계전기(OCGR)를 사용, 영상 전류 계측을 위해 ZCT 사용</div><div class="exp"><b>수지상</b> = 나뭇가지 모양. 전원에서 멀수록 빠르게 설정한다.</div></div>
+<figure><svg viewBox="0 0 580 125" style="max-width:580px" role="img"><circle cx="35" cy="60" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.6"/><text x="35" y="65" fill="#1a1a1a" font-size="16" text-anchor="middle" font-weight="400">~</text><text x="55" y="65" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400"></text><line x1="48" y1="60" x2="560" y2="60" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><rect x="122" y="52" width="16" height="16" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="130" y="45" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="700">B1</text><line x1="185" y1="30" x2="185" y2="90" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><rect x="222" y="52" width="16" height="16" fill="#fff" stroke="#1a1a1a" stroke-width="1.8"/><text x="230" y="45" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="700">B2</text><line x1="294" y1="54" x2="306" y2="66" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><line x1="294" y1="66" x2="306" y2="54" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><text x="300" y="84" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="700">P2</text><line x1="355" y1="30" x2="355" y2="90" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><rect x="392" y="52" width="16" height="16" fill="#fff" stroke="#c0392b" stroke-width="1.8"/><text x="400" y="45" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="700">B3</text><line x1="464" y1="54" x2="476" y2="66" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><line x1="464" y1="66" x2="476" y2="54" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><text x="470" y="84" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="700">P1</text><line x1="530" y1="30" x2="530" y2="90" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="185" y="24" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="700">1</text><text x="355" y="24" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="700">2</text><text x="530" y="24" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="700">3</text><text x="130" y="110" fill="#2563b8" font-size="12" text-anchor="middle" font-weight="400">가장 느림</text><text x="400" y="110" fill="#c0392b" font-size="12" text-anchor="middle" font-weight="400">가장 빠름</text></svg><figcaption>P1 고장이면 B3 → (실패하면) B2 → B1</figcaption></figure>
+<div class="note"><b>필기</b> <span class="hand">뿌리식: 가지처럼 뻗어나가는 형태</span>, <span class="hand">P1에서 고장 시 B3–B2–B1 순으로 동작 (최소한의 동작으로 해결)</span>. 맞다.</div>
+<h2 id="s22">22쪽<small>협조시간간격</small></h2>
+<div class="row"><div class="orig">주보호장치와 원격 후비보호장치 사이의 시간간격을 의미. 후비계전기가 동작하는 시간과 주계전기 하에서의 주보호 차단기가 고장을 제거하는 시간 사이의 차로 정의. 대부분의 실제 현장에서는 0.2~0.5초로 설정. CT오차, 고장전류의 직류 옵셋 성분 및 계전기의 관성 등의 영향 고려 필요</div><div class="exp">주보호가 <b>다 끝난 뒤</b> 얼마를 더 기다리나.</div></div>
+<div class="eqb">T<sub>후비</sub> = T<sub>주계전기</sub> + T<sub>차단기</sub> + T<sub>협조</sub></div>
+<h2 id="s23">23쪽<small>예제 10.4 — 한시 과전류 계전기의 협조</small></h2>
+<div class="row"><div class="orig">34.5kV 수지상 계통. 최대부하 L1 = 11, L2 = 4, L3 = 6 MVA(역률 0.95), 최대 고장전류 모선 1: 3000A, 모선 2: 2000A, 모선 3: 1000A. CT 비 B1 400:5, B2와 B3 200:5, 차단기 5주기, 협조시간간격 0.3초. CO-8 계전기의 TS와 TDS를 결정</div><div class="exp"><b>먼저 TS 세 개, 그다음 TDS를 부하 끝(B3)부터.</b></div></div>
+<div class="sol"><div class="solh">① TS: 최대 부하전류보다 큰 탭 중 가장 작은 것</div>B3: <span class="eq"><span class="f"><i>6×10<sup>6</sup></i><i>√3×34.5×10<sup>3</sup></i></span> = 100.4</span> A ÷ 40 = 2.51 → <b>TS3 = 3</b><br>B2: (4+6)MVA → 167.3A ÷ 40 = 4.18 → <b>TS2 = 5</b><br>B1: (11+4+6)MVA → 351.4A ÷ 80 = 4.39 → <b>TS1 = 5</b></div>
+<div class="sol"><div class="solh">② TDS</div>B3 (모선 2 고장, 2000A): 배수 <span class="eq"><span class="f"><i>2000/40</i><i>3</i></span> = 16.7</span> → 제일 빠른 <b>TDS3 = 1/2</b>, T3 = 0.05초<br>B2 (같은 고장): 배수 <span class="eq"><span class="f"><i>2000/40</i><i>5</i></span> = 10</span>, 필요한 시간 <span class="eq">0.05 + 0.083 + 0.3 = 0.43</span>초 → <b>TDS2 = 2</b><br>B2 (모선 1 고장, 3000A): 배수 <span class="eq"><span class="f"><i>3000/40</i><i>5</i></span> = 15</span> → 곡선 2에서 0.38초<br>B1 (같은 고장): 배수 <span class="eq"><span class="f"><i>3000/80</i><i>5</i></span> = 7.5</span>, 필요한 시간 <span class="eq">0.38+0.083+0.3 = 0.76</span>초 → <b>TDS1 = 3</b></div>
+<div class="fig"><b>왜 이렇게 고르나</b> TS는 평소 최대 부하에서 <b>절대 동작하면 안 되니까</b> 부하보다 크게, 하지만 고장에는 민감해야 하니 그중 가장 작게. 5주기 = 5/60 = 0.083초.</div>
+<div class="note"><b>필기</b> <span class="hand">무조건 낸다!</span>와 별 여러 개, <span class="hand">보호계전기 ⇒ 고장이 났을 때만 동작할 것 (평상시에 동작하지 말 것)</span>, <span class="hand">2.5를 선택하는 게 아닌 3을 선택해야 함</span>. 2.51은 탭 2.5보다 크므로 3이 맞다.</div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 8번</b>이 숫자만 바꾼 같은 문제다.</div>
+<h2 id="s24">24쪽<small>방향 과전류 계전기 — 2전원 수지상</small></h2>
+<div class="row"><div class="orig">한시 과전류 계전기만을 이용해서는 보호가 어려움. P₁ 고장에 대해 B23이 B21보다 빠르게 동작하게 설정 → 무정전으로 3개 부하 공급 가능. 하지만 P₂ 고장에 대해서는 B23이 B21보다 빠르게 동작하여 부하 L2가 차단됨. 방향 계전기를 추가하여 해결: B12, B23에는 전원 G<sub>A</sub>로부터 외부로 향하는 전류에 동작, 한시특성 B12 > B23. B21, B32에는 전원 G<sub>B</sub>로부터 외부로 향하는 전류에 동작, 한시특성 B32 > B21</div><div class="exp">전원이 양쪽에 있으면 고장전류가 양방향으로 온다. 한 고장에 맞춘 순서가 다른 고장에서는 틀린다. 그래서 <b>"내 앞쪽 고장에만 반응"</b>하게 만든다.</div></div>
+<div class="note"><b>필기</b> P₁ 고장에서 B21에 <span class="hand">방향성이 안 맞아서 동작 X</span>. 맞다.</div>
+<h2 id="s25">25쪽<small>방향 계전기의 원리</small></h2>
+<div class="row"><div class="orig">오직 한 방향의 고장전류에 대해서만 동작하도록 설계. 입력: 기준전압 V = V∠0, 전류 I = I∠φ. −180° &lt; (φ − φ₁) &lt; 0°인 경우 동작, 그 외 부동작. φ₁: 동작영역과 부동작 영역 사이의 경계부분을 정의, 대체로 2~8°</div><div class="exp">앞쪽 고장이면 선로가 유도성이라 전류가 전압보다 <b>뒤진다</b>(아래쪽). 뒤쪽 고장이면 전류 방향이 뒤집혀 위쪽으로 간다. 그래서 위상만 보면 방향을 안다. 기준 전압이 필요하니 PT(VT)도 있어야 한다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">전압 기준 전류의 angle?</span>, <span class="hand">VT 추가 ⇒ 비쌈</span>. 맞다.</div>
+<h2 id="s26">26쪽<small>1전원 환상 계통의 보호</small></h2>
+<div class="row"><div class="orig">고장 전류는 선로의 양측에서 흘러들어 올 수 있음. 방향 한시 과전류 계전기를 a군과 b군의 2조로 나눔. a군: 시계 방향의 전류에 동작(한시 특성: a₁ > a₂ > a₃ > a₄). b군: 반시계 방향의 전류에 동작(한시 특성: b₁ > b₂ > b₃ > b₄)</div><div class="exp">고리를 가위로 잘라 <b>수지상 두 개로</b> 본다. 시계 방향으로 한 줄, 반시계로 한 줄. 각 줄에서 <b>전원에서 제일 먼 것이 가장 빠르다</b>.</div></div>
+<div class="note"><b>필기</b> <span class="hand">ring 구조</span>, a₄·b₄에 <span class="hand">제일 멀리 있는 애가 먼저 동작</span>. 맞다.</div>
+<div class="exam"><b>시험</b> <b>중간고사 복원 5번(12점)</b>이 이 그림이다. 답은 부록에 있다.</div>
+<h2 id="s27">27쪽<small>다전원 환상 계통의 문제</small></h2>
+<div class="row"><div class="orig">방향 한시 과전류 계전기 설정(a₁ > a₂ > a₃ > a₄, b₁ > b₂ > b₃ > b₄). a₄와 b₁ 사이의 고장 → a₄와 b₄가 동작할 수 있음 → 임피던스(거리) 계전기를 이용하여 보호</div><div class="exp">a₄와 b₁ 사이 고장이면 a₄, b₁이 끊어야 한다. 그런데 전원이 여럿이면 b군 전체에 반시계 전류가 흐를 수 있고, 거기서 제일 빠른 건 b₄다. <b>시간 순서만으로는 답이 없다.</b> 그래서 "거리"를 재는 계전기가 나온다.</div></div>
+<h2 id="s28">28쪽<small>임피던스(거리) 계전기의 원리</small></h2>
+<div class="row"><div class="orig">전압-전류비에 응동하는 계전기(전압-전류비 → 임피던스 Z → 전기적 거리). |Z| &lt; |Z<sub>r</sub>|이면 동작. 정상상운전에서는 부하전류가 고장전류보다 상당히 작음 → |Z|↑. 고장 시에는 전압은 감소, 전류는 증가 → |Z|↓. 방향 계전기와 결합하여 사용(P₁ 사고에 B12가 동작하게 설정하면, P₃ 사고에도 동작할 수 있음)</div><div class="exp">선로 임피던스는 길이에 비례한다. 그러니 <b>V/I를 재면 고장까지 거리</b>가 나온다. 내 구역 거리보다 가까우면 끊는다. 다만 거리만 알지 앞뒤를 모르니 방향 계전기를 같이 쓴다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">전기적 거리를 판단</span>, <span class="hand">멀다, 가깝다를 판단</span>. 맞다.</div>
+<div class="exam"><b>시험</b> <b>중간고사 복원 6번 (6)</b> "거리 계전기의 동작 원리".</div>
+<h2 id="s29">29쪽<small>방향 임피던스 계전기와 mho 계전기</small></h2>
+<div class="row"><div class="orig">mho 계전기는 역률 1에 가까운 부하에 대하여 우수한 선택도를 갖음. 방향 억제를 갖는 임피던스 계전기: Z<sub>L</sub>이 동작 영역에 존재. 수정 임피던스 계전기(mho 계전기): Z<sub>L</sub>이 부동작 영역에 존재</div><div class="exp">무거운 부하는 R축 근처(역률 1)에 있다. 반원 모양 영역은 R축까지 덮어서 과부하를 고장으로 착각할 수 있다. mho는 원점을 지나는 <b>작은 원</b>이라 R축 쪽을 비켜 간다.</div></div>
+<figure><svg viewBox="0 0 560 195" style="max-width:560px" role="img"><line x1="20" y1="130" x2="250" y2="130" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="110" y1="20" x2="110" y2="165" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><path d="M40,112 A72,72 0 0 1 180,148 L110,130 Z" fill="#dfeaf7" stroke="#2563b8"/><circle cx="160" cy="118" r="3.5" fill="#c0392b"/><text x="172" y="112" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="400">Zʟ</text><text x="130" y="185" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="700">방향 임피던스</text><line x1="300" y1="130" x2="530" y2="130" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="390" y1="20" x2="390" y2="165" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><circle cx="402" cy="88" r="43.7" fill="#dfeaf7" stroke="#2563b8"/><circle cx="470" cy="118" r="3.5" fill="#c0392b"/><text x="482" y="112" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="400">Zʟ</text><text x="410" y="185" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="700">mho</text><text x="254" y="134" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">R</text><text x="534" y="134" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">R</text><text x="118" y="26" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">X</text><text x="398" y="26" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">X</text></svg><figcaption>파란 영역에 들어오면 동작. mho는 부하 Zʟ을 피한다</figcaption></figure>
+<div class="note"><b>필기</b> <span class="hand">과부하에 대한 오동작 방지</span>. 맞다.</div>
+<h2 id="s30">30쪽<small>다전원 환상 계통의 보호</small></h2>
+<div class="row"><div class="orig">방향 임피던스(거리) 계전기를 a군(시계)과 b군(반시계)의 2조로 나눔. 후비 보호를 위해 동작범위(reach)와 지연시간을 다르게 설정한 3개의 방향 거리 계전기를 사용</div><div class="exp">한 자리에 <b>가까운 곳은 즉시, 먼 곳은 기다렸다가</b> 끊는 계전기 세 개를 겹쳐 놓는다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">①: a₁의 1차 범위, ②: a₁의 2차 범위 (a₂에 대한 후비 보호)</span>. 맞다.</div>
+<h2 id="s31">31쪽<small>동작 범위 (reach)</small></h2>
+<div class="row"><div class="orig">보호대상 선로에 대하여 얼마나 멀리까지 고장검출이 가능한 지를 나타내는 지표. 80% 동작범위: 계전기 설치지점과 보호대상 선로길이의 80% 사이에 발생하는 고장 임피던스 0인 3상 단락고장을 검출할 수 있음을 의미. 한 개의 상당 3개의 방향 임피던스 계전기를 설치하여 동작범위를 증가시키고, 지연시간을 길게 갖도록 하는 경우가 일반적</div><div class="exp">reach = 팔이 닿는 거리.</div></div>
+<div class="note"><b>필기</b> <span class="hand">주보호: 80%, 후비 보호: 120%, 3차: (120+100)%</span>. 정확한 요약이다.</div>
+<h2 id="s32">32쪽<small>3영역 설정 ① 1·2영역</small></h2>
+<div class="row"><div class="orig">1영역 계전기: 선로 1~2에 대한 주보호를 위하여 80% 동작범위와 순시동작. 2영역 계전기: 모선 2를 넘어선 약 120% 동작범위와 0.2~0.3초의 지연시간으로 설정. 2영역의 선로 2~3 또는 2~4의 고장에 대한 원격 후비보호뿐만 아니라 선로 1~2의 고장에 대한 후비보호를 수행</div><div class="exp">세 영역을 표로 놓으면 이렇다.</div></div>
+<div class="tw"><table><tr><th>영역</th><th>동작범위</th><th>지연</th><th>맡은 일</th></tr><tr><td>1</td><td>선로 1–2의 <b>80%</b></td><td>순시(0)</td><td>주보호</td></tr><tr><td>2</td><td>선로 1–2의 <b>120%</b></td><td>0.2~0.3초</td><td>1–2 끝 20%의 보호 + 다음 선로 후비</td></tr><tr><td>3</td><td>1–2의 100% + 다음 선로의 <b>120%</b></td><td>약 1초</td><td>다음 선로 전체의 원격 후비</td></tr></table></div>
+<div class="note"><b>필기</b> <span class="hand">100%가 아닌 80%로 설정하는 이유?</span>라고 적어 두었다. 답은 다음 쪽이다.</div>
+<h2 id="s33">33쪽<small>왜 100%가 아니라 80%인가</small></h2>
+<div class="row"><div class="orig">선로 2~3이 고장인 경우, B12 계전기가 아닌 B23 계전기가 개방동작해야 함. 선로 1~2나 2~3의 모선 2 근처 고장에 대하여 B12에서 본 임피던스는 동일. 따라서 1영역의 동작범위를 100%로 설정하지 말고, 80%로 하여 모선 2 근처 선로 2~3의 고장에 대한 B12의 순시동작을 회피. P₂ 고장 시 B23이 실패할 경우에는 시간지연 후에 B12가 개방동작 → 원격 후비보호. 모선 2 근처 선로 1~2에서의 고장은 시간지연 이후 B12의 2영역 계전기가 개방동작 → 선로 1~2의 고장에 대한 후비보호</div><div class="exp">모선 2의 바로 앞과 바로 뒤는 거리가 거의 같아서 <b>구분할 수 없다</b>. 100%로 두면 남의 구역 고장에 순시로 끊어 버린다. 그래서 20%를 비워 두고, 그 20%는 2영역이 조금 기다렸다가 맡는다.</div></div>
+<div class="exam"><b>시험</b> 모의고사(기말) 5번 서술 부분이다.</div>
+<h2 id="s34">34쪽<small>3영역 설정 ② 3영역</small></h2>
+<div class="row"><div class="orig">3영역 계전기: 선로 2~3 또는 2~4의 120%에 선로 1~2의 100%를 더하여 동작범위를 설정하고, 시간지연은 통상 1초 정도 크게 설정. 인접선로(선로 2~3 또는 2~4)에 대한 원격 후비보호를 수행</div><div class="exp">다음 선로를 끝까지 덮는 마지막 백업이다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">B23과 B24의 임피던스가 다른 경우? ⇒ Z를 크게 설정: cover할 수 있는 영역 大 / Z를 작게 설정: 과부하 영역 방지 ⇒ 보통 값을 작게 설정한다!</span> 다음 쪽 예제가 작은 쪽(2–4)을 쓴다. 맞다.</div>
+<h2 id="s35">35쪽<small>예제 10.8</small></h2>
+<div class="row"><div class="orig">345kV 계통. 선로 임피던스 1–2: 8+j50, 2–3: 8+j50, 2–4: 5.3+j33, 1–3: 4.3+j27 Ω. B12의 CT 1500:5, VT 3000:1. (a) 3개 영역 설정치 Z<sub>r1</sub>, Z<sub>r2</sub>, Z<sub>r3</sub> (b) 비상시 최대전류 1500A(지상 0.95)에서 B12가 동작하지 않음을 증명</div><div class="exp">계전기가 보는 건 2차 값이다. <span class="eq">Z′ = <span class="f"><i>V/3000</i><i>I/300</i></span> = <span class="f"><i>Z</i><i>10</i></span></span></div></div>
+<div class="sol"><div class="solh">풀이</div>(a) <span class="eq">Z<sub>r1</sub> = 0.80(8+j50)/10 = 0.64+j4 = 4.05∠80.9°</span> Ω<br><span class="eq">Z<sub>r2</sub> = 1.2(8+j50)/10 = 0.96+j6 = 6.08∠80.9°</span> Ω<br><span class="eq">Z<sub>r3</sub> = [1.0(8+j50)+1.2(5.3+j33)]/10 = 1.44+j8.96 = 9.07∠80.9°</span> Ω<br>(b) <span class="eq">Z′ = <span class="f"><i>199.2×10<sup>3</sup></i><i>1500∠−18.19°</i></span> ÷ 10 = 13.28∠18.19°</span> Ω → 9.07보다 커서 3영역 밖 → <b>동작하지 않음</b></div>
+<div class="exam"><b>환산 계수</b> 2차 임피던스 = 1차 × <b>CT비 ÷ VT비</b>. 여기선 300/3000 = 1/10. 뒤집기 쉬우니 "전압은 VT로 나누고 전류는 CT로 나눈다"에서 매번 유도한다.</div>
+<h2 id="s36">36쪽<small>차동 계전기의 원리</small></h2>
+<div class="row"><div class="orig">설비의 입/출력 전류차에 의해 동작하며, 발전기, 모선 및 변압기 보호에 사용. 고장이 없는 경우 I₁ = I₂이며 동일한 CT비에 대해 I′₁ = I′₂ → 동작 코일에 흐르는 전류는 0이 되어 동작하지 않음. 내부 고장에 대해서는 I₁ ≠ I₂ → 차전류 I′₁ − I′₂가 동작 코일에 흘러 계전기가 동작함</div><div class="exp"><b>들어온 만큼 안 나가면 안에서 샌 것.</b> KCL이다. 밖에서 난 고장에는 반응하지 않으니 구역이 정확하다.</div></div>
+<figure><svg viewBox="0 0 370 135" style="max-width:370px" role="img"><line x1="20" y1="45" x2="86.0" y2="45.0" stroke="#2563b8" stroke-width="2.2" stroke-dasharray=""/><polygon points="95.0,45.0 86.0,49.5 86.0,40.5" fill="#2563b8"/><text x="55" y="33" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">I₁</text><rect x="110" y="20" width="150" height="50" rx="6" fill="#fff" stroke="#c0392b"/><text x="185.0" y="50.0" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">보호 대상</text><line x1="275" y1="45" x2="341.0" y2="45.0" stroke="#2563b8" stroke-width="2.2" stroke-dasharray=""/><polygon points="350.0,45.0 341.0,49.5 341.0,40.5" fill="#2563b8"/><text x="315" y="33" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">I₂</text><line x1="95" y1="45" x2="110" y2="45" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="260" y1="45" x2="275" y2="45" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="185" y="100" fill="#2f7d4a" font-size="13" text-anchor="middle" font-weight="400">정상: I₁ − I₂ = 0 → 가만히</text><text x="185" y="122" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">내부 고장: I₁ − I₂ ≠ 0 → 동작</text></svg><figcaption>차동 계전기</figcaption></figure>
+<div class="note"><b>필기</b> <span class="hand">(KCL)</span>, <span class="hand">들어온 만큼 나감</span>, 평상시(빨강)와 고장 시(파랑) 전류 경로, 억제 코일에 <span class="hand">(비율 차동)</span>. 맞다.</div>
+<div class="exam"><b>시험</b> <b>중간고사 복원 6번 (7)</b> "차동 계전기의 동작 원리".</div>
+<h2 id="s37">37쪽<small>평형빔 계전기 (비율 차동)</small></h2>
+<div class="row"><div class="orig">전자기계식으로 우측 하향 힘이 좌측 하향 힘보다 크면 계전기 접점이 닫힘(동작). 우측 동작 코일의 전자력 ∝ [N₀(I′₁−I′₂)]², 좌측 억제 코일의 전자력 ∝ [N<sub>r</sub>(I′₁+I′₂)/2]². 동작 조건 |I′₁ − I′₂| > k|(I′₁+I′₂)/2|, k = N<sub>r</sub>/N₀</div><div class="exp">시소다. 오른쪽은 <b>차이</b>가, 왼쪽은 <b>평균</b>이 누른다. 그래서 "차이가 평균의 k배를 넘으면 동작".</div></div>
+<h2 id="s38">38쪽<small>비율 차동 특성</small></h2>
+<div class="row"><div class="orig">I′₁과 I′₂가 동일 위상이라고 가정하면, I′₂ > I′₁인 경우 I′₂ > [(2+k)/(2−k)]I′₁, I′₂ &lt; I′₁인 경우 I′₂ &lt; [(2−k)/(2+k)]I′₁에서 동작. 전류가 증가함에 따라 부동작 영역이 증가 → CT 오차, 여자 전류의 영향에 대응이 용이. k = 0.1이면 기울기 1.11, 0.905</div><div class="exp">CT는 완벽하지 않아서 정상이어도 두 전류가 조금 다르다. <b>전류가 클수록 오차도 커지니 봐주는 폭도 넓힌다.</b></div></div>
+<div class="sol"><div class="solh">유도</div><span class="eq">I′<sub>2</sub>−I′<sub>1</sub> > <span class="f"><i>k</i><i>2</i></span>(I′<sub>1</sub>+I′<sub>2</sub>)</span> → <span class="eq">I′<sub>2</sub>(1−<span class="f"><i>k</i><i>2</i></span>) > I′<sub>1</sub>(1+<span class="f"><i>k</i><i>2</i></span>)</span> → <span class="eq">I′<sub>2</sub> > <span class="f"><i>2+k</i><i>2−k</i></span>I′<sub>1</sub></span></div>
+<div class="note"><b>필기</b> <span class="hand">시험 볼 땐 외워!</span>, <span class="hand">I가 커질수록 오차가 많이 발생 ⇒ 부동작 영역이 넓어짐</span>, <span class="hand">변압기: 가운데 빠지는 전류 발생 (오차 무조건 생김) → 비율 차동 계전기 사용해야 돼</span>. 맞다.</div>
+<h2 id="s39">39쪽<small>차동 계전기에 의한 모선 보호</small></h2>
+<div class="row"><div class="orig">모선: 변압기, 조상 설비, 송전선, 배전선 및 기타 부속 설비가 접속되는 공통 도체. 모선 고장 없음: I₁+I₂ = I₃ → I′₁+I′₂−I′₃ = 0 → 동작하지 않음. 모선 고장 발생: I′₁+I′₂−I′₃ ≠ 0 → 동작함</div><div class="exp">단자가 셋이어도 KCL은 같다. 다 더해서 0인지 본다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(등전위인 노드들의 집합)</span>, <span class="hand">sum = 0 (들어오는 것 = 나가는 것)</span>. 맞다.</div>
+<h2 id="s40">40쪽<small>차동 계전기에 의한 변압기 보호</small></h2>
+<div class="row"><div class="orig">작은 MVA 정격을 갖는 변압기는 퓨즈를 사용하여 보호, 10MVA 이상의 정격을 갖는 변압기는 차동 계전기를 이용하여 보호</div><div class="exp">변압기는 1차와 2차 전류가 원래 다르다. 그래서 <b>CT 비를 권수비에 맞춰</b> 2차 쪽 값을 같게 만든다.</div></div>
+<h2 id="s41">41쪽<small>예제 10.9</small></h2>
+<div class="row"><div class="orig">단상 2권선 변압기 10MVA, 80kV/20kV를 차동 계전기로 보호하기 위한 적절한 CT 비를 선택. 또한 계전기가 I′₁과 I′₂ 사이의 25%까지의 오차를 극복하도록 k를 선택</div><div class="exp">두 CT의 2차 전류가 같아지게 고르고, 38쪽 식으로 k를 정한다.</div></div>
+<div class="sol"><div class="solh">풀이</div>1차 정격 <span class="eq"><span class="f"><i>10×10<sup>6</sup></i><i>80×10<sup>3</sup></i></span> = 125</span> A → CT 150:5 → <span class="eq">125×<span class="f"><i>5</i><i>150</i></span> = 4.17</span> A<br>2차 정격 <span class="eq"><span class="f"><i>10×10<sup>6</sup></i><i>20×10<sup>3</sup></i></span> = 500</span> A → CT 600:5 → <span class="eq">500×<span class="f"><i>5</i><i>600</i></span> = 4.17</span> A → 정상일 때 차전류 0<br><span class="eq"><span class="f"><i>2+k</i><i>2−k</i></span> = 1.25</span> → <span class="eq">2+k = 2.5−1.25k</span> → <b>k = 0.2222</b></div>
+<div class="note"><b>필기</b> <span class="hand">25%를 넘어가면 무조건 동작해라! ⇒ 하한선이 아닌 상한선을 잡아라</span>. 위쪽 기울기 1.25로 k를 정한다는 뜻이다. 이때 아래쪽 기울기는 0.8이다.</div>
+<h2 id="s42">42쪽<small>표시선 계전방식 (pilot relaying)</small></h2>
+<div class="row"><div class="orig">계전기의 직접적인 결선보다는 통신채널을 이용하여 단자에서 양을 비교하는 차동 보호방식. 송전선로의 차동 계전은 단자가 먼 곳에 떨어져 있기 때문에 표시선 계전방식을 사용. 통신 방식: 표시선(Pilot wires, 직류·50~60Hz·오디오 주파수의 별도 전기회로), 전력선 캐리어(송전선로 자체를 30~300kHz 통신회로로 사용), 마이크로웨이브(2~12GHz), 광 케이블</div><div class="exp">차동 계전기를 송전선에 쓰고 싶은데 양 끝이 수십 km 떨어져 있다. 그래서 <b>값을 통신으로 보내 비교</b>한다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(과거 방식)</span>, <span class="hand">표시선 계전 ⊃ 표시선</span>. 표시선은 네 가지 통신 방법 중 하나라는 뜻. 맞다.</div>
+<div class="exam"><b>시험</b> <b>중간고사 복원 7번 (1)</b> 단답: 통신채널로 양 단자의 양을 비교하는 차동 보호방식 → <b>표시선 계전방식</b>.</div>
+<h2 id="s43">43쪽<small>표시선 계전방식의 예</small></h2>
+<div class="row"><div class="orig">전류 순환식: 피보호 송전선에 고장이 발생하면 양단의 전류 방향이 변경되는 특성을 이용. 위상 비교 방식: 피보호 송전선 내부에서 고장이 발생하면 양단의 고장전류 위상이 동상, 외부 고장시에는 역상인 특징을 이용</div><div class="exp">양 끝에서 모두 <b>선로 안쪽을 +</b>로 잡는다. 안에서 고장이면 양쪽 다 안으로 흘러 들어온다(동상). 밖에서 고장이면 한쪽은 들어오고 한쪽은 나간다(역상).</div></div>
+<h2 id="s44">44쪽<small>디지털 계전</small></h2>
+<div class="row"><div class="orig">1980년대부터 디지털 컴퓨터 기술을 활용한 신세대의 디지털 계전기가 개발됨. 콤팩트 사이즈, 프로그래밍 가능, 다기능, 유연성과 신뢰성, 민감도와 속도, 고장 데이터 및 외란기록 저장가능, 자가진단, 디지털 통신 이용 가능, 비용 등의 장점</div><div class="exp">원판과 스프링이 하던 일을 소프트웨어가 한다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(최근 방식)</span></div>
+<h2 id="s45">45쪽<small>과제</small></h2>
+<div class="row"><div class="orig">10장 연습문제 3, 7, 14, 23, 29. 다음에 답하시오: 전력계통 보호의 목적은? / 한시 특성이란? / CT와 PT란? / CT와 PT 점검 시 주의 사항은? / 리클로저란? / 거리 계전기의 동작 원리는? / 차동 계전기의 동작 원리는?</div><div class="exp">서술형 7개의 답은 부록에 있다. 중간고사에 두 개가 그대로 나왔다.</div></div>
+<h2 id="e0">한 장 요약<small>시험 직전에 볼 것</small></h2>
+<div class="tw"><table><tr><th>보호할 것</th><th>쓰는 계전기</th><th>이유</th></tr><tr><td>수지상 (전원 1)</td><td>한시 과전류</td><td>먼 것부터 빠르게</td></tr><tr><td>수지상 (전원 2), 환상 (전원 1)</td><td><b>방향</b> 한시 과전류</td><td>전류가 양쪽에서 온다</td></tr><tr><td>환상 (전원 여럿)</td><td><b>방향 거리</b>(3영역)</td><td>시간 순서만으로 불가능</td></tr><tr><td>발전기·모선·변압기</td><td><b>차동</b>(비율 차동)</td><td>들어온 것 = 나간 것</td></tr><tr><td>긴 송전선</td><td>표시선 계전</td><td>양 끝을 통신으로 비교</td></tr><tr><td>지락</td><td>OCGR + ZCT, GPT</td><td>영상분 검출</td></tr></table></div>
+<div class="tw"><table><tr><th>식</th><th></th></tr><tr><td>CT 오차</td><td><span class="eq"><span class="f"><i>I<sub>e</sub></i><i>I′+I<sub>e</sub></i></span>×100</span>, <span class="eq">E′ = (Z′+Z<sub>B</sub>)I′</span></td></tr><tr><td>후비 시간</td><td>주계전기 + 차단기 + 협조(0.2~0.5초)</td></tr><tr><td>거리 계전기 환산</td><td><span class="eq">Z′ = Z × <span class="f"><i>CT비</i><i>VT비</i></span></span></td></tr><tr><td>비율 차동</td><td><span class="eq"><span class="f"><i>2+k</i><i>2−k</i></span></span> 배를 넘으면 동작</td></tr></table></div>
+<h2 id="e1">기출·모의 중 10장 문제<small>중간·기말 복원, 모의고사</small></h2>
+<h3>중간고사 복원 5번 — 1전원 환상 계통 (12점)</h3>
+<div class="sol"><div class="solh">문제</div>(1) 이 계통의 보호에 사용된 계전기의 동작 원리 (2) a군과 b군의 한시 특성 설정과 이유</div>
+<div class="sol"><div class="solh">답</div>(1) <b>방향 과전류 계전기.</b> 과전류 요소: 전류가 동작기준전류를 넘으면 원판이 회전해 접점이 닫히고, 전류가 클수록 빨리 동작한다. 방향 요소: 전압을 기준으로 전류의 위상을 비교해 정해진 한 방향의 고장전류에만 동작한다.<br>(2) 환상 계통은 고장전류가 선로 양쪽에서 들어오므로 두 조로 나눈다. a군(시계 방향)은 a₁ > a₂ > a₃ > a₄, b군(반시계 방향)은 b₁ > b₂ > b₃ > b₄. 각 방향에서 전원에서 가장 먼 계전기를 가장 빠르게 하면 고장점에 가까운 차단기가 먼저 열려 정전 구간이 최소가 된다.</div>
+<h3>기말고사 복원 4번 — CT 오차</h3>
+<div class="sol"><div class="solh">문제</div>CT 비 150:5, Z<sub>B</sub> = 1.5Ω, I′ = 8A. CT 오차를 구하고 그래프에서 읽은 근거를 쓰시오.</div>
+<div class="sol"><div class="solh">풀이</div>13쪽 표에서 Z′ = 0.104Ω → <span class="eq">E′ = (0.104+1.5)(8) = 12.8</span> V<br>150:5 곡선(로그 눈금)에서 E′ = 12.8V인 점 → <span class="eq">I<sub>e</sub> ≈ 0.33</span> A<br>오차 <span class="eq">= <span class="f"><i>0.33</i><i>8.33</i></span>×100 ≈ </span> <b>4.0 %</b> (0.30~0.36A로 읽으면 3.6~4.3%, 모두 맞는 답)</div>
+<h3>기말고사 복원 8번 — 과전류 계전기 협조</h3>
+<div class="sol"><div class="solh">문제</div>34.5kV 수지상 계통. 부하는 각 모선 9MVA(0.95 지상), 최대 고장전류 모선 1: 5000A, 2: 3000A, 3: 2000A. CT 비 B1 600:5, B2 400:5, B3 200:5, 차단기 5주기, 협조 0.3초. TS와 TDS, 고른 이유 (숫자는 복원본에 없어 교재 연습문제 10.12의 데이터를 씀)</div>
+<div class="sol"><div class="solh">풀이</div><b>TS</b>: B3 9MVA → 150.6A ÷ 40 = 3.77, B2 18MVA → 301.2 ÷ 80 = 3.77, B1 27MVA → 451.8 ÷ 120 = 3.77 → 모두 <b>4</b><br><b>TDS3</b>: 모선 2 고장, 배수 <span class="eq"><span class="f"><i>3000/40</i><i>4</i></span> = 18.75</span> → 주보호이므로 가장 빠른 <b>1/2</b>, T3 ≈ 0.05초<br><b>TDS2</b>: 필요 시간 0.05+0.083+0.3 = 0.433초, 배수 <span class="eq"><span class="f"><i>3000/80</i><i>4</i></span> = 9.4</span> → <b>2</b><br><b>TDS1</b>: 모선 1 고장에서 B2의 배수 15.6 → 0.38초, 필요 시간 0.763초, B1의 배수 <span class="eq"><span class="f"><i>5000/120</i><i>4</i></span> = 10.4</span> → <b>3.5</b><br>이유: TS는 최대 부하에 동작하지 않으면서 고장에 민감하도록, 부하전류보다 큰 탭 중 가장 작은 값. TDS는 하위 보호가 끝난 뒤 협조시간만큼 늦게 동작하도록.</div>
+<h3>모의고사(기말) 4번 — CT 성능</h3>
+<div class="sol"><div class="solh">풀이</div>100:5, Z<sub>B</sub> = 1.0Ω, I′ = 10A: <span class="eq">E′ = (0.082+1.0)(10) = 10.8</span> V → I<sub>e</sub> ≈ 0.53A → <span class="eq">I = 20(10.53) ≈ 211</span> A, 오차 ≈ <b>5.0 %</b></div>
+<h3>모의고사(기말) 5번 — 3영역 거리 계전기</h3>
+<div class="sol"><div class="solh">문제</div>선로 1–2: 6+j40, 2–3: 5+j30, 2–4: 6+j36 Ω, CT 1200:5, VT 3000:1. 세 영역의 정정값</div>
+<div class="sol"><div class="solh">풀이</div>환산 계수 <span class="eq"><span class="f"><i>240</i><i>3000</i></span> = 0.08</span><br><span class="eq">Z<sub>r1</sub> = 0.8(6+j40)(0.08) = 2.59∠81.5°</span> Ω, <span class="eq">Z<sub>r2</sub> = 1.2(6+j40)(0.08) = 3.88∠81.5°</span> Ω<br><span class="eq">Z<sub>r3</sub></span>: 34~35쪽 규칙대로 <b>임피던스가 작은 선로 2–3</b>을 쓰면 <span class="eq">[(6+j40)+1.2(5+j30)](0.08) = 6.15∠81.0°</span> Ω</div>
+<div class="only"><b>필기·자료 바로잡기</b> 모의고사 해설지는 Z<sub>r3</sub>에 <b>더 큰</b> 선로 2–4를 써서 6.74∠81.0°로 풀고 "예제 10.8처럼"이라고 적었다. 그런데 예제 10.8은 <b>더 작은</b> 선로를 썼다(2–4가 2–3보다 작아서 2–4). 강의 규칙대로면 여기서는 2–3이 맞다. 시험에서는 어느 선로를 왜 골랐는지 한 줄을 꼭 쓴다.</div>
+<h2 id="e2">서술형 답안<small>45쪽 과제 7문제</small></h2>
+<details class="q"><summary>전력계통 보호의 목적은?</summary><div>전력설비의 이상 상태를 항시 감시하고, 고장이 발생하면 이를 검출해 고장 설비를 계통에서 신속히 분리함으로써 설비 손상과 고장의 파급을 최소화하는 것.</div></details>
+<details class="q"><summary>한시 특성이란?</summary><div>계전기에 최소 동작값 이상의 전압 또는 전류가 인가된 때부터 접점을 닫을 때까지의 시간 특성. 순한시(즉시), 정한시(값과 상관없이 일정 시간 뒤), 반한시(값에 반비례), 반한시성 정한시(작은 값은 반한시, 큰 값은 정한시)로 나뉜다.</div></details>
+<details class="q"><summary>CT와 PT란?</summary><div>고전압·대전류를 저전압·소전류로 바꿔 계기나 계전기에 공급하는 계기용 변성기. PT(계기용 변압기)는 선로에 병렬로 연결해 전압을 정격 110V로, CT(계기용 변류기)는 직렬로 연결해 전류를 정격 5A로 변성한다.</div></details>
+<details class="q"><summary>CT와 PT 점검 시 주의 사항은? (모의 6-5)</summary><div>CT는 2차측을 단락한다. 개방하면 1차 전류는 그대로인데 2차 기자력이 없어져 철심이 포화되고, 자속의 급변으로 2차에 과전압이 유도되어 절연파괴나 소손이 생길 수 있다. PT는 2차측을 개방한다. 단락하면 1차 전압은 일정하므로 2차에 과전류가 흐른다.</div></details>
+<details class="q"><summary>리클로저란?</summary><div>자동 재폐로 기능을 가진 차단기. 제어기가 내장되어 있다. 가공 배전선로 고장의 80% 이상인 일시적 고장에서 개방과 재폐로를 자동으로 반복해 순간 정전만으로 공급을 재개한다. 단점은 감전사고 가능성이 커진다는 것이다.</div></details>
+<details class="q"><summary>거리 계전기의 동작 원리는? (중간 6-6)</summary><div>설치점의 전압과 전류의 비 Z = V/I로 고장점까지의 전기적 거리를 판단한다. 정상 시에는 전류가 작아 |Z|가 크고, 고장 시에는 전압이 줄고 전류가 커져 |Z|가 작아진다. |Z| &lt; |Zr|(정정값)이면 동작한다. 방향을 구분하지 못하므로 방향 계전기와 결합해 쓴다.</div></details>
+<details class="q"><summary>차동 계전기의 동작 원리는? (중간 6-7)</summary><div>보호 설비의 입력 전류와 출력 전류의 차로 동작한다. 고장이 없으면 두 전류가 같아 동작 코일의 전류가 0이고, 내부 고장이면 두 전류가 달라져 차전류가 동작 코일에 흘러 동작한다. 발전기, 모선, 변압기 보호에 쓴다.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.10 강의자료 45쪽(표현을 조금 줄임), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 시험 문제는 학생 복원본과 모의고사다. 특성 곡선(CT 여자곡선, CO-8)은 저작물이라 싣지 않았으니 강의자료 13쪽, 19쪽을 옆에 두고 본다. 곡선에서 읽은 값은 교재 풀이와 해설지의 값이고, 나머지 숫자는 코드로 다시 계산했다. 과제 10.3, 10.7, 10.14, 10.23, 10.29의 풀이는 싣지 않았다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 필기: <b>8쪽 권선형 = 송전급, 콘덴서형 = 배전급 → 반대</b>, 15쪽 700A의 기대값 30A → 35A. 슬라이드: 9쪽 PT 권선비 1:n → n:1. 교재: 예제 10.2(b) Z′ 0.05 → 0.082. 모의 해설지: 기말 5번 Z<sub>r3</sub>의 선로 선택.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
