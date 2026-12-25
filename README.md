@@ -38,6 +38,8 @@
 | 자료구조 | Ch.4-2 Splay 트리와 B-트리 | zig-zig, 분할 상환, 디스크와 B-tree 계산. 2차 3·4번 |
 | 자료구조 | Ch.5 해싱 | 해시 함수, chaining, probing 세 가지, rehashing |
 | 자료구조 | Ch.6 우선순위 큐와 힙 | percolate up/down, buildHeap이 O(N)인 이유 |
+| 자료구조 | Ch.7 정렬 | insertion, heapsort, quicksort, 비교 정렬의 하한, radix |
+| 자료구조 | Ch.8 서로소 집합 (Union-Find) | union-by-size, 경로 압축, 미로. 3차 1번 |
 
 ---
 
