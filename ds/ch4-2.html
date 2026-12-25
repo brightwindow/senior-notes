@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자료구조 Ch.4 (2) — Splay 트리와 B-트리 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자료구조 Ch.4 (2) — Splay 트리와 B-트리 · 통합 해설</h1>
+<div class="intro"><b>Splay 트리</b>는 균형을 재지 않고 <b>방금 쓴 것을 맨 위로</b> 올린다. <b>B-트리</b>는 느린 디스크를 덜 읽으려고 한 노드에 가지를 수백 개 단다. 2차 퀴즈 <b>3번(zigZigLeft 빈칸)과 4번(B-tree 계산)</b>이 여기서 나왔다.</div><div class="key"><b>시간이 없으면</b> 46쪽(zig, zig-zag, zig-zig) → 48쪽(예제) → <b>61쪽(zigZigLeft 코드)</b> → <b>B-tree 67~68쪽</b> → 부록 2차 3·4번.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 두 트리의 목적</a><b class="pt">Splay 트리</b><a href="#s43">43쪽 · Overview of Splay Trees</a><a href="#s44">44~45쪽 · Simple Idea (That Doesn’t Work)</a><a href="#s46">46~47쪽 · Splaying Operation — 세 가지</a><a href="#s48">48쪽 · Example — 한 줄짜리에서 1을 splay</a><a href="#s49">49~54쪽 · Example of Splaying at a List</a><b class="pt">코드</b><a href="#s55">55, 57쪽 · Splay tree node, insert</a><a href="#s59">59쪽 · splaying</a><a href="#s60">60쪽 · zigLeft</a><a href="#s61">61쪽 · zigZigLeft — 2차 3번</a><a href="#s62">62쪽 · zigLeftZagRight</a><a href="#s56">56쪽 · contains</a><a href="#s58">58, 62쪽 · remove</a><b class="pt">왜 평균 O(log N)인가</b><a href="#s63">63~67쪽 · Amortized Analysis</a><b class="pt">B-트리</b><a href="#b68">68쪽 · Problem of Disk Accesses</a><a href="#b67">67쪽 · B-Trees의 규칙</a><a href="#b69">68쪽 (다음) · Example of B-Trees — 2차 4번</a><a href="#b70">69~71쪽 · Split</a><a href="#b72">72쪽 · Merge</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — zigZigLeft · 2026 2차 3번 (복원본)</a><a href="#e2" class=apx>기출 — B-tree 계산 · 2026 2차 4번 (복원본, (c)는 새로 만든 문항)</a><a href="#e4" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 두 트리의 목적<small></small></h2>
+<div class="tw"><table><tr><th></th><th>AVL</th><th>Splay</th><th>B-tree</th></tr><tr><td>무엇을 아끼나</td><td>최악의 높이</td><td>균형 정보, 자주 쓰는 것의 시간</td><td><b>디스크 읽기 횟수</b></td></tr><tr><td>한 번의 최악</td><td>O(log N)</td><td><b>O(N)</b></td><td>O(log N)</td></tr><tr><td>M번 하면</td><td>O(M log N)</td><td>O(M log N)</td><td>–</td></tr><tr><td>비유</td><td>늘 정돈된 책장</td><td><b>방금 본 책을 책상 위에</b></td><td>층마다 안내판이 큰 도서관</td></tr></table></div>
+<h2 id="s43">43쪽<small>Overview of Splay Trees</small></h2>
+<div class="row"><div class="orig">A splay tree guarantees that any M consecutive tree operations starting from an empty tree take at most O(M log N) time. A single operation might still take Θ(N) time, but there are no bad input sequences. When a sequence of M operations has total worst-case running time of O(M f(N)), we say that the amortized running time is O(f(N)). after a node is accessed, it is pushed to the root by a series of AVL tree rotations. When a node is accessed, it is likely to be accessed again in the near future. Splay trees do not require the maintenance of height or balance information</div><div class="exp"><b>amortized(분할 상환)</b> = 가끔 비싸도 <b>전체를 평균 내면 싸다</b>. 한 번에 100만 원짜리 정기권을 끊고 매일 타는 것과 같다.</div></div>
+<div class="note"><b>필기</b> 높이 정보가 필요 없다, 자주 쓰는 노드는 위에 있어 다음 접근이 빠르다. 맞다.</div>
+<h2 id="s44">44~45쪽<small>Simple Idea (That Doesn’t Work)</small></h2>
+<div class="row"><div class="orig">Perform single rotations to move a node to the root. It has pushed another node (k₃) almost as deep as k₁ used to be. Inserting 1, 2, … , N into an empty tree, and accessing element in the same order leads to Ω(N²) time</div><div class="exp">한 칸씩 single rotation만 하면 <b>나는 올라가지만 옆 가지는 그대로 깊다.</b> 전체가 납작해지지 않는다.</div></div>
+<h2 id="s46">46~47쪽<small>Splaying Operation — 세 가지</small></h2>
+<div class="row"><div class="orig">If the parent of X is the root, we merely rotate X and the root. Otherwise, there are two cases: zig-zag case and zig-zig case</div><div class="exp">노드 X를 root까지 올리는데, 매번 부모 P와 할아버지 G를 본다.</div></div>
+<div class="tw"><table><tr><th>이름</th><th>언제</th><th>하는 일</th></tr><tr><td><b>zig</b></td><td>부모가 root (할아버지 없음)</td><td>한 번 회전</td></tr><tr><td><b>zig-zag</b></td><td>꺾였다 (왼오, 오왼)</td><td>AVL의 double rotation과 같음</td></tr><tr><td><b>zig-zig</b></td><td>일직선 (왼왼, 오오)</td><td><b>P-G를 먼저</b> 돌리고 그다음 X-P</td></tr></table></div>
+<figure><svg viewBox="0 0 602 222" style="max-width:602px" role="img"><g transform="translate(0,22)"><line x1="138" y1="124" x2="100" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="124" x2="176" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="62" y1="74" x2="24" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="62" y1="74" x2="138" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="24" x2="62" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="24" x2="252" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="24" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="24" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">A</text><circle cx="100" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="100" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">B</text><circle cx="176" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="176" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">C</text><circle cx="138" cy="124" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="138" y="129" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">X</text><circle cx="62" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="62" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">P</text><circle cx="252" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="252" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">D</text><circle cx="214" cy="24" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="214" y="29" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">G</text></g><text x="138.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">zig-zag 전</text><g transform="translate(322,22)"><line x1="62" y1="74" x2="24" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="62" y1="74" x2="100" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="74" x2="176" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="74" x2="252" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="24" x2="62" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="24" x2="214" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="24" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="24" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">A</text><circle cx="100" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="100" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">B</text><circle cx="62" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="62" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">P</text><circle cx="176" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="176" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">C</text><circle cx="252" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="252" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">D</text><circle cx="214" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="214" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">G</text><circle cx="138" cy="24" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="138" y="29" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">X</text></g><text x="460.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">후</text></svg><figcaption></figcaption></figure>
+<figure><svg viewBox="0 0 602 222" style="max-width:602px" role="img"><g transform="translate(0,22)"><line x1="62" y1="124" x2="24" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="62" y1="124" x2="100" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="74" x2="62" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="74" x2="176" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="24" x2="138" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="24" x2="252" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="24" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="24" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">A</text><circle cx="100" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="100" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">B</text><circle cx="62" cy="124" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="62" y="129" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">X</text><circle cx="176" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="176" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">C</text><circle cx="138" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="138" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">P</text><circle cx="252" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="252" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">D</text><circle cx="214" cy="24" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="214" y="29" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">G</text></g><text x="138.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">zig-zig 전</text><g transform="translate(322,22)"><line x1="214" y1="124" x2="176" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="124" x2="252" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="74" x2="100" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="74" x2="214" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="62" y1="24" x2="24" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="62" y1="24" x2="138" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="24" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="24" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">A</text><circle cx="100" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="100" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">B</text><circle cx="176" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="176" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">C</text><circle cx="252" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="252" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">D</text><circle cx="214" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="214" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">G</text><circle cx="138" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="138" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">P</text><circle cx="62" cy="24" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="62" y="29" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">X</text></g><text x="460.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">후</text></svg><figcaption>zig-zig은 통째로 뒤집힌다: G-P-X → X-P-G</figcaption></figure>
+<div class="key"><b>핵심</b> zig-zig에서 <b>위(P-G)를 먼저</b> 돌리는 것이 앞의 실패한 방법과 다른 단 하나의 차이다. 이 덕분에 깊이가 절반으로 줄어든다.</div>
+<div class="note"><b>필기</b> 필기에 "방향이 같다 → zig-zig, 다르다 → zig-zag"를 G, P 기준으로 판정하는 법을 적었다. 맞다.</div>
+<h2 id="s48">48쪽<small>Example — 한 줄짜리에서 1을 splay</small></h2>
+<div class="row"><div class="orig">Splaying at a single node: 7-6-5-4-3-2-1 → splay at 1</div><div class="exp">가장 나쁜 모양에서 시작.</div></div>
+<figure><svg viewBox="0 0 864 372" style="max-width:864px" role="img"><g transform="translate(0,22)"><line x1="62" y1="274" x2="100" y2="324" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="24" y1="224" x2="62" y2="274" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="174" x2="24" y2="224" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="176" y1="124" x2="138" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="74" x2="176" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="252" y1="24" x2="214" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="100" cy="324" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="100" y="329" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">3</text><circle cx="62" cy="274" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="62" y="279" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">2</text><circle cx="24" cy="224" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="24" y="229" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">1</text><circle cx="138" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="138" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">4</text><circle cx="176" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="176" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><circle cx="214" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="214" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><circle cx="252" cy="24" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="252" y="29" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">7</text></g><text x="138.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">① zig-zig</text><g transform="translate(292,22)"><line x1="62" y1="224" x2="100" y2="274" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="174" x2="62" y2="224" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="174" x2="176" y2="224" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="24" y1="124" x2="138" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="74" x2="24" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="252" y1="24" x2="214" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="100" cy="274" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="100" y="279" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">3</text><circle cx="62" cy="224" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="62" y="229" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">2</text><circle cx="176" cy="224" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="176" y="229" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><circle cx="138" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="138" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">4</text><circle cx="24" cy="124" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="24" y="129" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">1</text><circle cx="214" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="214" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><circle cx="252" cy="24" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="252" y="29" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">7</text></g><text x="430.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">② zig-zig</text><g transform="translate(584,22)"><line x1="62" y1="174" x2="100" y2="224" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="124" x2="62" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="124" x2="176" y2="174" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="74" x2="138" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="214" y1="74" x2="252" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="24" y1="24" x2="214" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="100" cy="224" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="100" y="229" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">3</text><circle cx="62" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="62" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">2</text><circle cx="176" cy="174" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="176" y="179" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><circle cx="138" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="138" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">4</text><circle cx="252" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="252" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">7</text><circle cx="214" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="214" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><circle cx="24" cy="24" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="24" y="29" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">1</text></g><text x="722.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">③ zig-zig</text></svg><figcaption>7-6-5-4-3-2-1 한 줄에서 시작해 두 칸씩 세 번 올라간다</figcaption></figure>
+<div class="sol"><div class="solh">무엇이 좋아졌나</div>높이 6 → <b>4</b>. 1을 찾는 데는 N번 걸렸지만, 그 대가로 다른 노드들의 깊이가 대략 <b>절반</b>이 됐다. 다음부터 싸다.</div>
+<h2 id="s49">49~54쪽<small>Example of Splaying at a List</small></h2>
+<div class="row"><div class="orig">Splaying at node 1 → 2 → 3 → … → 9 (32개짜리 한 줄에서 시작)</div><div class="exp">같은 일을 32개로 한다. 처음 몇 번은 오래 걸리고 뒤로 갈수록 거의 공짜다. 앞의 "실패한 방법"이라면 매번 N번씩 걸렸을 것이다.</div></div>
+<h2 id="s55">55, 57쪽<small>Splay tree node, insert</small></h2>
+<div class="row"><div class="orig">Each node consists of key, and left, right, and parent pointer. insert() returns the new node after splaying</div><div class="exp">위로 올라가야 하므로 <b>parent 포인터</b>가 추가됐다. 넣기: BST처럼 자리를 찾아 붙이고 → <b>그 노드를 splay</b>. 이미 있으면 있는 노드를 splay.</div></div>
+<h2 id="s59">59쪽<small>splaying</small></h2>
+<div class="row"><div class="orig">while (parent != NULL) … if (parent-&gt;parent == NULL) … zigLeft / zigRight … zigZigLeft / zigRightZagLeft / zigLeftZagRight / zigZigRight</div><div class="exp">어떤 경우인지 가려 주는 함수.</div></div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">void splaying() {
+    if (this == NULL) return;
+    while (parent != NULL)                                 // 내가 root가 될 때까지
+        if (parent-&gt;parent == NULL)                        // 할아버지가 없다: zig
+            if (parent-&gt;left == this)  zigLeft();
+            else                       zigRight();
+        else if (parent-&gt;left == this)                     // 나는 왼쪽 자식
+            if (parent-&gt;parent-&gt;left == parent) zigZigLeft();        // 왼왼
+            else                                zigRightZagLeft();   // 오왼
+        else                                               // 나는 오른쪽 자식
+            if (parent-&gt;parent-&gt;left == parent) zigLeftZagRight();   // 왼오
+            else                                zigZigRight();       // 오오
+    end while
+}</pre>
+<div class="note"><b>필기</b> 네 갈래마다 G, P, X의 그림을 붙였다. 맞다.</div>
+<h2 id="s60">60쪽<small>zigLeft</small></h2>
+<div class="row"><div class="orig">right ← par; parent ← par-&gt;parent; if (rChild != NULL) rChild-&gt;parent ← par; par-&gt;left ← rChild; par-&gt;parent ← this; if (parent != NULL) …</div><div class="exp">부모가 root일 때 한 칸 올리기.</div></div>
+<div class="sol"><div class="solh">AVL 회전과 다른 점</div>포인터가 <b>양방향</b>이라 하나를 옮길 때마다 두 개를 고친다: "내 자식은 너" + "네 부모는 나". 세 쌍이다.<br>① this ↔ par &nbsp; ② par ↔ rChild &nbsp; ③ 윗사람(할아버지) ↔ this</div>
+<h2 id="s61">61쪽<small>zigZigLeft — 2차 3번</small></h2>
+<div class="row"><div class="orig">void zigZigLeft(): this, par, gPar, ggPar, rChild, prChild</div><div class="exp">포인터가 여섯 개. 그림을 그려 놓고 따라간다.</div></div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">void zigZigLeft() {                          // G-P-X (왼왼) → X-P-G
+    SplayTree *par ← parent, *gPar ← par-&gt;parent, *ggPar ← gPar-&gt;parent;
+    SplayTree *rChild ← right, *prChild ← par-&gt;right;
+
+    right      ← par;       par-&gt;parent  ← this;          // X → P
+    par-&gt;right ← gPar;      gPar-&gt;parent ← par;           // P → G
+
+    if (rChild != NULL)  rChild-&gt;parent ← par;            // B는 P의 왼쪽으로
+    par-&gt;left ← rChild;
+
+    if (prChild != NULL) prChild-&gt;parent ← gPar;          // C는 G의 왼쪽으로
+    gPar-&gt;left ← prChild;
+
+    parent ← ggPar;                                       // 맨 위 연결
+    if (ggPar != NULL)
+        if (ggPar-&gt;left == gPar) ggPar-&gt;left  ← this;
+        else                     ggPar-&gt;right ← this;
+}</pre>
+<div class="only"><b>필기·자료 바로잡기</b> 슬라이드의 세 번째 if는 <b>if (par-&gt;right != NULL)</b>인데, 이미 두 줄 위에서 par-&gt;right를 gPar로 바꿨으니 <b>항상 참</b>이다. C가 비어 있으면(prChild가 NULL) 프로그램이 죽는다. <b>prChild != NULL</b>이 맞다. 시험에 이 줄이 그대로 주어지면 빈칸만 채우면 된다.</div>
+<div class="note"><b>필기</b> 이 쪽에 "pseudo code 빈칸 채우기 (this, par, gPar의 이동 중심으로)"가 시험에 나왔다고 적혀 있다.</div>
+<h2 id="s62">62쪽<small>zigLeftZagRight</small></h2>
+<div class="row"><div class="orig">void zigLeftZagRight() { zigRight(); zigLeft(); }</div><div class="exp">꺾인 경우는 <b>한 칸 올리기를 두 번</b>: 먼저 P를 넘고(나는 P의 오른쪽 자식이니 zigRight), 그러면 G의 왼쪽 자식이 되니 zigLeft.</div></div>
+<h2 id="s56">56쪽<small>contains</small></h2>
+<div class="row"><div class="orig">contains() returns the root node after splaying. … tNode-&gt;splaying(); return tNode; … pNode-&gt;splaying(); return pNode;</div><div class="exp">찾으면 그것을, <b>못 찾으면 마지막에 들른 노드</b>를 splay해서 root로 올린다. 헛걸음도 다음을 위해 쓴다.</div></div>
+<h2 id="s58">58, 62쪽<small>remove</small></h2>
+<div class="row"><div class="orig">remove() replaces the deleted node with the maximum (minimum) node of left (right) subtree</div><div class="exp">지울 것을 root로 올린 뒤, 양쪽 서브트리를 다시 붙인다.</div></div>
+<div class="sol"><div class="solh">순서</div>① contains로 지울 노드를 root로 올린다 ② 왼쪽 서브트리를 <b>떼어 낸다</b> ③ 왼쪽에서 다시 같은 값을 찾는다. 왼쪽은 전부 작으니 오른쪽으로만 내려가 <b>최댓값</b>이 왼쪽의 root가 된다 ④ 최댓값에는 오른쪽 자식이 없으니 그 자리에 오른쪽 서브트리를 붙인다</div>
+<figure><svg viewBox="0 0 416 172" style="max-width:416px" role="img"><g transform="translate(0,22)"><line x1="62" y1="74" x2="24" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="62" y1="74" x2="100" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="24" x2="62" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="138" y1="24" x2="176" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="24" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="24" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">20</text><circle cx="100" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="100" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">40</text><circle cx="62" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="62" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">30</text><circle cx="176" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="176" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">70</text><circle cx="138" cy="24" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="138" y="29" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">50</text></g><text x="100.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">① 50이 root</text><g transform="translate(246,22)"><line x1="62" y1="74" x2="24" y2="124" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="100" y1="24" x2="62" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><line x1="100" y1="24" x2="138" y2="74" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><circle cx="24" cy="124" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="24" y="129" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">20</text><circle cx="62" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="62" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">30</text><circle cx="138" cy="74" r="16" fill="#fff" stroke="#2563b8" stroke-width="1.8"/><text x="138" y="79" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">70</text><circle cx="100" cy="24" r="16" fill="#f8e0dd" stroke="#c0392b" stroke-width="1.8"/><text x="100" y="29" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">40</text></g><text x="329.0" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">④ 40이 새 root</text></svg><figcaption>필기의 예: remove(50)</figcaption></figure>
+<div class="only"><b>필기·자료 바로잡기</b> 두 번째 버전(교체된 슬라이드)은 <b>root-&gt;left-&gt;contains를 먼저 하고 나서</b> parent를 NULL로 만든다. splaying은 parent가 NULL일 때까지 올라가므로, 떼어 내지 않으면 50을 넘어 끝까지 올라가 버린다. 첫 번째 버전처럼 <b>root-&gt;left-&gt;parent ← NULL을 먼저</b> 해야 한다.</div>
+<div class="note"><b>필기</b> 왼쪽이 비었을 때의 root-&gt;right-&gt;contains(keyVal) 줄을 "필요 X"라고 지웠다. <b>옳다.</b> 한쪽이 비어 있으면 다른 쪽을 그대로 root로 쓰면 된다. 삭제 후 양쪽 연결(left-&gt;right와 right-&gt;parent)이 둘 다 필요하다는 메모도 맞다.</div>
+<h2 id="s63">63~67쪽<small>Amortized Analysis</small></h2>
+<div class="row"><div class="orig">Let S(i) represents the number of descendants of node i, then the potential function Φ = Σ R(i) = Σ log S(i). [Theorem 11.5] The amortized time to splay a tree T at node X is at most 3(R(T) − R(X)) + 1 = O(log N)</div><div class="exp">가끔 비싼 일이 왜 평균은 싼지 증명한다.</div></div>
+<div class="fig"><b>쉽게 말하면</b> <b>저축 통장 Φ.</b> 트리가 길쭉하면 Φ가 크고(저축이 많고), 납작하면 작다. 비싼 splay는 트리를 납작하게 만들어 <b>저축을 꺼내 쓴다.</b> 그래서 실제 비용 + 저축 변화는 늘 작다.</div>
+<div class="tw"><table><tr><th>단계</th><th>실제 비용</th><th>amortized 비용의 한계</th></tr><tr><td>zig</td><td>1</td><td>1 + R<sub>f</sub>(X) − R<sub>i</sub>(X)</td></tr><tr><td>zig-zag</td><td>2</td><td>2(R<sub>f</sub>(X) − R<sub>i</sub>(X))</td></tr><tr><td>zig-zig</td><td>2</td><td><b>3</b>(R<sub>f</sub>(X) − R<sub>i</sub>(X))</td></tr></table></div>
+<div class="sol"><div class="solh">더하면 사라진다</div>각 단계의 R<sub>f</sub>가 다음 단계의 R<sub>i</sub>라서 중간이 전부 지워지고 <b>3(R(T) − R(X)) + 1</b>만 남는다. +1은 zig이 많아야 한 번이라서.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 66쪽은 zig-zig도 zig-zag처럼 <b>2</b>(R<sub>f</sub>−R<sub>i</sub>)로 묶었는데 틀렸다. 그 식은 S<sub>f</sub>(P)+S<sub>f</sub>(G) ≤ S<sub>f</sub>(X)를 썼는데, zig-zig 뒤에는 <b>G가 P의 아래</b>에 있어서 G의 크기가 P에 이미 들어 있다(겹쳐서 넘을 수 있음).<br>올바른 길: 2 + R<sub>f</sub>(P) + R<sub>f</sub>(G) − R<sub>i</sub>(X) − R<sub>i</sub>(P) ≤ 2 + R<sub>f</sub>(X) + R<sub>f</sub>(G) − 2R<sub>i</sub>(X)이고, 겹치지 않는 S<sub>i</sub>(X)+S<sub>f</sub>(G) ≤ S<sub>f</sub>(X)에서 R<sub>f</sub>(G) ≤ 2R<sub>f</sub>(X) − 2 − R<sub>i</sub>(X)를 넣으면 <b>3(R<sub>f</sub>(X) − R<sub>i</sub>(X))</b>. 정리에 3이 나오는 이유다.</div>
+<div class="fig"><b>a + b ≤ c이면 log a + log b ≤ 2 log c − 2</b> 산술·기하 평균에서 √(ab) ≤ (a+b)/2 ≤ c/2, 양변에 로그를 취해 두 배 하면 나온다. 이 −2가 실제 비용 2를 지워 준다.</div>
+<h2 id="b68">68쪽<small>Problem of Disk Accesses</small></h2>
+<div class="row"><div class="orig">When we have more data than can fit in main memory, a computer must have the data structure reside on disk. The clock speed of RAM is around 1 GHz, while the disk rotation speed is at best 7200 RPM, where half turn of disk corresponds to 8.3 msec. Since disk accesses are incredibly expensive, we are willing to do lots of calculations just to save a disk access! To reduce the number of disk accesses to a small number (&lt;5), an M-ary search tree is considered. We need M − 1 keys to decide which branch to take</div><div class="exp">디스크 한 번 읽는 동안 CPU는 <b>수백만 번</b> 계산한다. 계산은 얼마든지 더 해도 좋으니 읽기를 줄이자 → <b>가지를 많이 달아 높이를 낮춘다.</b></div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 7200 rpm은 1초에 120바퀴라 <b>한 바퀴가 8.3 ms</b>, 반 바퀴는 <b>4.2 ms</b>다.</div>
+<h2 id="b67">67쪽<small>B-Trees의 규칙</small></h2>
+<div class="row"><div class="orig">The data items are stored at leaves. The nonleaf nodes store up to M − 1 keys to guide searching. The root is either a leaf or has between two and M children. All nonleaf nodes have between ⌈M/2⌉ and M children. All leaves are at the same depth and have between ⌈L/2⌉ and L data items</div><div class="exp">M은 가지 수, L은 leaf에 담는 데이터 수.</div></div>
+<div class="tw"><table><tr><th></th><th>담는 것</th><th>최소</th><th>최대</th></tr><tr><td>내부 노드</td><td>갈림길 표지(key)와 가지</td><td>자식 ⌈M/2⌉</td><td>자식 M, key M−1</td></tr><tr><td>leaf</td><td><b>진짜 데이터</b></td><td>⌈L/2⌉개</td><td>L개</td></tr><tr><td>root</td><td></td><td>자식 2 (또는 leaf)</td><td>M</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> <b>절반은 채워야 한다</b>는 규칙이 높이를 낮게 지킨다. key i는 "i번째 다음 가지에서 가장 작은 값"이다.</div>
+<h2 id="b69">68쪽 (다음)<small>Example of B-Trees — 2차 4번</small></h2>
+<div class="row"><div class="orig">we store 256-byte long data items with 32-byte key in a disk with 8192-byte block. each node requires 32M − 32 bytes for keys and 4M bytes for branches, 36M − 32 ≤ 8192, i.e. M ≤ 228.4. we choose L = 32 to fill 8192 bytes. If there are 10,000,000 records, we have at most 625,000 leaves. For M = 228, four disk accesses are enough!</div><div class="exp"><b>노드 하나 = 디스크 블록 하나</b>가 되도록 M과 L을 정한다.</div></div>
+<div class="sol"><div class="solh">① M</div>key는 M−1개(32바이트씩), 가지는 M개(4바이트씩): 32(M−1) + 4M ≤ 8192 → 36M ≤ 8224 → M ≤ 228.4 → <b>228</b></div>
+<div class="sol"><div class="solh">② L</div>8192 / 256 = <b>32</b></div>
+<div class="sol"><div class="solh">③ leaf 수의 최대</div>leaf마다 최소 16개: 10,000,000/16 = <b>625,000개</b></div>
+<div class="sol"><div class="solh">④ 높이</div>root 자식 최소 2, 나머지 최소 114. leaf의 깊이가 d면 leaf는 최소 2·114<sup>d−1</sup>개.<br>d = 3: 25,992 ≤ 625,000 ✓ / d = 4: 2,963,088 &gt; 625,000 ✗ → d는 최대 3 → root부터 leaf까지 <b>노드 4개 = 4번</b></div>
+<div class="note"><b>필기</b> "M, L 구하기 / 필요한 디스크 접근은 몇 번인지"가 시험이라고 표시했다. "leaf 노드가 최소한 차 있을 때"가 625,000의 조건이라는 메모도 맞다.</div>
+<h2 id="b70">69~71쪽<small>Split</small></h2>
+<div class="row"><div class="orig">If the leaf is not full, we can add a data record to the leaf. Otherwise, since we have L + 1 items, we split them into two leaves, both guaranteed to have the minimum number of data records needed. Two disk accesses are required to write these leaves, and a third disk access is required to update the parent. insert(55), insert(40)</div><div class="exp">넘치면 둘로 쪼개고 부모에게 알린다.</div></div>
+<div class="sol"><div class="solh">insert(57)</div>leaf에 자리가 있다 → 그냥 넣는다: 54 56 <b>57</b> 58 59</div>
+<div class="sol"><div class="solh">insert(55)</div>6개가 됐다 → 54 55 56 | 57 58 59로 <b>쪼갠다.</b> 부모에 새 표지 57을 추가: 48 51 54 <b>57</b></div>
+<div class="sol"><div class="solh">insert(40)</div>35 36 37 38 39에 40 → 35 36 37 | 38 39 40. 부모(8 18 26 35)의 key가 5개가 되어 <b>부모도 쪼갠다</b>: 8 18 | 35 38, 가운데 <b>26은 위로</b> 올라간다. root: 26 41 66 87</div>
+<div class="key"><b>높이는 위로 자란다</b> root까지 꽉 차면 root를 쪼개고 <b>새 root</b>를 만든다. 이때만 높이가 1 늘어난다.</div>
+<h2 id="b72">72쪽<small>Merge</small></h2>
+<div class="row"><div class="orig">Deletion in a B-tree: A leaf may have less than the minimum number of nodes → Merge it with a neighbor leaf. delete(99)</div><div class="exp">모자라면 이웃과 합치거나 빌린다.</div></div>
+<div class="sol"><div class="solh">delete(99)</div>97 98 99에서 99를 빼면 2개(최소 3) → 왼쪽 이웃 92 93 95도 최소라 빌려올 수 없다 → <b>합친다</b>: 92 93 95 97 98<br>그러자 부모의 자식이 2개(최소 3)가 됐다 → 이웃 부모(자식 5개)에서 leaf 하나(83 84 85)를 <b>빌려 온다</b> → root의 표지 87이 83으로 바뀐다</div>
+<div class="key"><b>순서</b> 모자라면 <b>① 이웃이 넉넉하면 빌리고 ② 아니면 합친다.</b></div>
+<h2 id="e1">기출 — zigZigLeft<small>2026 2차 3번 (복원본)</small></h2>
+<div class="tw"><table><tr><th>빈칸</th><th>답</th><th>뜻</th></tr><tr><td>① right ←</td><td>par</td><td>X 아래에 P</td></tr><tr><td>② par-&gt;parent ←</td><td>this</td><td></td></tr><tr><td>③ par-&gt;right ←</td><td>gPar</td><td>P 아래에 G</td></tr><tr><td>④ gPar-&gt;parent ←</td><td>par</td><td></td></tr><tr><td>⑤ rChild-&gt;parent ←</td><td>par</td><td>B를 P에게</td></tr><tr><td>⑥ par-&gt;left ←</td><td>rChild</td><td></td></tr><tr><td>⑦ prChild-&gt;parent ←</td><td>gPar</td><td>C를 G에게</td></tr><tr><td>⑧ gPar-&gt;left ←</td><td>prChild</td><td></td></tr><tr><td>⑨ parent ←</td><td>ggPar</td><td>X의 새 부모</td></tr></table></div>
+<div class="exam"><b>외우는 법</b> 그림을 먼저 그린다: <b>X의 오른쪽에 P, P의 오른쪽에 G</b>. 그러면 B는 P의 왼쪽, C는 G의 왼쪽이 비어 있으니 거기로. 화살표마다 parent도 짝으로 쓴다.</div>
+<h2 id="e2">기출 — B-tree 계산<small>2026 2차 4번 (복원본, (c)는 새로 만든 문항)</small></h2>
+<div class="sol"><div class="solh">답</div>(a) M = 228, L = 32 &nbsp; (b) 625,000개, 4번<br>(c) 이진 트리는 log₂10⁷ ≈ 23.3이라 최대 약 24번. 4번 vs 24번이고, 한 번에 수 ms라 차이가 그대로 시간이 된다.</div>
+<div class="sol"><div class="solh">숫자를 바꾼 연습</div>key 16, 데이터 128, 블록 4096, 포인터 4바이트, 100만 개라면: 16(M−1)+4M ≤ 4096 → M ≤ 205.6 → <b>205</b>. L = <b>32</b>. leaf 최대 62,500. ⌈205/2⌉ = 103: 2·103 = 206, 2·103² = 21,218 ≤ 62,500 &lt; 2·103³ → 깊이 3 → <b>4번</b></div>
+<h2 id="e4">한 장 요약<small></small></h2>
+<details class="q"><summary>splay가 single rotation 반복과 다른 점?</summary><div>일직선일 때 P-G를 먼저 돌린다. 경로 위 노드들의 깊이가 약 절반이 된다.</div></details>
+<details class="q"><summary>amortized O(log N)의 뜻?</summary><div>한 번은 O(N)일 수 있지만 연속 M번의 총 시간이 O(M log N).</div></details>
+<details class="q"><summary>B-tree의 데이터는 어디에?</summary><div>모두 leaf에. 내부 노드에는 길 안내용 key만.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 4 강의자료(2026, 78쪽)의 뒤 절반이고 영어 원문을 줄여 옮겼다. 쪽 번호는 인쇄된 번호인데 교체된 쪽이 있어 순서가 뒤섞이고 62, 67, 68이 두 번 나온다. 손글씨는 같은 자료의 수강생 필기에서 옮겼다. splay 예제와 계산은 코드로 확인했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 61쪽 if 조건, 62쪽 remove의 순서, 66쪽 zig-zig의 계수(2 → 3), 68쪽 반 바퀴 시간(8.3 → 4.2 ms). 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
