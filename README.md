@@ -42,6 +42,10 @@
 | 자료구조 | Ch.8 서로소 집합 (Union-Find) | union-by-size, 경로 압축, 미로. 3차 1번 |
 | 자료구조 | Ch.9-1 그래프: 순서와 최단 경로 | 위상 정렬, BFS·DFS, Dijkstra, EC·LC·slack, Floyd. 3차 2~5번 |
 | 자료구조 | Ch.9-2 그래프: 유량, 최소 신장 트리, NP | 최대 유량, Prim, Kruskal. 3차 6번 |
+| 제어공학2 | Ch.4-1 피드백의 첫 분석: S와 T | 출력식, 민감도, system type, P 제어. 2026 중간 1번 |
+| 제어공학2 | Ch.4-2 PID와 튜닝, 앞먹임 | I와 D, Ziegler–Nichols, feedforward. 2026 중간 2번 |
+| 제어공학2 | Ch.5-1 근궤적 그리기 | 다섯 규칙, 이탈점, 출발각. 2026 중간 3번 |
+| 제어공학2 | Ch.5-2 보상기 설계: Lead, Lag, Notch | 같은 플랜트에 차례로 더해 가는 설계. 2026 중간 4번 |
 
 ---
 
