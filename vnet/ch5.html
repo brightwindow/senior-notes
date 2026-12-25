@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차네트워킹 Ch.5 — 네트워크 계층 — 제어 평면 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자동차네트워킹 Ch.5 — 네트워크 계층 — 제어 평면 · 통합 해설</h1>
+<div class="intro">Ch.4에서 쓴 표는 <b>누가 만드나</b>. 길 찾는 방법은 둘이다. 지도를 다 펴 놓고 계산하는 <b>Link State(다익스트라)</b>와, 옆 사람 말만 듣고 조금씩 고치는 <b>Distance Vector(벨만-포드)</b>. 시험에서는 둘 다 <b>표를 한 줄씩 직접 채우게</b> 한다. 마지막은 중앙에서 다 정해 주는 SDN.</div><div class="key"><b>시간이 없으면</b> 13~15쪽(다익스트라 표) → 19~25쪽(DV) → <b>27쪽(count-to-infinity)</b> → 40~50쪽(BGP는 말로) → 58~62쪽(SDN 장점) → 부록 기출 4문제.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 두 가지 길 찾기</a><b class="pt">5.1 소개</b><a href="#s1">1~5쪽 · Network-layer functions, 두 가지 제어 방식</a><b class="pt">5.2 라우팅 알고리즘</b><a href="#s7">6~9쪽 · Routing protocols, graph abstraction</a><a href="#s10">10쪽 · Routing algorithm classification</a><a href="#s12">11~13쪽 · Dijkstra’s algorithm</a><a href="#s14">14~16쪽 · Dijkstra 예제 두 개</a><a href="#s17">17쪽 · Dijkstra’s algorithm, discussion</a><a href="#s19">18~20쪽 · Bellman-Ford equation</a><a href="#s21">21~23쪽 · Distance vector algorithm</a><a href="#s24">24~25쪽 · DV 예제 — 세 노드</a><a href="#s26">26~27쪽 · Link cost changes — 좋은 소식과 나쁜 소식</a><a href="#s28">28쪽 · Comparison of LS and DV</a><b class="pt">5.3 AS 안쪽: OSPF</b><a href="#s30">29~31쪽 · Making routing scalable: AS</a><a href="#s32">32~33쪽 · Interconnected ASes, inter-AS tasks</a><a href="#s34">34~36쪽 · OSPF</a><a href="#s37">37~38쪽 · Hierarchical OSPF</a><b class="pt">5.4 AS 사이: BGP</b><a href="#s40">39~41쪽 · BGP: eBGP, iBGP</a><a href="#s42">42~45쪽 · BGP basics, path advertisement</a><a href="#s46">46~48쪽 · BGP messages, forwarding table entries</a><a href="#s49">49~50쪽 · BGP route selection, hot potato</a><a href="#s51">51~53쪽 · BGP policy, 왜 안팎이 다른가</a><b class="pt">5.5 SDN</b><a href="#s55">54~59쪽 · SDN: 왜 필요한가</a><a href="#s60">60~62쪽 · Traffic engineering: difficult</a><a href="#s63">63~67쪽 · SDN의 구조</a><a href="#s68">68~70쪽 · OpenFlow protocol</a><a href="#s71">71~72쪽 · Interaction example — 링크가 끊어지면</a><a href="#s73">73쪽 · Chapter 5: summary</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — Dijkstra · 2023 기말 1번, 15점</a><a href="#e2" class=apx>기출 — DV 전체 과정 · 2026 중간 4번, 35점</a><a href="#e4" class=apx>기출 — Poisoned Reverse · 2022 기말 3번, 20점</a><a href="#e6" class=apx>기출 — SDN 서술 · 2024 기말 1번, 15점</a><a href="#e5" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 두 가지 길 찾기<small></small></h2>
+<div class="tw"><table><tr><th></th><th>Link State (LS)</th><th>Distance Vector (DV)</th></tr><tr><td>아는 것</td><td><b>전체 지도</b></td><td>옆집까지 거리 + <b>옆집이 하는 말</b></td></tr><tr><td>알고리즘</td><td>Dijkstra</td><td>Bellman-Ford</td></tr><tr><td>비유</td><td>내비게이션</td><td>"학교 어디예요?" "저쪽이요, 10분"</td></tr><tr><td>쓰는 곳</td><td>OSPF</td><td>RIP (BGP도 비슷한 방식)</td></tr></table></div>
+<h2 id="s1">1~5쪽<small>Network-layer functions, 두 가지 제어 방식</small></h2>
+<div class="row"><div class="orig">chapter goals: traditional routing algorithms, SDN controllers, Internet Control Message Protocol, network management. forwarding = data plane, routing = control plane. Two approaches to structuring network control plane: per-router control (traditional), logically centralized control (software defined networking)</div><div class="exp">ICMP와 망 관리(5.6, 5.7)는 목차에만 있고 슬라이드가 없다.</div></div>
+<h2 id="s7">6~9쪽<small>Routing protocols, graph abstraction</small></h2>
+<div class="row"><div class="orig">Routing protocol goal: determine “good” paths from sending hosts to receiving host, through network of routers. “good”: least “cost”, “fastest”, “least congested”. graph: G = (N,E). c(x,x’) = cost of link (x,x’). cost could always be 1, or inversely related to bandwidth, or inversely related to congestion. key question: what is the least-cost path between u and z?</div><div class="exp">라우터는 점, 링크는 선, 선 위의 숫자가 <b>비용</b>. 비용 합이 가장 작은 길을 찾는다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 9쪽의 "<b>inversely</b> related to congestion"은 뜻이 거꾸로다. 막힐수록 비용이 <b>커져야</b> 피해 간다. 대역폭에는 반비례(빠를수록 싸다)가 맞다.</div>
+<h2 id="s10">10쪽<small>Routing algorithm classification</small></h2>
+<div class="row"><div class="orig">global: all routers have complete topology, link cost info: “link state” algorithms. decentralized: router knows physically-connected neighbors, link costs to neighbors; iterative process of computation, exchange of info with neighbors: “distance vector” algorithms. static: routes change slowly over time. dynamic: routes change more quickly: periodic update, in response to link cost changes</div><div class="exp">정보를 얼마나 아느냐로 나눈다.</div></div>
+<div class="note"><b>필기</b> global → LS, decentralized → DV, dynamic은 네트워크 상태에 따라 경로 변경. 맞다.</div>
+<h2 id="s12">11~13쪽<small>Dijkstra’s algorithm</small></h2>
+<div class="row"><div class="orig">net topology, link costs known to all nodes (accomplished via “link state broadcast”). computes least cost paths from one node (‘source’) to all other nodes. iterative: after k iterations, know least cost path to k dest.’s. c(x,y): link cost; D(v): current value of cost of path from source to dest. v; p(v): predecessor node along path from source to v; N′: set of nodes whose least cost path definitively known. Loop: find w not in N′ such that D(w) is a minimum; add w to N′; update D(v) for all v adjacent to w and not in N′: D(v) = min( D(v), D(w) + c(w,v) ) until all nodes in N′</div><div class="exp">가장 가까운 점부터 하나씩 <b>확정</b>해 나간다.</div></div>
+<div class="sol"><div class="solh">손으로 하는 법</div>① 지금 표에서 <b>가장 작은 것</b>을 골라 확정(동그라미) ② 그 점을 <b>거쳐 가면 더 싼지</b> 이웃들을 고쳐 쓴다 ③ 모두 확정될 때까지 반복.</div>
+<h2 id="s14">14~16쪽<small>Dijkstra 예제 두 개</small></h2>
+<div class="row"><div class="orig">예제 1: u → w(3) → x(5) → v(6) → y(10) → z(12). 예제 2: Step 0 u: 2,u / 5,u / 1,u / ∞ / ∞ … 5 uxyvwz. resulting shortest-path tree from u, resulting forwarding table in u: v → (u,v), x, y, w, z → (u,x)</div><div class="exp">같은 표를 직접 채워 보자(예제 2).</div></div>
+<div class="tw"><table><tr><th>단계</th><th>N′</th><th>D(v),p</th><th>D(w),p</th><th>D(x),p</th><th>D(y),p</th><th>D(z),p</th></tr><tr><td>0</td><td>u</td><td>2,u</td><td>5,u</td><td><b>1,u</b></td><td>∞</td><td>∞</td></tr><tr><td>1</td><td>ux</td><td>2,u</td><td>4,x</td><td></td><td><b>2,x</b></td><td>∞</td></tr><tr><td>2</td><td>uxy</td><td><b>2,u</b></td><td>3,y</td><td></td><td></td><td>4,y</td></tr><tr><td>3</td><td>uxyv</td><td></td><td><b>3,y</b></td><td></td><td></td><td>4,y</td></tr><tr><td>4</td><td>uxyvw</td><td></td><td></td><td></td><td></td><td><b>4,y</b></td></tr><tr><td>5</td><td>uxyvwz</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> 굵은 것이 그 단계 다음에 확정되는 점. 1단계에서 v와 y가 둘 다 2라 어느 쪽을 먼저 골라도 된다. <b>forwarding table에는 전체 경로가 아니라 첫걸음만</b> 적는다(w로 가도 z로 가도 첫걸음은 x).</div>
+<h2 id="s17">17쪽<small>Dijkstra’s algorithm, discussion</small></h2>
+<div class="row"><div class="orig">algorithm complexity: n nodes, each iteration: need to check all nodes, w, not in N; n(n+1)/2 comparisons: O(n²); more efficient implementations possible: O(nlogn). oscillations possible: e.g., support link cost equals amount of carried traffic</div><div class="exp">비용을 트래픽 양으로 정하면 길이 왔다 갔다 한다.</div></div>
+<div class="note"><b>필기</b> 처음 n번, 다음 n−1번 … 마지막 1번이라 n(n+1)/2. 진동: 비용이 싼 쪽으로 몰림 → 그쪽이 비싸짐 → 반대쪽으로 몰림을 반복. 맞다.</div>
+<div class="fig"><b>명절 우회로</b> 내비가 전부에게 같은 우회로를 알려 주면 그 우회로가 막히고, 다시 모두 원래 길로 돌아오는 것과 같다. 모든 라우터가 <b>동시에</b> 계산하지 않게 시간을 흩뜨리면 줄어든다.</div>
+<h2 id="s19">18~20쪽<small>Bellman-Ford equation</small></h2>
+<div class="row"><div class="orig">d<sub>x</sub>(y) := cost of least-cost path from x to y. d<sub>x</sub>(y) = min<sub>v</sub> {c(x,v) + d<sub>v</sub>(y)}. d<sub>v</sub>(z) = 5, d<sub>x</sub>(z) = 3, d<sub>w</sub>(z) = 3: d<sub>u</sub>(z) = min{2+5, 1+3, 5+3} = 4. node achieving minimum is next hop in shortest path</div><div class="exp">DV의 심장.</div></div>
+<div class="eqb">d<sub>x</sub>(y) = min<sub>v</sub> { c(x, v)+d<sub>v</sub>(y) }</div>
+<div class="fig"><b>쉽게 말하면</b> 목적지까지 거리 = <b>(옆집까지) + (옆집이 말하는 거리)</b>, 그중 가장 작은 것. 가장 작게 만든 옆집이 다음 걸음이다.</div>
+<h2 id="s21">21~23쪽<small>Distance vector algorithm</small></h2>
+<div class="row"><div class="orig">node x: knows cost to each neighbor v; maintains its neighbors’ distance vectors. from time-to-time, each node sends its own distance vector estimate to neighbors. when x receives new DV estimate from neighbor, it updates its own DV using B-F equation. iterative, asynchronous: each local iteration caused by: local link cost change, DV update message from neighbor. distributed: each node notifies neighbors only when its DV changes. wait → recompute → notify</div><div class="exp"><b>기다린다 → 다시 계산한다 → 바뀌었으면 옆집에 알린다.</b> 안 바뀌면 조용히 있는다.</div></div>
+<h2 id="s24">24~25쪽<small>DV 예제 — 세 노드</small></h2>
+<div class="row"><div class="orig">c(x,y) = 2, c(y,z) = 1, c(x,z) = 7. D<sub>x</sub>(y) = min{c(x,y) + D<sub>y</sub>(y), c(x,z) + D<sub>z</sub>(y)} = min{2+0, 7+1} = 2. D<sub>x</sub>(z) = min{2+1, 7+0} = 3</div><div class="exp">이웃의 벡터를 받아 고치면 끝.</div></div>
+<div class="tw"><table><tr><th>라운드</th><th>x의 벡터 [x, y, z]</th><th>y의 벡터</th><th>z의 벡터</th></tr><tr><td>0 (직접 연결만)</td><td>[0, 2, <b>7</b>]</td><td>[2, 0, 1]</td><td>[<b>7</b>, 1, 0]</td></tr><tr><td>1</td><td>[0, 2, <b>3</b>]</td><td>[2, 0, 1]</td><td>[<b>3</b>, 1, 0]</td></tr><tr><td>2</td><td>변화 없음 → 끝</td><td></td><td></td></tr></table></div>
+<div class="sol"><div class="solh">해석</div>x–z 직접은 7이지만 y를 거치면 3. y는 처음부터 안 바뀌었으니 라운드 1에서 알리지 않는다.</div>
+<h2 id="s26">26~27쪽<small>Link cost changes — 좋은 소식과 나쁜 소식</small></h2>
+<div class="row"><div class="orig">“good news travels fast”: t₀: y detects link-cost change, updates its DV, informs its neighbors. t₁: z receives update from y, updates its table, computes new least cost to x, sends its neighbors its DV. t₂: y receives z’s update; y’s least costs do not change. “bad news travels slow” - “count to infinity” problem! 44 iterations before algorithm stabilizes. poisoned reverse: If Z routes through Y to get to X: Z tells Y its (Z’s) distance to X is infinite (so Y won’t route to X via Z). will this completely solve count to infinity problem?</div><div class="exp">이 장에서 <b>가장 중요한 쪽</b>이다.</div></div>
+<div class="sol"><div class="solh">왜 44번이나 걸리나 (비용 4 → 60)</div>y: "x로 가는 길이 60이 됐네. 그런데 z가 5라고 했지? 그럼 1+5 = 6으로 가자." → 하지만 <b>z의 5는 바로 y를 거쳐 가는 길</b>이었다.<br>z: "y가 6이라니 나는 7." y: "z가 7이라니 나는 8." … z의 직접 길 50보다 커질 때까지 1씩 오른다.</div>
+<div class="note"><b>필기</b> 바로 이 과정을 "y는 본인을 거쳐 감(z→y→x)을 모르고"라고 적었다. 정확한 원인이다.</div>
+<div class="fig"><b>Poisoned reverse</b> <b>"너를 거쳐서 가는 길이면, 너한테는 못 간다(∞)고 말한다."</b> 서로 떠넘기는 두 사람 사이의 고리를 끊는다.</div>
+<div class="key"><b>시험</b> 마지막 질문의 답은 <b>아니오</b>다. 두 노드 사이의 고리는 막지만 <b>세 노드 이상의 고리는 못 막는다.</b> 2022 기말 3번과 2026 중간 4번이 모두 이 답을 요구했다.</div>
+<h2 id="s28">28쪽<small>Comparison of LS and DV</small></h2>
+<div class="row"><div class="orig">message complexity: LS: with n nodes, E links, O(nE) msgs sent; DV: exchange between neighbors only. speed of convergence: LS: O(n²) algorithm requires O(nE) msgs, may have oscillations; DV: convergence time varies, may be routing loops, count-to-infinity problem. robustness: LS: node can advertise incorrect link cost, each node computes only its own table; DV: node can advertise incorrect path cost, each node’s table used by others: error propagate thru network</div><div class="exp">서술형 단골.</div></div>
+<div class="tw"><table><tr><th></th><th>LS</th><th>DV</th></tr><tr><td>메시지</td><td>모두에게 뿌림, O(nE)</td><td>옆집에게만</td></tr><tr><td>수렴</td><td>빠름, 진동 가능</td><td>들쭉날쭉, 고리와 count-to-infinity</td></tr><tr><td>한 대가 고장 나면</td><td>그 링크 값만 틀림, 피해 작음</td><td>틀린 값이 <b>전체로 번짐</b></td></tr></table></div>
+<h2 id="s30">29~31쪽<small>Making routing scalable: AS</small></h2>
+<div class="row"><div class="orig">our routing study thus far - idealized: all routers identical, network “flat” … not true in practice. scale: with billions of destinations: can’t store all destinations in routing tables! administrative autonomy: each network admin may want to control routing in its own network. aggregate routers into regions known as “autonomous systems” (AS). intra-AS routing: routing among hosts, routers in same AS. inter-AS routing: routing among AS’es. gateway router</div><div class="exp">인터넷을 <b>나라(AS)</b> 단위로 나눈다. 나라 안 길은 각자 정하고, 나라 사이는 공통 규칙(BGP)으로.</div></div>
+<h2 id="s32">32~33쪽<small>Interconnected ASes, inter-AS tasks</small></h2>
+<div class="row"><div class="orig">forwarding table configured by both intra- and inter-AS routing algorithm: intra-AS routing determine entries for destinations within AS; inter-AS & intra-AS determine entries for external destinations. AS1 must: 1. learn which dests are reachable through AS2, which through AS3 2. propagate this reachability info to all routers in AS1</div><div class="exp">바깥으로 가려면 두 가지를 알아야 한다: <b>어느 문(gateway)으로 나갈지</b>(inter), <b>그 문까지 어떻게 갈지</b>(intra).</div></div>
+<h2 id="s34">34~36쪽<small>OSPF</small></h2>
+<div class="row"><div class="orig">intra-AS routing also known as interior gateway protocols (IGP): RIP, OSPF, IGRP. OSPF: “open”: publicly available; uses link-state algorithm; router floods OSPF link-state advertisements to all other routers in entire AS, carried in OSPF messages directly over IP. “advanced” features: security: all OSPF messages authenticated; multiple same-cost paths allowed; multiple cost metrics for different TOS; integrated uni- and multi-cast support; hierarchical OSPF in large domains</div><div class="exp">OSPF = <b>링크 상태를 온 동네에 뿌리고(flood) 각자 다익스트라</b>를 돌린다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">OSPF는 내부 노드 간 최단 거리를 계산하는 역할, iBGP는 외부 목적지로 가기 위한 정보를 내부에 퍼뜨림, eBGP는 외부와 정보를 주고받음</span>. 셋의 구분을 정확히 잡은 메모다.</div>
+<h2 id="s37">37~38쪽<small>Hierarchical OSPF</small></h2>
+<div class="row"><div class="orig">two-level hierarchy: local area, backbone. link-state advertisements only in area; each nodes has detailed area topology; only know direction (shortest path) to nets in other areas. area border routers: “summarize” distances to nets in own area, advertise to other Area Border routers. backbone routers, boundary routers: connect to other AS’es</div><div class="exp">큰 AS는 다시 동네(area)로 나눠 <b>뿌리는 범위를 줄인다.</b></div></div>
+<h2 id="s40">39~41쪽<small>BGP: eBGP, iBGP</small></h2>
+<div class="row"><div class="orig">BGP (Border Gateway Protocol): the de facto inter-domain routing protocol, “glue that holds the Internet together”. eBGP: obtain subnet reachability information from neighboring ASes. iBGP: propagate reachability information to all AS-internal routers. determine “good” routes to other networks based on reachability information and policy. allows subnet to advertise its existence to rest of Internet: “I am here”</div><div class="exp"><b>e</b>BGP = 외교부(다른 나라와), <b>i</b>BGP = 그 소식을 국내에 전달.</div></div>
+<h2 id="s42">42~45쪽<small>BGP basics, path advertisement</small></h2>
+<div class="row"><div class="orig">BGP session: two BGP routers (“peers”) exchange BGP messages over semi-permanent TCP connection: advertising paths to different destination network prefixes (“path vector” protocol). two important attributes: AS-PATH: list of ASes through which prefix advertisement has passed; NEXT-HOP: indicates specific internal-AS router to next-hop AS. Policy-based routing: import policy to accept/decline path. AS1 gateway router 1c learns path AS2,AS3,X from 2a, path AS3,X from 3a; chooses path AS3,X, and advertises path within AS1 via iBGP</div><div class="exp">광고에 <b>지나온 AS 목록</b>이 붙는다. "X로 가려면 AS2, AS3를 거쳐."</div></div>
+<div class="fig"><b>AS-PATH의 또 다른 쓸모</b> 목록에 <b>내 이름이 있으면</b> 고리라는 뜻이니 버린다. DV의 count-to-infinity가 BGP에서 안 생기는 이유다.</div>
+<h2 id="s46">46~48쪽<small>BGP messages, forwarding table entries</small></h2>
+<div class="row"><div class="orig">OPEN: opens TCP connection to remote BGP peer and authenticates sending BGP peer. UPDATE: advertises new path (or withdraws old). KEEPALIVE: keeps connection alive in absence of UPDATES; also ACKs OPEN request. NOTIFICATION: reports errors in previous msg; also used to close connection. 1a, 1b, 1c learn about dest X via iBGP from 1c: “path to X goes through 1c”. 1d: OSPF intra-domain routing: to get to 1c, forward over outgoing local interface 1</div><div class="exp">표 한 줄이 만들어지는 과정: <b>BGP가 "1c로 나가라"</b> → <b>OSPF가 "1c로 가려면 1번 문"</b> → 표에 (X, 1).</div></div>
+<h2 id="s49">49~50쪽<small>BGP route selection, hot potato</small></h2>
+<div class="row"><div class="orig">selects route based on: 1. local preference value attribute: policy decision 2. shortest AS-PATH 3. closest NEXT-HOP router: hot potato routing 4. additional criteria. hot potato routing: choose local gateway that has least intra-domain cost (e.g., 2d chooses 2a, even though more AS hops to X): don’t worry about inter-domain cost!</div><div class="exp"><b>정책 → AS 수 → 가까운 문</b> 순서로 고른다. hot potato = 뜨거운 감자니 <b>우리 동네에서 빨리 내보내자.</b></div></div>
+<div class="exam"><b>50쪽 그림을 볼 때</b> 그림은 hot potato만 설명하려고 AS 수를 무시했다. 49쪽 순서대로라면 local preference가 같을 때 <b>AS-PATH가 짧은 2c</b>를 먼저 고르고, 길이까지 같을 때 hot potato를 쓴다.</div>
+<h2 id="s51">51~53쪽<small>BGP policy, 왜 안팎이 다른가</small></h2>
+<div class="row"><div class="orig">Suppose an ISP only wants to route traffic to/from its customer networks. A advertises path Aw to B and to C. B chooses not to advertise BAw to C: B gets no “revenue” for routing CBAw. X is dual-homed: attached to two networks; X will not advertise to B a route to C. Why different Intra-, Inter-AS routing? policy: inter-AS: admin wants control over how its traffic routed; intra-AS: single admin, so no policy decisions needed. scale: hierarchical routing saves table size, reduced update traffic. performance: intra-AS: can focus on performance; inter-AS: policy may dominate over performance</div><div class="exp"><b>광고하지 않으면 아무도 그 길로 안 온다.</b> BGP에서는 "말 안 하기"가 정책을 실현하는 방법이다.</div></div>
+<div class="note"><b>필기</b> B가 광고를 안 한 이유(돈이 안 됨)와 X가 B와 C 사이의 통로가 되지 않으려는 이유를 적었다. 맞다.</div>
+<div class="tw"><table><tr><th></th><th>AS 안 (OSPF)</th><th>AS 사이 (BGP)</th></tr><tr><td>기준</td><td>빠르기</td><td><b>돈과 정책</b></td></tr><tr><td>이유</td><td>주인이 하나</td><td>주인이 다름</td></tr></table></div>
+<h2 id="s55">54~59쪽<small>SDN: 왜 필요한가</small></h2>
+<div class="row"><div class="orig">Internet network layer: historically has been implemented via distributed, per-router approach: monolithic router contains switching hardware, runs proprietary implementation of Internet standard protocols in proprietary router OS; different “middleboxes” for different network layer functions: firewalls, load balancers, NAT boxes. ~2005: renewed interest in rethinking network control plane. Why a logically centralized control plane? easier network management: avoid router misconfigurations, greater flexibility of traffic flows; table-based forwarding allows “programming” routers; open (non-proprietary) implementation of control plane. Analogy: mainframe to PC evolution</div><div class="exp">예전 라우터는 하드웨어, OS, 기능이 <b>한 회사 제품으로 붙어</b> 있었다. PC처럼 층을 떼어 놓으면 누구나 앱을 만들 수 있다.</div></div>
+<div class="note"><b>필기</b> 중앙에서 계산해 모든 라우터에 뿌리면 관리가 쉽고, 회사에 묶이지 않는다. 맞다.</div>
+<h2 id="s60">60~62쪽<small>Traffic engineering: difficult</small></h2>
+<div class="row"><div class="orig">what if network operator wants u-to-z traffic to flow along uvwz, x-to-z traffic to flow xwyz? need to define link weights … Link weights are only control “knobs”: wrong! what if network operator wants to split u-to-z traffic along uvwz and uxyz (load balancing)? can’t do it. what if w wants to route blue and red traffic differently? can’t do it (with destination based forwarding, and LS, DV routing)</div><div class="exp">전통 방식에서 만질 수 있는 손잡이는 <b>링크 비용뿐</b>이다. 두 길로 나눠 보내기, 출발지별로 다르게 보내기는 못 한다.</div></div>
+<div class="exam"><b>시험</b> 62쪽의 "w에서 파랑과 빨강을 다르게"가 <b>2026 중간 3번</b>(Ch.4 부록)의 바탕이다.</div>
+<h2 id="s63">63~67쪽<small>SDN의 구조</small></h2>
+<div class="row"><div class="orig">1: generalized “flow-based” forwarding (e.g., OpenFlow) 2. control, data plane separation 3. control plane functions external to data-plane switches 4. programmable control applications. Data plane switches: fast, simple, commodity switches. SDN controller (network OS): maintain network state information; interacts with network control applications “above” via northbound API; interacts with network switches “below” via southbound API; implemented as distributed system. network-control apps: “brains” of control, unbundled: can be provided by 3rd party. Components: interface layer / network-wide state management layer / communication layer</div><div class="exp">위에서 아래로 세 층.</div></div>
+<figure><svg viewBox="0 0 450 185" style="max-width:450px" role="img"><rect x="60" y="12" width="330" height="38" rx="6" fill="#2f7d4a" fill-opacity=".12" stroke="#2f7d4a"/><text x="74" y="36" fill="#2f7d4a" font-size="14" text-anchor="start" font-weight="700">제어 앱</text><text x="376" y="36" fill="#1a1a1a" font-size="12" text-anchor="end" font-weight="400">라우팅, 접근 제어, 부하 분산 = 두뇌</text><rect x="60" y="74" width="330" height="38" rx="6" fill="#2563b8" fill-opacity=".12" stroke="#2563b8"/><text x="74" y="98" fill="#2563b8" font-size="14" text-anchor="start" font-weight="700">SDN controller</text><text x="376" y="98" fill="#1a1a1a" font-size="12" text-anchor="end" font-weight="400">네트워크 전체 상태를 안다 = 운영체제</text><rect x="60" y="136" width="330" height="38" rx="6" fill="#5b6472" fill-opacity=".12" stroke="#5b6472"/><text x="74" y="160" fill="#5b6472" font-size="14" text-anchor="start" font-weight="700">스위치</text><text x="376" y="160" fill="#1a1a1a" font-size="12" text-anchor="end" font-weight="400">표대로 넘기기만 = 손발</text><text x="225" y="66" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">↕ northbound API</text><text x="225" y="128" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">↕ southbound API (OpenFlow)</text></svg><figcaption>컴퓨터의 앱 – 운영체제 – 하드웨어와 같은 모양</figcaption></figure>
+<h2 id="s68">68~70쪽<small>OpenFlow protocol</small></h2>
+<div class="row"><div class="orig">operates between controller, switch. TCP used to exchange messages. controller-to-switch: features, configure, modify-state: add, delete, modify flow entries in the OpenFlow tables, packet-out: controller can send this packet out of specific switch port. switch-to-controller: packet-in: transfer packet (and its control) to controller, flow-removed: flow table entry deleted at switch, port status: inform controller of a change on a port</div><div class="exp">controller와 스위치가 주고받는 말.</div></div>
+<div class="tw"><table><tr><th>방향</th><th>메시지</th><th>뜻</th></tr><tr><td>내려보냄</td><td><b>modify-state</b></td><td>표를 고쳐라</td></tr><tr><td></td><td>packet-out</td><td>이 패킷을 저 문으로 내보내라</td></tr><tr><td>올려보냄</td><td><b>packet-in</b></td><td>처음 보는 패킷이에요, 어떻게 해요?</td></tr><tr><td></td><td>port status</td><td>이 문이 끊겼어요</td></tr></table></div>
+<h2 id="s71">71~72쪽<small>Interaction example — 링크가 끊어지면</small></h2>
+<div class="row"><div class="orig">1. S1, experiencing link failure using OpenFlow port status message to notify controller 2. SDN controller receives OpenFlow message, updates link status info 3. Dijkstra’s routing algorithm application … is called 4. computes new routes 5. link state routing app interacts with flow-table-computation component in SDN controller, which computes new flow tables needed 6. Controller uses OpenFlow to install new tables in switches that need updating</div><div class="exp"><b>신고 → 지도 수정 → 앱 호출 → 새 길 계산 → 새 표 작성 → 배포.</b></div></div>
+<h2 id="s73">73쪽<small>Chapter 5: summary</small></h2>
+<div class="row"><div class="orig">approaches to network control plane: per-router control, logically centralized control. traditional routing algorithms: OSPF, BGP. SDN controllers: ODL, ONOS. ICMP, network management</div><div class="exp">다음은 링크 계층.</div></div>
+<h2 id="e1">기출 — Dijkstra<small>2023 기말 1번, 15점</small></h2>
+<div class="sol"><div class="solh">문제</div>A에서 모든 노드까지. 비용: A–B 2, A–C 1, A–E 7, B–C 1, B–D 2, B–E 4, C–D 4, D–E 1, D–F 5, E–F 3</div>
+<div class="tw"><table><tr><th>단계</th><th>N′</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><td>0</td><td>A</td><td>2,A</td><td><b>1,A</b></td><td>∞</td><td>7,A</td><td>∞</td></tr><tr><td>1</td><td>AC</td><td><b>2,A</b></td><td></td><td>5,C</td><td>7,A</td><td>∞</td></tr><tr><td>2</td><td>ACB</td><td></td><td></td><td><b>4,B</b></td><td>6,B</td><td>∞</td></tr><tr><td>3</td><td>ACBD</td><td></td><td></td><td></td><td><b>5,D</b></td><td>9,D</td></tr><tr><td>4</td><td>ACBDE</td><td></td><td></td><td></td><td></td><td><b>8,E</b></td></tr><tr><td>5</td><td>ACBDEF</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<div class="sol"><div class="solh">답</div>C 1, B 2, D 4(A-B-D), E 5(A-B-D-E), F 8(A-B-D-E-F). E는 7 → 6 → 5로 두 번 좋아진다. <b>직접 연결이 가장 싼 길이 아니다.</b></div>
+<h2 id="e2">기출 — DV 전체 과정<small>2026 중간 4번, 35점</small></h2>
+<div class="sol"><div class="solh">문제</div>A–B 1, B–C 1, A–C 3, A–X 1. (a) poisoned reverse(PR) 없이 안정될 때까지의 DV와 forwarding table (b) PR을 쓰면 달라지는 메시지 (c) 안정된 뒤 A–X가 100이 되면? DV 순서는 [A, B, C, X]</div>
+<h3>(a)</h3>
+<div class="tw"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>X</th></tr><tr><td>라운드 0</td><td>[0,1,3,1]</td><td>[1,0,1,∞]</td><td>[3,1,0,∞]</td><td>[1,∞,∞,0]</td></tr><tr><td>라운드 1</td><td>[0,1,<b>2</b>,1]</td><td>[1,0,1,<b>2</b>]</td><td>[<b>2</b>,1,0,<b>4</b>]</td><td>[1,<b>2</b>,<b>4</b>,0]</td></tr><tr><td>라운드 2</td><td>그대로</td><td>그대로</td><td>[2,1,0,<b>3</b>]</td><td>[1,2,<b>3</b>,0]</td></tr></table></div>
+<div class="sol"><div class="solh">최종 표 (괄호는 다음 걸음)</div>A: 0(−), 1(B), 2(B), 1(X)<br>B: 1(A), 0(−), 1(C), 2(A)<br>C: 2(B), 1(B), 0(−), 3(B)<br>X: 1(A), 2(A), 3(A), 0(−)</div>
+<h3>(b) PR로 달라지는 메시지</h3>
+<div class="sol"><div class="solh">규칙</div>목적지로 갈 때 <b>그 이웃을 거치면</b> 그 칸을 ∞로 바꿔 그 이웃에게만 보낸다.</div>
+<div class="tw"><table><tr><th>라운드</th><th>메시지</th></tr><tr><td>0</td><td>A→B [0,∞,3,1] · A→C [0,1,∞,1] · A→X [0,1,3,∞]<br>B→A [∞,0,1,∞] · B→C [1,0,∞,∞]<br>C→A [∞,1,0,∞] · C→B [3,∞,0,∞] · X→A [∞,∞,∞,0]</td></tr><tr><td>1</td><td>A→B [0,∞,<b>∞</b>,1] · A→X [0,1,2,∞]<br>B→A [∞,0,1,<b>∞</b>] · B→C [1,0,∞,2]<br>C→A [2,1,0,∞] · C→B [∞,∞,0,4] · X→A [∞,∞,∞,0]</td></tr><tr><td>2</td><td>C→B [∞,∞,0,<b>∞</b>] · X→A [∞,∞,∞,0]</td></tr></table></div>
+<div class="only"><b>필기·자료 바로잡기</b> 배포 답안과 두 군데 다르다. ① 라운드 1의 X → A: X의 벡터가 [1,2,4,0]으로 바뀌었고 A를 거치니 [∞,∞,∞,0]을 보낸다(답안 목록에 빠짐). ② 라운드 2의 C → A는 C가 X로 갈 때 <b>B를 거치므로</b> [2,1,0,3]으로 PR이 없는 경우와 같다. 답안은 이것을 "달라진 메시지"에 넣었다. 라운드 1의 A → C는 A가 C로 갈 때 B를 거치니 [0,1,2,1] 그대로라 목록에 없는 것이 맞다.</div>
+<h3>(c) A–X가 1 → 100</h3>
+<div class="sol"><div class="solh">풀이</div>B는 A를 거쳐 X로 가니 A에게 ∞라고 한다. 그런데 <b>C는 B를 거쳐</b> 가니 A에게 솔직하게 3이라고 한다.<br>A: min(100, 1+∞, 3+3) = <b>6 (C 경유)</b> → 사실은 A → C → B → A로 도는 길</div>
+<div class="tw"><table><tr><th>순서</th><th>A</th><th>B</th><th>C</th></tr><tr><td>1~3</td><td>6</td><td>7</td><td>8</td></tr><tr><td>4~6</td><td>11</td><td>12</td><td>13</td></tr><tr><td>7~9</td><td>16</td><td>17</td><td>18</td></tr><tr><td>…</td><td>한 바퀴에 +5</td><td>(3+1+1)</td><td></td></tr><tr><td>마지막</td><td><b>100 (X 직접)</b></td><td>101</td><td>102</td></tr></table></div>
+<div class="sol"><div class="solh">판단</div>PR은 A–B처럼 <b>두 노드 고리</b>만 막는다. A–C–B 세 노드 고리에서는 count-to-infinity가 그대로 일어난다. 한 번에 한 노드씩 바뀌는 것으로 세면 60번째에 안정된다.</div>
+<h2 id="e4">기출 — Poisoned Reverse<small>2022 기말 3번, 20점</small></h2>
+<div class="sol"><div class="solh">문제</div>x–y 4 → 60, x–z 50, y–z 3, y–w 1, w–z 1. PR을 적용한다. 목적지 x에 대해 바뀌는 메시지를 6번까지 적고, count-to-infinity가 풀리는지 말하라.</div>
+<div class="sol"><div class="solh">처음 상태</div>D<sub>y</sub> = 4(직접), D<sub>w</sub> = 5(y 경유), D<sub>z</sub> = 6(w 경유). w는 y에게 ∞, z는 w에게 ∞, <b>z는 y에게 6</b>.</div>
+<div class="tw"><table><tr><th>번</th><th>바뀐 노드</th><th>계산</th><th>보내는 값</th></tr><tr><td>1</td><td>y</td><td>min(60, 3+6, 1+∞) = <b>9</b> (z 경유)</td><td>w에게 9, z에게 ∞</td></tr><tr><td>2</td><td>w</td><td>min(1+9, 1+∞) = <b>10</b> (y 경유)</td><td>z에게 10, y에게 ∞</td></tr><tr><td>3</td><td>z</td><td>min(50, 1+10, 3+∞) = <b>11</b> (w 경유)</td><td>y에게 11, w에게 ∞</td></tr><tr><td>4</td><td>y</td><td>3+11 = <b>14</b></td><td>w에게 14, z에게 ∞</td></tr><tr><td>5</td><td>w</td><td><b>15</b></td><td>z에게 15</td></tr><tr><td>6</td><td>z</td><td><b>16</b></td><td>y에게 16</td></tr></table></div>
+<div class="sol"><div class="solh">결론</div>y → z → w → y 세 노드 고리로 한 바퀴에 5씩 오른다. z의 값이 직접 길 <b>50</b>에 닿아야 멈춘다(27번째). 그 뒤 w = 51, y = 52로 정리된다. <b>해결하지 못한다.</b></div>
+<div class="only"><b>필기·자료 바로잡기</b> 이 문제의 공식 풀이는 4~6번을 12, 13, 14로 적었는데, y–z 비용이 3이라 11+3 = <b>14, 15, 16</b>이 맞다.</div>
+<h2 id="e6">기출 — SDN 서술<small>2024 기말 1번, 15점</small></h2>
+<div class="sol"><div class="solh">답안 뼈대</div><b>배경</b>: ① 라우터마다 라우팅 알고리즘이 따로 돌아 설정이 어렵고 수렴이 느리다 ② 라우터, 방화벽, NAT를 장비마다 따로 두고 회사에 종속된다 ③ 목적지 IP와 링크 비용만으로는 traffic engineering이 안 된다.<br><b>장점</b>: ① 중앙에서 전체를 보고 계산 → 고리와 오설정 감소 ② 여러 헤더로 match-action → 장비 통합, 흐름별 경로와 부하 분산 ③ open API로 프로그래밍 → 새 기능을 빨리, 회사와 무관하게</div>
+<h2 id="e5">한 장 요약<small></small></h2>
+<div class="tw"><table><tr><th>프로토콜</th><th>어디</th><th>방식</th></tr><tr><td>OSPF</td><td>AS 안</td><td>link state, flood, Dijkstra</td></tr><tr><td>RIP</td><td>AS 안</td><td>distance vector</td></tr><tr><td>BGP</td><td>AS 사이</td><td>path vector, 정책, TCP 위에서</td></tr></table></div>
+<details class="q"><summary>count-to-infinity가 생기는 이유?</summary><div>이웃이 알려 준 거리가 사실은 나를 거쳐 가는 길이라는 것을 모르고 믿기 때문.</div></details>
+<details class="q"><summary>BGP가 최단 경로가 아닌 길을 고르는 이유?</summary><div>AS마다 주인이 달라 비용과 계약(정책)이 성능보다 우선한다.</div></details>
+<details class="q"><summary>northbound와 southbound API?</summary><div>controller 위의 앱과 말하는 쪽 / 아래의 스위치와 말하는 쪽(OpenFlow).</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 5 강의자료 73쪽(교재 Kurose & Ross 슬라이드를 줄여 옮김), 손글씨는 같은 자료의 수강생 필기에서 옮겼고 작은 글씨는 뜻만 적었다. 기출은 2022·2023·2024 기말과 2026 중간. Dijkstra와 DV의 숫자는 코드로 돌려 확인했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 9쪽 congestion과 비용의 관계. 배포 답안: 2022 기말 3번(12·13·14 → 14·15·16), 2026 중간 4번 (b)의 메시지 목록.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
