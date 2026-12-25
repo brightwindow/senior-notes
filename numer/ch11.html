@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수치해석 11강 — 연립방정식 풀기: 행렬 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>수치해석 11강 — 연립방정식 풀기: 행렬 · 통합 해설</h1>
+<div class="intro">미분방정식을 칸으로 나누면 결국 <b>큰 연립방정식</b> Ax = b가 된다. 작으면 소거해서 바로 풀고(Gauss, LU), 크면 어림을 고쳐 나간다(Jacobi, Gauss–Seidel, SOR). 뒤쪽 반복법이 13강과 과제의 본체다.</div><div class="key"><b>시간이 없으면</b> <b>10쪽, 17~20쪽(소거와 피벗)</b> → 27쪽(삼중대각) → 33~38쪽(LU) → 43~47쪽(조건수) → <b>51~58쪽(반복법)</b>.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><a href="#s1">1~9쪽 · Matrix Review</a><b class="pt">11.1 바로 풀기</b><a href="#s10">10~16쪽 · Gauss Elimination</a><a href="#s17">17~24쪽 · Pivoting</a><a href="#s25">25~31쪽 · Gauss–Jordan, Tridiagonal (Thomas)</a><a href="#s32">32~42쪽 · LU and Cholesky</a><a href="#s43">43~47쪽 · Ill-Conditioning and Condition Number</a><b class="pt">11.2 되풀이해 풀기</b><a href="#s51">51~58쪽 · Iterative Methods: Jacobi, Gauss–Seidel, SOR</a><b class="pt">부록</b><a href="#e2" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처</a></div>
+<h2 id="s1">1~9쪽<small>Matrix Review</small></h2>
+<div class="row"><div class="orig">정방, 대칭, 대각, 단위, 상·하삼각, 띠, 삼중대각. AB ≠ BA. 2×2 역행렬 = 1/(ad−bc) [d −b; −c a]. Ax = b → np.linalg.solve(A, b) 또는 inv(A)@b</div><div class="exp">이름만 다시 확인하고 넘어간다.</div></div>
+<div class="tw"><table><tr><th>이름</th><th>생김새</th><th>왜 중요한가</th></tr><tr><td>삼각행렬</td><td>한쪽이 전부 0</td><td><b>대입만으로</b> 풀린다</td></tr><tr><td>삼중대각</td><td>대각선 셋만</td><td>1차원 미분방정식, 아주 빠르다</td></tr><tr><td>대칭</td><td>a<sub>ij</sub> = a<sub>ji</sub></td><td>Cholesky로 반값</td></tr></table></div>
+<div class="key"><b>정리</b> <code>inv(A)@b</code>보다 <code>solve(A,b)</code>가 빠르고 정확하다. 역행렬은 정말 필요할 때만.</div>
+<h2 id="s10">10~16쪽<small>Gauss Elimination</small></h2>
+<div class="row"><div class="orig">전진소거로 왼쪽 아래를 0으로 → 후진대입. 연산 횟수: 소거 2n³/3, 대입 n². n = 100이면 소거가 98.5%</div><div class="exp">중학교 때 하던 <b>가감법</b>을 순서대로 하는 것.</div></div>
+<div class="sol"><div class="solh">손으로</div>2x + y = 5, 4x + 5y = 13<br>둘째 − 2×첫째: 3y = 3 → y = 1 → x = 2</div>
+<div class="sol"><div class="solh">n³의 무게</div>칸을 가로세로 2배로 나누면 미지수 4배 → 시간 <b>64배</b>. 그래서 2차원 문제에는 반복법을 쓴다.</div>
+<div class="sol"><div class="solh">검산</div>n = 10: 2×1000/3 + … = 705(표), 대입 100 → 805, 705/805 = 87.6% ✓</div>
+<h2 id="s17">17~24쪽<small>Pivoting</small></h2>
+<div class="row"><div class="orig">대각 요소가 0이거나 매우 작으면 행을 바꿔 가장 큰 것을 피벗으로 (partial pivoting). 예: 0.0003x₁ + 3x₂ = 2.0001, x₁ + x₂ = 1. 참값 x₁ = 1/3, x₂ = 2/3</div><div class="exp">0으로 나누기뿐 아니라 <b>아주 작은 수로 나누기</b>도 막아야 한다.</div></div>
+<div class="sol"><div class="solh">왜 틀어지나 (유효숫자 3자리)</div>그냥 풀면 x₂ = 0.667 → x₁ = (2.0001 − 3×0.667)/0.0003 = −0.0009/0.0003 ≈ <b>−3</b>대. 분자가 거의 같은 수의 뺄셈인데 0.0003으로 나눠 부풀렸다.<br>행을 바꾸면 x₁ = 1 − 0.667 = <b>0.333</b>. 순서만 바꿨는데 맞는다.</div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">def gauss(A, b):
+    A = np.c_[A.astype(float), b]; n = len(b)
+    for k in range(n-1):
+        p = k + np.argmax(abs(A[k:, k]))       # 가장 큰 피벗
+        A[[k, p]] = A[[p, k]]
+        for i in range(k+1, n):
+            A[i, k:] -= A[i, k]/A[k, k]*A[k, k:]
+    x = np.zeros(n)
+    for i in range(n-1, -1, -1):
+        x[i] = (A[i, -1] - A[i, i+1:n]@x[i+1:])/A[i, i]
+    return x</pre>
+<h2 id="s25">25~31쪽<small>Gauss–Jordan, Tridiagonal (Thomas)</small></h2>
+<div class="row"><div class="orig">Gauss–Jordan: 위쪽도 소거해 대각만 남김. 삼중대각: 계산량 ~ n. 예: f = 2.04, e = g = −1, r = [40.8, 0.8, 0.8, 40.8] → x = [38.5449, 37.8317, 37.8317, 38.5449]</div><div class="exp"><b>필요한 세 줄만</b> 계산한다. n = 1000이면 n³ 대신 n.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 원문의 답은 우변 가운데 값을 0.8, 끝을 40.8로 넣은 <b>좌우 대칭</b> 문제다. 교재 원래 문제(막대 양 끝 40도와 200도)의 끝값 200.8과 다르니 숫자를 섞어 쓰지 말 것. 이 우변으로 직접 풀면 원문 답과 같다.</div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">def thomas(e, f, g, r):            # 아래, 대각, 위, 우변
+    f, r = f.astype(float).copy(), r.astype(float).copy(); n = len(f)
+    for k in range(1, n):
+        m = e[k]/f[k-1]; f[k] -= m*g[k-1]; r[k] -= m*r[k-1]
+    x = np.zeros(n); x[-1] = r[-1]/f[-1]
+    for k in range(n-2, -1, -1): x[k] = (r[k] - g[k]*x[k+1])/f[k]
+    return x</pre>
+<h2 id="s32">32~42쪽<small>LU and Cholesky</small></h2>
+<div class="row"><div class="orig">A = LU. (1) Ld = b 전진대입 (2) Ux = d 후진대입. L에는 소거할 때 쓴 배수 f<sub>ij</sub>를 저장. 대칭이면 A = UᵀU (Cholesky): 저장·계산 절반. scipy.linalg.lu_factor, cholesky</div><div class="exp"><b>A는 그대로인데 b만 여러 번 바뀔 때</b> 쓴다.</div></div>
+<div class="fig"><b>쉽게 말하면</b> A를 인수분해해 두면 b가 바뀔 때마다 대입(n²)만 하면 된다. 소거(n³)는 한 번으로 끝. 시간 단계마다 같은 A를 푸는 12강 implicit이 딱 이 경우.</div>
+<div class="sol"><div class="solh">손으로</div>A = [2 1; 4 5] → 배수 4/2 = 2 → L = [1 0; 2 1], U = [2 1; 0 3].<br>b = (5, 13): d = (5, 3) → y = 1, x = 2 ✓</div>
+<div class="sol"><div class="solh">41쪽 검산</div>√6 = 2.4495, 15/2.4495 = 6.1237, √(55 − 37.5) = 4.1833 ✓</div>
+<h2 id="s43">43~47쪽<small>Ill-Conditioning and Condition Number</small></h2>
+<div class="row"><div class="orig">계수의 작은 변화가 해를 크게 바꿈. Cond[A] = ‖A‖·‖A⁻¹‖ ≥ 1. ‖Δx‖/‖x‖ ≤ Cond[A]·‖ΔA‖/‖A‖. Norm: 1-norm(열 합), ∞-norm(행 합), 2-norm(√λ_max), Frobenius</div><div class="exp"><b>거의 나란한 두 직선</b>의 교점. 조금만 기울어도 교점이 멀리 간다.</div></div>
+<div class="key"><b>정리</b> 조건수가 10ˢ이면 유효숫자 <b>s자리를 잃는다</b>. double은 16자리라 10¹⁶이면 답이 없는 셈.</div>
+<div class="sol"><div class="solh">예</div>A = [1 1; 1 1.0001]: A⁻¹의 원소가 10⁴ 크기 → ∞-norm 조건수 = 2.0001 × 20001 ≈ <b>4×10⁴</b> → 4~5자리를 잃는다.</div>
+<h2 id="s51">51~58쪽<small>Iterative Methods: Jacobi, Gauss–Seidel, SOR</small></h2>
+<div class="row"><div class="orig">Direct: 작은 행렬, 한 번. Iterative: 큰 행렬, 반복 계산. 대각지배 |a<sub>ii</sub>| ≥ Σ|a<sub>ij</sub>|이면 수렴 보장(충분조건). SOR: x_new = (1−ω)x_old + ω x_GS, 0 &lt; ω &lt; 2</div><div class="exp">각 식을 <b>자기 변수에 대해</b> 풀어 놓고 어림값을 계속 넣는다.</div></div>
+<div class="sol"><div class="solh">손으로: 4x + y = 9, x + 3y = 5 (답 x = 2, y = 1)</div>x = (9−y)/4, y = (5−x)/3, 처음 (0, 0)</div>
+<div class="tw"><table><tr><th>반복</th><th>Jacobi (모두 옛 값)</th><th>Gauss–Seidel (방금 구한 값)</th></tr><tr><td>1</td><td>2.25, 1.6667</td><td>2.25, 0.9167</td></tr><tr><td>2</td><td>1.8333, 0.9167</td><td>2.0208, 0.9931</td></tr><tr><td>3</td><td>2.0208, 1.0556</td><td>2.0017, 0.9994</td></tr></table></div>
+<div class="tw"><table><tr><th>방법</th><th>한마디</th><th>특징</th></tr><tr><td>Jacobi</td><td>전부 <b>옛 값</b>으로</td><td>느리다, 병렬(GPU)에 좋다</td></tr><tr><td>Gauss–Seidel</td><td><b>나오는 대로</b> 바로 쓴다</td><td>약 2배 빠르다</td></tr><tr><td>SOR</td><td>G–S보다 <b>더 멀리</b> 간다 (ω &gt; 1)</td><td>ω를 잘 고르면 훨씬 빠르다</td></tr></table></div>
+<div class="sol"><div class="solh">ω의 뜻</div>고칠 양이 1이면 1.7만큼 고친다. 어차피 같은 쪽으로 조금씩 가고 있으니 미리 더 간다. ω ≥ 2면 발산.</div>
+<h2 id="e2">한 장 요약<small></small></h2>
+<details class="q"><summary>Gauss 소거의 계산량은?</summary><div>약 2n³/3</div></details>
+<details class="q"><summary>부분 피벗팅이란?</summary><div>그 열에서 절댓값이 가장 큰 행을 위로 올리는 것</div></details>
+<details class="q"><summary>LU가 이득인 경우는?</summary><div>같은 A에 여러 b</div></details>
+<details class="q"><summary>Jacobi와 Gauss–Seidel의 차이는?</summary><div>옛 값만 쓰느냐, 방금 구한 값을 바로 쓰느냐</div></details>
+<details class="q"><summary>반복법이 반드시 수렴하는 충분조건은?</summary><div>대각지배</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small></small></h2>
+<div class="key"><b>정리</b> 원문은 11강 강의자료 58쪽을 줄여 옮긴 것. MATLAB 코드는 파이썬으로 새로 썼고, 손 계산 예는 새로 만들어 검산했다. 제출본과 정리 자료의 값은 코드로 다시 계산해 맞춰 봤다. 이 과목은 1강의 평가 항목에 <b>시험이 없고</b>(과제 60, 텀프로젝트 30, 재량 10) 문제지 원본도 복원본이라, 실제 과제지를 받으면 그쪽을 따른다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>

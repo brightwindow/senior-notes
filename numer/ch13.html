@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수치해석 13강 — 전위 구하기: 타원형 PDE · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>수치해석 13강 — 전위 구하기: 타원형 PDE · 통합 해설</h1>
+<div class="intro">둘레의 전압이 주어졌을 때 안쪽 전위를 구한다. 결론은 놀랄 만큼 간단하다. <b>각 점은 네 이웃의 평균.</b> 이걸 안 변할 때까지 되풀이하면 끝. HW2 2번과 마지막 과제 1번이 모두 이 강의다.</div><div class="key"><b>시간이 없으면</b> <b>7쪽(네 이웃의 평균)</b> → <b>12, 15, 17쪽(Jacobi, G–S, SOR)</b> → 19쪽(최적 ω) → 21~24쪽(실습) → 25쪽(과제 구조).</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><a href="#s1">1~5쪽 · Laplace and Poisson Equations</a><a href="#s6">6쪽, 20쪽 · Test Problem with Known Answer</a><b class="pt">13.1 식 세우기</b><a href="#s7">7~10쪽 · Central Difference and Penta-Diagonal Matrix</a><b class="pt">13.2 되풀이하기</b><a href="#s11">11~14쪽 · Jacobi</a><a href="#s15">15~16쪽 · Gauss–Seidel</a><a href="#s17">17~19쪽 · SOR and Optimal ω</a><b class="pt">13.3 실습과 과제</b><a href="#s21">21~24쪽 · Lab: Direct vs. Iterative</a><a href="#s25">25~27쪽 · Project Geometry: Cylindrical Chamber</a><b class="pt">부록</b><a href="#e1" class=apx>HW2 2번 풀이 길잡이 · 복원 문제지 기준</a><a href="#e2" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처</a></div>
+<h2 id="s1">1~5쪽<small>Laplace and Poisson Equations</small></h2>
+<div class="row"><div class="orig">∇·D = ρ, D = εE, E = −∇V → ∇²V = −ρ/ε. 전하가 없으면 ∇²V = 0. 원통: (1/r)∂/∂r(r∂V/∂r) + … . 정상 열전도(∇²T = 0)도 같은 식. 응용: 반도체 공정 장비(CCP)</div><div class="exp">전자기학 6장을 컴퓨터로.</div></div>
+<h2 id="s6">6쪽, 20쪽<small>Test Problem with Known Answer</small></h2>
+<div class="row"><div class="orig">한 변만 V = 1, 나머지 0. V(x,y) = (4/π) Σ<sub>m odd</sub> (1/m) sinh(mπx/b)/sinh(mπd/b) sin(mπy/b)</div><div class="exp">코드를 <b>확인하는 데</b> 쓰라고 준 해석해.</div></div>
+<div class="sol"><div class="solh">손으로 확인하기 좋은 한 점</div>정사각형의 <b>정중앙은 정확히 0.25</b>. 네 변을 돌아가며 1로 한 해를 다 더하면 전부 1이 되고, 대칭이라 넷이 같기 때문. 20×20으로 풀어도 0.2500이 나온다(확인).</div>
+<h2 id="s7">7~10쪽<small>Central Difference and Penta-Diagonal Matrix</small></h2>
+<div class="row"><div class="orig">γ²f<sub>i,j−1</sub> + f<sub>i−1,j</sub> − 2(1+γ²)f<sub>i,j</sub> + f<sub>i+1,j</sub> + γ²f<sub>i,j+1</sub> = 0, γ = Δx/Δy. 6×6 격자 → 미지수 16개 → 5중대각 행렬</div><div class="exp">Δx = Δy이면 <div class="eqb">V<sub>i,j</sub> = <span class="f"><i>V<sub>i+1,j</sub> + V<sub>i−1,j</sub> + V<sub>i,j+1</sub> + V<sub>i,j−1</sub></i><i>4</i></span></div></div></div>
+<figure><svg viewBox="0 0 420 200" style="max-width:420px" role="img"><circle cx="110" cy="100" r="17" fill="#c0392b" fill-opacity=".2" stroke="#c0392b" stroke-width="1.6"/><circle cx="40" cy="100" r="17" fill="#2563b8" fill-opacity=".2" stroke="#2563b8" stroke-width="1.6"/><circle cx="180" cy="100" r="17" fill="#2563b8" fill-opacity=".2" stroke="#2563b8" stroke-width="1.6"/><circle cx="110" cy="35" r="17" fill="#2563b8" fill-opacity=".2" stroke="#2563b8" stroke-width="1.6"/><circle cx="110" cy="165" r="17" fill="#2563b8" fill-opacity=".2" stroke="#2563b8" stroke-width="1.6"/><line x1="57" y1="100" x2="93" y2="100" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="127" y1="100" x2="163" y2="100" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="110" y1="52" x2="110" y2="83" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="110" y1="117" x2="110" y2="148" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="110" y="105" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">나</text><text x="40" y="105" fill="#2563b8" font-size="14" text-anchor="middle" font-weight="400">3</text><text x="180" y="105" fill="#2563b8" font-size="14" text-anchor="middle" font-weight="400">5</text><text x="110" y="40" fill="#2563b8" font-size="14" text-anchor="middle" font-weight="400">8</text><text x="110" y="170" fill="#2563b8" font-size="14" text-anchor="middle" font-weight="400">4</text><text x="225" y="95" fill="#1a1a1a" font-size="15" text-anchor="start" font-weight="400">(3 + 5 + 8 + 4)/4 = 5</text><text x="225" y="118" fill="#5b6472" font-size="13" text-anchor="start" font-weight="400">전하가 없으면 언제나 평균</text></svg><figcaption>다섯 점 별 모양(stencil)</figcaption></figure>
+<div class="sol"><div class="solh">왜 안쪽에 최댓값이 없나</div>평균은 이웃 중 가장 큰 값을 넘을 수 없다. 그래서 최대·최소는 <b>항상 둘레에</b> 있다. 결과가 이걸 어기면 코드가 틀린 것.</div>
+<h2 id="s11">11~14쪽<small>Jacobi</small></h2>
+<div class="row"><div class="orig">f<sup>k+1</sup> = [γ²f<sup>k</sup><sub>j−1</sub> + f<sup>k</sup><sub>i−1</sub> + f<sup>k</sup><sub>i+1</sub> + γ²f<sup>k</sup><sub>j+1</sub>]/(2(1+γ²)). max|f<sup>k+1</sup> − f<sup>k</sup>| ≤ tolerance. Jacobi 반복 = 포물선형 방정식 αf<sub>t</sub> = ∇²f의 정상상태를 찾는 것과 같다</div><div class="exp">옛 판을 통째로 보고 새 판을 쓴다.</div></div>
+<div class="fig"><b>쉽게 말하면</b> 14쪽의 뜻: 되풀이는 가짜 시간이 흐르는 것과 같다. 열이 다 퍼져 <b>더 안 변하는 상태</b>가 답.</div>
+<h2 id="s15">15~16쪽<small>Gauss–Seidel</small></h2>
+<div class="row"><div class="orig">i−1, j−1은 이미 새로 구한 k+1 값을 사용. 대각지배면 수렴</div><div class="exp">판 하나에 <b>덮어쓰면</b> 저절로 G–S가 된다. 메모리도 절반.</div></div>
+<h2 id="s17">17~19쪽<small>SOR and Optimal ω</small></h2>
+<div class="row"><div class="orig">f<sup>k+1</sup> = (1−ω)f<sup>k</sup> + ω f_GS. 0 &lt; ω &lt; 1 under-relaxation (진동·초과할 때), 1 &lt; ω &lt; 2 over-relaxation (라플라스 + Dirichlet). G–S보다 30배까지 빠름. ω<sub>opt</sub> = 2/(1 + √(1 − ρ<sub>J</sub>²)), ρ<sub>J</sub> = [cos(π/N<sub>x</sub>) + (Δx/Δy)² cos(π/N<sub>y</sub>)]/(1 + (Δx/Δy)²)</div><div class="exp">고칠 양을 <b>조금 더 크게</b> 잡아 빨리 간다.</div></div>
+<div class="sol"><div class="solh">20×20 칸, 허용오차 10⁻⁶ (직접 계산)</div>ρ<sub>J</sub> = cos(π/20) = 0.98769 → ω<sub>opt</sub> = 2/(1 + 0.15643) = <b>1.729</b></div>
+<div class="tw"><table><tr><th>방법</th><th>ω</th><th>반복 횟수</th></tr><tr><td>Jacobi</td><td>–</td><td>688</td></tr><tr><td>Gauss–Seidel</td><td>1.0</td><td>378</td></tr><tr><td>SOR</td><td>1.2</td><td>263</td></tr><tr><td>SOR</td><td>1.5</td><td>139</td></tr><tr><td><b>SOR (최적)</b></td><td><b>1.729</b></td><td><b>56</b></td></tr><tr><td>SOR</td><td>1.9</td><td>136</td></tr></table></div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">N = 20; V = np.zeros((N+1, N+1)); V[N, 1:N] = 1.0      # V[i, j], x = 1 변만 1 V
+w = 2/(1+np.sin(np.pi/N))
+for k in range(1, 10000):
+    err = 0.0
+    for i in range(1, N):
+        for j in range(1, N):
+            gs = 0.25*(V[i+1,j]+V[i-1,j]+V[i,j+1]+V[i,j-1])   # V에 바로 덮어쓴다
+            d = w*(gs - V[i,j]); V[i,j] += d
+            err = max(err, abs(d))
+    if err &lt; 1e-6: break</pre>
+<div class="only"><b>필기·자료 바로잡기</b> <b>제출본에서 가장 흔한 실수</b>: 네 이웃을 옛 판(V_old)에서 가져오면서 ω &gt; 1을 쓰면 SOR이 아니라 "Jacobi에 ω를 곱한 것"이라 <b>발산</b>한다. "격자가 많아서 발산한다"가 아니다. 위 코드처럼 <b>갱신 중인 판</b>을 읽어야 한다.</div>
+<div class="sol"><div class="solh">허용오차 조심</div>max|변화| &lt; 10⁻⁶은 "참값과 10⁻⁶ 차이"가 아니다. 느린 Jacobi는 한 걸음이 작을 뿐 아직 멀 수 있다. 방법을 비교할 때는 <b>실제 오차</b>도 같이 본다.</div>
+<h2 id="s21">21~24쪽<small>Lab: Direct vs. Iterative</small></h2>
+<div class="row"><div class="orig">6×6 격자 행렬을 만들어 직접 풀기 → 격자 수에 따라 행렬 자동 생성 → 20×20에서 시간 측정(time.process_time, timeit.default_timer) → Jacobi, G–S, SOR: 단계별 3D 동영상, 최대 상대오차와 위치, 시간</div><div class="exp">직접 풀기로 답을 만들어 두고 반복법과 비교하는 순서다.</div></div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace"># 행렬 자동 생성: 안쪽 점 (i, j) → 번호 p
+M = N-1; idx = lambda i, j: (i-1)*M + (j-1)
+A = np.zeros((M*M, M*M)); b = np.zeros(M*M)
+for i in range(1, N):
+    for j in range(1, N):
+        p = idx(i, j); A[p, p] = -4
+        for a, c in ((i+1,j),(i-1,j),(i,j+1),(i,j-1)):
+            if 1 &lt;= a &lt;= M and 1 &lt;= c &lt;= M: A[p, idx(a, c)] = 1
+            else: b[p] -= V[a, c]                 # 둘레 값은 오른쪽으로</pre>
+<div class="sol"><div class="solh">wall time과 CPU time</div><b>wall</b>은 벽시계, <b>CPU</b>는 계산기가 실제로 일한 시간. 다른 프로그램이 돌거나 여러 코어를 쓰면 둘이 달라진다.</div>
+<h2 id="s25">25~27쪽<small>Project Geometry: Cylindrical Chamber</small></h2>
+<div class="row"><div class="orig">접지된 용기 안에 전극과 유전체. 구조 (a) 전극 옆 유전체, (b) 유전체 위 전극. RF 13.56 MHz</div><div class="exp">마지막 과제 1번의 구조.</div></div>
+<div class="sol"><div class="solh">원통 좌표의 차분식</div>V<sub>rr</sub> + V<sub>r</sub>/r + V<sub>zz</sub> = 0, r<sub>i</sub> = iΔr, Δr = Δz이면<br><div class="eqb">V<sub>i,j</sub> = ¼[(1 + <span class="f"><i>1</i><i>2i</i></span>)V<sub>i+1,j</sub> + (1 − <span class="f"><i>1</i><i>2i</i></span>)V<sub>i−1,j</sub> + V<sub>i,j+1</sub> + V<sub>i,j−1</sub>]</div> 바깥쪽(r이 큰 쪽) 이웃이 둘레가 넓어 무게가 더 크다.</div>
+<div class="sol"><div class="solh">중심축 r = 0</div>V<sub>r</sub>/r이 0/0 → 극한은 V<sub>rr</sub>. 2V<sub>rr</sub> + V<sub>zz</sub> = 0, 대칭이라 V<sub>−1</sub> = V<sub>1</sub>:<br><div class="eqb">V<sub>0,j</sub> = <span class="f"><i>4V<sub>1,j</sub> + V<sub>0,j+1</sub> + V<sub>0,j−1</sub></i><i>6</i></span></div></div>
+<div class="sol"><div class="solh">유전체 경계면</div>9강의 식: 이웃마다 그 면에 닿은 유전율의 평균을 무게로 곱해 평균.</div>
+<div class="sol"><div class="solh">RF를 걸 때</div>13.56 MHz의 파장은 22 m, 용기는 0.3 m. 용기가 훨씬 작으니 전위는 매 순간 <b>정전기처럼</b> 풀면 된다. V₀ = 1로 한 번 풀고 <b>sin ωt를 곱하면</b> 끝. (전하가 없을 때)</div>
+<h2 id="e1">HW2 2번 풀이 길잡이<small>복원 문제지 기준</small></h2>
+<div class="sol"><div class="solh">(1) 경계 조건</div>V는 이어지고 εE<sub>⊥</sub>가 이어진다. 차분식은 9강 17~18쪽 해설.</div>
+<div class="sol"><div class="solh">(2) 비교</div>방법마다 반복 횟수와 시간을 표로. 허용오차를 10⁻³ → 10⁻⁹로 줄이면 반복 횟수는 <b>자릿수에 비례</b>해 는다(지수적으로 수렴하니까).</div>
+<div class="sol"><div class="solh">(3) 등전위선과 전기력선</div><code>contour(X, Y, V)</code>, <code>Ey, Ex = np.gradient(-V, dy, dx)</code>(행이 y일 때), <code>streamplot</code>. 둘은 <b>직각</b>으로 만나야 한다.</div>
+<div class="sol"><div class="solh">(4) 절반만 풀기</div>대칭축에서 V<sub>−1</sub> = V<sub>1</sub>. 미지수가 절반이라 한 바퀴 시간이 약 절반.</div>
+<div class="sol"><div class="solh">3번 전자의 궤적</div>a = −(e/m)E. 격자의 E를 <b>쌍선형 보간</b>(5강 48쪽)으로 전자 위치에서 구해 RK4. 전자는 가벼워 1 V에도 초속 59만 m가 되니 Δt를 10⁻¹¹ s쯤으로 아주 작게.</div>
+<h2 id="e2">한 장 요약<small></small></h2>
+<details class="q"><summary>라플라스 방정식의 차분식(정사각 격자)은?</summary><div>네 이웃의 평균</div></details>
+<details class="q"><summary>SOR에서 ω의 범위는?</summary><div>0 &lt; ω &lt; 2, 라플라스에는 1보다 크게</div></details>
+<details class="q"><summary>SOR 코드가 발산하면 먼저 볼 곳은?</summary><div>이웃 값을 옛 배열에서 읽고 있는지</div></details>
+<details class="q"><summary>해가 맞는지 빠르게 확인하는 법은?</summary><div>한 변만 1 V인 정사각형의 가운데가 0.25인지, 안쪽 값이 둘레 값의 범위를 안 벗어나는지</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small></small></h2>
+<div class="key"><b>정리</b> 원문은 13강 강의자료 27쪽을 줄여 옮긴 것. 반복 횟수 표는 직접 돌린 값이다(허용오차 기준이 다르면 숫자는 달라진다). 제출본과 정리 자료의 값은 코드로 다시 계산해 맞춰 봤다. 이 과목은 1강의 평가 항목에 <b>시험이 없고</b>(과제 60, 텀프로젝트 30, 재량 10) 문제지 원본도 복원본이라, 실제 과제지를 받으면 그쪽을 따른다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> SOR이 발산하는 까닭(옛 배열을 읽은 것)</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>

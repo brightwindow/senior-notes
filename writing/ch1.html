@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공학작문및발표 — 평가 항목과 기말 서술형 한 번에 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>공학작문및발표 — 평가 항목과 기말 서술형 한 번에 · 통합 해설</h1>
+<div class="intro">강의자료는 <b>강의 계획 22쪽</b>이 전부다. 그래서 이 문서는 무엇을 몇 점에 내야 하는지, 각 과제를 어떻게 쓰는지, 그리고 미리 공개되는 <b>기말 서술형</b>을 어떻게 외울지를 한 장에 모았다.</div><div class="key"><b>시간이 없으면</b> <b>2쪽(점수표)</b> → <b>20쪽(One-page 제안서, 20점)</b> → <b>부록의 기말 답안 뼈대</b>.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><a href="#s1">1~2쪽 · 평가 방법</a><a href="#s3">3쪽 · 자기소개서 (10점)</a><a href="#s4">4쪽 · 실험보고서 발표 (10점, 10분)</a><a href="#s5">5쪽 · 책 요약 발표 (10점)</a><a href="#s6">6~18쪽 · 읽을 책 셋</a><a href="#s19">19쪽 · 조사보고서 발표 (10점, 10분)</a><a href="#s20">20쪽 · One-page 제안서 (20점)</a><a href="#s21">21~22쪽 · 기말고사 (10점)</a><b class="pt">부록</b><a href="#e1" class=apx>기말 서술형 · 2026 기말 (복원)</a><a href="#e2" class=apx>한 장 요약 · 외웠는지 확인</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="s1">1~2쪽<small>평가 방법</small></h2>
+<div class="row"><div class="orig">출석 10, 자기소개서 10, 실험보고서 발표 10, 책 요약 발표 10, 조사보고서 발표 10, One-page 제안서 20, 기말고사 10</div><div class="exp">시험보다 <b>제출과 발표</b>가 훨씬 크다.</div></div>
+<figure><svg viewBox="0 0 430 215" style="max-width:430px" role="img"><text x="150" y="28" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">One-page 제안서</text><rect x="158" y="14" width="220" height="19" fill="#c0392b" fill-opacity=".75"/><text x="386" y="28" fill="#c0392b" font-size="13" text-anchor="start" font-weight="400">20점</text><text x="150" y="55" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">출석</text><rect x="158" y="41" width="110" height="19" fill="#2563b8" fill-opacity=".75"/><text x="276" y="55" fill="#2563b8" font-size="13" text-anchor="start" font-weight="400">10점</text><text x="150" y="82" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">자기소개서</text><rect x="158" y="68" width="110" height="19" fill="#2563b8" fill-opacity=".75"/><text x="276" y="82" fill="#2563b8" font-size="13" text-anchor="start" font-weight="400">10점</text><text x="150" y="109" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">실험보고서 발표</text><rect x="158" y="95" width="110" height="19" fill="#2563b8" fill-opacity=".75"/><text x="276" y="109" fill="#2563b8" font-size="13" text-anchor="start" font-weight="400">10점</text><text x="150" y="136" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">책 요약 발표</text><rect x="158" y="122" width="110" height="19" fill="#2563b8" fill-opacity=".75"/><text x="276" y="136" fill="#2563b8" font-size="13" text-anchor="start" font-weight="400">10점</text><text x="150" y="163" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">조사보고서 발표</text><rect x="158" y="149" width="110" height="19" fill="#2563b8" fill-opacity=".75"/><text x="276" y="163" fill="#2563b8" font-size="13" text-anchor="start" font-weight="400">10점</text><text x="150" y="190" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">기말고사</text><rect x="158" y="176" width="110" height="19" fill="#2f7d4a" fill-opacity=".75"/><text x="276" y="190" fill="#2f7d4a" font-size="13" text-anchor="start" font-weight="400">10점</text></svg><figcaption>제안서 한 장이 두 배 점수</figcaption></figure>
+<div class="only"><b>필기·자료 바로잡기</b> 적힌 점수를 다 더하면 <b>80점</b>이다. 나머지 20점이 무엇인지는 자료에 없으니 첫 시간에 확인할 것.</div>
+<h2 id="s3">3쪽<small>자기소개서 (10점)</small></h2>
+<div class="row"><div class="orig">12월 첫 주 최종 제출, 월 한 번씩 세 번까지 첨삭 가능. 회사 양식이 있으면 그 양식대로. 없으면: 하고 싶은 일과 전망 → 관심을 갖게 된 동기 → 현재의 준비와 장단점 → 미래의 포부. 줄 간격 180, 양쪽 맞춤, 2쪽 내외. 띄어쓰기·맞춤법 검토 후 제출</div><div class="exp"><b>첨삭 세 번을 다 쓰는 것</b>이 이 과목에서 가장 남는 장사다.</div></div>
+<div class="tw"><table><tr><th>단락</th><th>꼭 들어갈 것</th><th>흔한 실수</th></tr><tr><td>하고 싶은 일</td><td>직무 이름, 그 일이 앞으로 왜 중요한지</td><td>회사 칭찬만 한다</td></tr><tr><td>동기</td><td><b>한 장면</b>(실험, 과제, 사건)</td><td>"어릴 때부터"로 시작한다</td></tr><tr><td>준비와 장단점</td><td>한 일 → 내 역할 → 숫자로 된 결과</td><td>단점을 장점처럼 꾸민다</td></tr><tr><td>포부</td><td>입사 뒤 3년, 10년에 할 일</td><td>"최선을 다하겠습니다"</td></tr></table></div>
+<div class="sol"><div class="solh">한 문장 고치기</div>전: 저는 책임감이 강해 팀 프로젝트를 성공적으로 이끌었습니다.<br>후: 모터 제어 실험에서 속도 오차가 줄지 않아 센서 배선을 다시 점검했고, 접지 잡음을 찾아 오차를 절반으로 줄였습니다.<br>(예로 만든 문장이다. 자기 경험과 숫자로 바꿔 쓸 것)</div>
+<h2 id="s4">4쪽<small>실험보고서 발표 (10점, 10분)</small></h2>
+<div class="row"><div class="orig">지금까지 한 실험 중 하나를 PPT로. 기초 물리실험이나 전공실험도 가능. 실험보고서 형식을 지킬 것. 평가: ① 발표 태도와 복장 ② 화면 ③ 논리 구성</div><div class="exp">내용이 쉬워도 된다. <b>발표 연습</b>이 목적이라고 적혀 있다.</div></div>
+<div class="tw"><table><tr><th>화면</th><th>시간</th><th>한 장에 담을 것</th></tr><tr><td>목적</td><td>1분</td><td>무엇을 확인하려 했나</td></tr><tr><td>이론</td><td>2분</td><td>식은 <b>하나</b>만</td></tr><tr><td>장치와 방법</td><td>2분</td><td>사진이나 회로도</td></tr><tr><td>결과</td><td>2분</td><td>그래프, 축과 단위</td></tr><tr><td>고찰</td><td>2분</td><td>이론값과 왜 다른가</td></tr><tr><td>결론</td><td>1분</td><td>목적에 대한 답 한 줄</td></tr></table></div>
+<div class="key"><b>정리</b> 목적에서 물은 것에 결론이 <b>답해야</b> 한다. 논리 구성 점수는 여기서 갈린다.</div>
+<h2 id="s5">5쪽<small>책 요약 발표 (10점)</small></h2>
+<div class="row"><div class="orig">저자의 주장과 그것을 논증하는 경험적·논리적 근거를 중심으로 요약. 대본을 읽지 말 것. 출석부 순. (2쪽에는 15분 내외, 5쪽에는 10분 내외)</div><div class="exp">줄거리가 아니라 <b>주장과 근거</b>를 전하는 발표.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 발표 시간이 2쪽은 15분, 5쪽은 10분으로 서로 다르다. 확인하고, 모르면 <b>10분에 맞춰</b> 준비한다.</div>
+<div class="sol"><div class="solh">요약의 틀</div><b>주장</b> 한 문장 → <b>근거</b> 둘이나 셋 → 각 근거의 <b>사례</b> → 내 질문 하나. 줄거리 순서대로 옮기면 요약이 아니라 축약이다.</div>
+<h2 id="s6">6~18쪽<small>읽을 책 셋</small></h2>
+<div class="row"><div class="orig">『트러스트』(후쿠야마): 신뢰의 이념 / 저신뢰 사회와 가족 / 고신뢰 사회 / 미국의 위기 / 신뢰의 회복. 『신자유주의 시대의 경제윤리』: 효율성, 진보, 시장의 자유 / 책임의 자리. 『왜 도덕인가』: 도덕이란 / 가치의 원류 / 자유와 공동체</div><div class="exp">차례만 봐도 세 책이 <b>같은 질문</b>을 한다: 경제는 돈만으로 돌아가는가?</div></div>
+<div class="tw"><table><tr><th>책</th><th>핵심 질문</th><th>발표에서 쓸 개념</th></tr><tr><td>트러스트</td><td>왜 어떤 나라는 큰 기업을 스스로 만드나</td><td>신뢰, 사회적 자본, 자발적 사회성</td></tr><tr><td>신자유주의 시대의 경제윤리</td><td>효율은 누구를 위한 것인가</td><td>시민의 자유, 기업시민, 테두리 질서</td></tr><tr><td>왜 도덕인가</td><td>공적인 일에 도덕을 빼도 되나</td><td>공동체, 자유의 한계</td></tr></table></div>
+<h2 id="s19">19쪽<small>조사보고서 발표 (10점, 10분)</small></h2>
+<div class="row"><div class="orig">One-page 제안서나 졸업과제와 연계 권장. 구체적·체계적으로. 조사 목적과 조사 방법 설명이 중요. 평가: 논리 형식, 전체 논리 구성, 목적의 적절성</div><div class="exp">제안서의 <b>근거 자료</b>를 조사보고서로 만들면 하나를 두 번 쓴다.</div></div>
+<div class="sol"><div class="solh">목적과 방법을 쓰는 법</div>목적: "무엇을 알면 무엇을 결정할 수 있는가."<br>방법: 누구에게(대상), 어떻게(설문·측정·문헌), 몇 개를(수), 언제.</div>
+<h2 id="s20">20쪽<small>One-page 제안서 (20점)</small></h2>
+<div class="row"><div class="orig">생활 주변에서 개선이 필요하거나 새로운 아이디어. 구체적이고 실행 가능성이 높을수록 좋은 점수. 반드시 자신이 주체가 될 것. 추천 책의 예시를 읽고 참고. 실험실 프로젝트는 불가</div><div class="exp"><b>한 장에 다 들어가야</b> 하고, 읽는 사람이 바로 "해라"라고 할 수 있어야 한다.</div></div>
+<div class="tw"><table><tr><th>칸</th><th>쓸 말</th></tr><tr><td>제목</td><td>무엇을 어떻게 바꾸자는 것인지 한 줄</td></tr><tr><td>목표</td><td>숫자로 (예: 대기 시간 10분 → 3분)</td></tr><tr><td>이유</td><td>지금의 문제와 근거 자료</td></tr><tr><td>방법</td><td>누가, 언제, 무엇을. <b>내가 하는 일</b></td></tr><tr><td>비용</td><td>얼마, 어디서</td></tr><tr><td>현재 상태</td><td>이미 해 본 것</td></tr><tr><td>요청</td><td>읽는 사람이 해 줄 일 한 가지</td></tr></table></div>
+<div class="key"><b>정리</b> "시에서 ~해야 한다"는 내가 주체가 아니다. <b>"나는 ~을 하겠다. 그러니 ~을 허락해 달라"</b>로 쓴다.</div>
+<h2 id="s21">21~22쪽<small>기말고사 (10점)</small></h2>
+<div class="row"><div class="orig">발표한 책들을 중심으로 논술식</div><div class="exp">2026년에는 문제가 <b>미리 공개</b>됐다. 외워서 쓰는 시험이다.</div></div>
+<h2 id="e1">기말 서술형<small>2026 기말 (복원)</small></h2>
+<div class="row"><div class="orig">사회적 자본으로서의 신뢰가 경제발전에 어떤 영향을 미칠 수 있는지를 중진국 함정과 관련해서 설명하시오.</div><div class="exp">외우는 순서: <b>서론 → 비용 → 기업 → 현장 → 한국 → 결론</b></div></div>
+<div class="tw"><table><tr><th>부분</th><th>할 말</th><th>키워드</th></tr><tr><td>서론</td><td>뜻 셋을 밝히고 논지</td><td>신뢰 = 서로 정직하게 협력하리라는 기대, 사회적 자본, 중진국 함정</td></tr><tr><td>① 비용</td><td>못 믿으면 계약·감시·소송에 돈이 샌다</td><td>거래비용, "불신의 세금", 무임승차</td></tr><tr><td>② 기업</td><td>가족 밖의 사람에게 회사를 못 맡기면 커지지 못한다</td><td>자발적 사회성, 소유와 경영 분리, 부덴브로크 현상, 왕연구소</td></tr><tr><td>③ 현장</td><td>믿고 맡겨야 현장에서 혁신이 나온다</td><td>테일러주의 ↔ 도요타(누구나 라인을 멈춤), 린 생산</td></tr><tr><td>한국</td><td>국가가 신뢰를 대신해 대기업을 키웠다. 성공과 한계</td><td>정책금융, 재벌, 승계 갈등</td></tr><tr><td>결론</td><td>돈과 기술 다음의 벽은 협력</td><td>보편적 신뢰, 시민사회</td></tr></table></div>
+<div class="key"><b>정리</b> 세 경로 모두 <b>설명 → 사례 → "그래서 중진국 함정에서…"</b>로 끝맺는다. 마지막 연결을 빼먹으면 문제에 답하지 않은 글이 된다.</div>
+<div class="sol"><div class="solh">서론 예문 (새로 쓴 것)</div>경제발전은 흔히 자본과 기술의 문제로 설명된다. 그러나 비슷한 자본과 기술을 가진 나라들도 어느 단계에서 갈린다. 후쿠야마는 『트러스트』에서 그 차이를 <b>신뢰</b>, 곧 구성원이 공유된 규범에 따라 정직하게 협력하리라는 기대에서 찾았다. 신뢰가 쌓여 생기는 협력의 역량이 사회적 자본이다. 이 글은 임금은 올랐지만 고부가가치 산업으로 넘어가지 못해 성장이 멈추는 중진국 함정을, <b>낯선 사람과 협력하는 힘의 부족</b>이라는 관점에서 설명한다.</div>
+<div class="sol"><div class="solh">① 비용 예문</div>신뢰가 낮으면 모든 거래에 계약과 감시, 소송의 비용이 붙는다. 값싼 노동으로 단순한 물건을 만들 때는 이 비용이 크지 않다. 그러나 여러 기업이 부품과 기술을 나누는 단계에서는 거래의 수가 급격히 늘고, 불신의 비용도 함께 는다. 중진국이 공급망과 공동 연구를 넓히지 못하는 까닭이 여기에 있다.</div>
+<div class="sol"><div class="solh">② 기업 예문</div>가족기업은 초기에 빠르고 단단하다. 하지만 규모를 키우려면 가족이 아닌 전문가에게 경영을 맡겨야 한다. 신뢰가 가족 안에 머무는 사회에서는 능력보다 핏줄로 승계가 이루어지고, 기업은 세대를 넘기며 약해진다. 큰 투자가 필요한 산업에 들어가지 못한 나라는 하청 생산에 머문다.</div>
+<div class="sol"><div class="solh">③ 현장 예문</div>불신을 바탕으로 짜인 공장은 노동자에게 생각하지 말고 시킨 대로만 하라고 한다. 신뢰를 바탕으로 한 공장은 누구든 이상을 보면 라인을 멈출 수 있게 한다. 남의 기술을 베낄 때는 앞의 방식으로도 충분하지만, <b>새것을 만들 때</b>는 현장의 판단이 필요하다.</div>
+<div class="sol"><div class="solh">한국과 결론 예문</div>한국은 가족 중심 사회였지만 국가가 금융을 배분하고 수출 실적으로 기업을 가려 대기업을 길러 냈다. 신뢰의 부족을 국가가 메운 셈이다. 이 길은 추격기에는 효과가 있었으나 승계 갈등과 중앙집권, 노사 대립을 남겼다. 가족의 결속만으로 중진국까지는 갈 수 있어도, 그 너머는 자발적으로 협력하는 시민사회 없이 넘기 어렵다. 다음 과제는 연고를 넘어선 <b>보편적 신뢰</b>를 제도와 경험으로 쌓는 일이다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> "후쿠야마가 중진국 함정을 이렇게 설명했다"고 쓰면 <b>틀린다</b>. 『트러스트』는 1995년 책이고 중진국 함정이라는 말은 2000년대에 나왔다. <b>"후쿠야마의 논의를 중진국 함정에 적용하면"</b>으로 쓴다.</div>
+<h2 id="e2">한 장 요약<small>외웠는지 확인</small></h2>
+<details class="q"><summary>가장 배점이 큰 과제는?</summary><div>One-page 제안서 20점</div></details>
+<details class="q"><summary>기말 답안의 여섯 토막은?</summary><div>서론, 비용, 기업, 현장, 한국, 결론</div></details>
+<details class="q"><summary>부덴브로크 현상이란?</summary><div>창업 세대가 일군 가업이 세대를 거치며 쇠퇴하는 현상. 토마스 만의 소설 제목에서 왔다.</div></details>
+<details class="q"><summary>불신의 공장과 신뢰의 공장의 예는?</summary><div>테일러주의, 도요타</div></details>
+<details class="q"><summary>제안서의 필수 조건 둘은?</summary><div>한 장, 그리고 내가 주체일 것</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 강의자료(강의 계획) 22쪽을 줄여 옮긴 것이고, 담당 교수님 연락처는 뺐다. 기말 문제와 뼈대는 2026 복원본을 따랐고, 예문은 외우기 좋게 새로 썼다. 그대로 내지 말고 자기 문장으로 바꿀 것. 표의 화면별 시간, 제안서 칸, 자기소개서 실수는 강의자료에 없는 조언이다. 지정 도서와 문제는 해마다 바뀔 수 있다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> ① 점수 합이 80점 ② 책 요약 발표 시간이 쪽마다 다름 ③ 중진국 함정과 『트러스트』의 연대</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
