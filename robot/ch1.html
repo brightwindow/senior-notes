@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지능형로봇공학 Ch.0–1 — 과목 소개와 로봇의 종류 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>지능형로봇공학 Ch.0–1 — 과목 소개와 로봇의 종류 · 통합 해설</h1>
+<div class="intro">수업 안내(Ch.0, 9쪽)와 로봇의 정의·분류(Ch.1, 24쪽)다. <b>시험에 나오는 내용은 거의 없다.</b> 5분이면 읽는다. 이 과목이 결국 무엇을 하려는 건지만 잡고 Ch.2로 넘어간다.</div><div class="key"><b>시간이 없으면</b> 아래 "이 과목의 줄거리"만 읽고 Ch.2로 간다.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 큰 그림</b><a href="#p1">0-1 이 과목의 줄거리 · 로봇 팔 하나를 끝까지 움직이는 이야기</a><a href="#p2">0-2 필요한 수학 · 선형대수 조금</a><b class="pt">Ch.0 Overview</b><a href="#a1">Ch.0 1~5쪽 · 과목 개요</a><a href="#a6">Ch.0 6~9쪽 · 일정과 평가</a><b class="pt">Ch.1 Introduction</b><a href="#s1">Ch.1 1~4쪽 · 로봇이란?</a><a href="#s5">Ch.1 5~15쪽 · 용도별 분류</a><a href="#s16">Ch.1 16~23쪽 · 이동 방식별 분류</a><a href="#s24">Ch.1 24쪽 · 이 수업에서 다룰 것</a><b class="pt">부록</b><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 이 과목의 줄거리<small>로봇 팔 하나를 끝까지 움직이는 이야기</small></h2>
+<div class="fig"><b>쉽게 말하면</b> 로봇 팔에게 "저 컵을 집어"라고 시키려면 네 가지를 알아야 한다. <b>① 몇 군데를 움직일 수 있나(자유도) ② 컵이 어디에 어떤 방향으로 있나(좌표 변환) ③ 관절을 이만큼 돌리면 손이 어디로 가나(정기구학) ④ 손을 컵에 보내려면 관절을 얼마나 돌리나(역기구학).</b> 각각이 Ch.2, 3, 4, 5다.</div>
+<figure><svg viewBox="0 0 690 85" style="max-width:690px" role="img"><rect x="8" y="18" width="120" height="52" rx="6" fill="#f3f7fc" stroke="#2563b8"/><text x="68.0" y="44.0" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="700">Ch.2 자유도</text><text x="68.0" y="61.0" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">몇 개로 움직이나</text><line x1="130" y1="44" x2="135.0" y2="44.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="144.0,44.0 135.0,48.5 135.0,39.5" fill="#c0392b"/><rect x="146" y="18" width="120" height="52" rx="6" fill="#f3f7fc" stroke="#2563b8"/><text x="206.0" y="44.0" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="700">Ch.3 변환</text><text x="206.0" y="61.0" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">어디에 있나</text><line x1="268" y1="44" x2="273.0" y2="44.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="282.0,44.0 273.0,48.5 273.0,39.5" fill="#c0392b"/><rect x="284" y="18" width="120" height="52" rx="6" fill="#f3f7fc" stroke="#2563b8"/><text x="344.0" y="44.0" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="700">Ch.4 정기구학</text><text x="344.0" y="61.0" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">관절 → 손</text><line x1="406" y1="44" x2="411.0" y2="44.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="420.0,44.0 411.0,48.5 411.0,39.5" fill="#c0392b"/><rect x="422" y="18" width="120" height="52" rx="6" fill="#f3f7fc" stroke="#2563b8"/><text x="482.0" y="44.0" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="700">Ch.5 역기구학</text><text x="482.0" y="61.0" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">손 → 관절</text><line x1="544" y1="44" x2="549.0" y2="44.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="558.0,44.0 549.0,48.5 549.0,39.5" fill="#c0392b"/><rect x="560" y="18" width="120" height="52" rx="6" fill="#f3f7fc" stroke="#2563b8"/><text x="620.0" y="44.0" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="700">Ch.6 인식·자율</text><text x="620.0" y="61.0" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">스스로 보고 결정</text></svg><figcaption>중간고사 범위는 Ch.2~5</figcaption></figure>
+<h2 id="p2">0-2 필요한 수학<small>선형대수 조금</small></h2>
+<div class="tw"><table><tr><th>필요한 것</th><th>어디에 쓰나</th></tr><tr><td>3×3 행렬 곱셈</td><td>회전 합치기</td></tr><tr><td>전치행렬, 역행렬</td><td>변환 거꾸로 하기</td></tr><tr><td>sin, cos 덧셈정리</td><td>관절 두 개 합치기 (c₁₂ = cos(θ₁+θ₂))</td></tr><tr><td>atan2(y, x)</td><td>각도 구하기. 부호까지 보고 사분면을 정해 준다</td></tr><tr><td>코사인 법칙</td><td>팔꿈치 각도 구하기</td></tr></table></div>
+<h2 id="a1">Ch.0 1~5쪽<small>과목 개요</small></h2>
+<div class="row"><div class="orig">Intelligent Robotics (ET3600008-060). Course Objective: Understanding of various robotic systems / Understanding the basic robotics theory – Configuration Space, Rigid-Body Motions, Transformation, Forward Kinematics, Inverse Kinematics / Understanding how to build an intelligent robot system. Materials: Introduction to Robotics: Mechanics and Control 3rd ed. (John J. Craig). Prerequisites: Basic Matrix Algebra, MATLAB programming skill</div><div class="exp">교재는 Craig 3판. 다만 Ch.2(Configuration Space)는 Craig에 없고 Lynch & Park의 Modern Robotics 2장 내용이다.</div></div>
+<h2 id="a6">Ch.0 6~9쪽<small>일정과 평가</small></h2>
+<div class="row"><div class="orig">Week 1 Overview, 2 Introduction, 3 Configuration Space, 4 Rigid-Body Motions, 5 Transformations, 6 Forward Kinematics, 7 Inverse Kinematics, 8 Term Exam, 9 Term Project #1, 10 Perception, 11 Autonomy, 12–13 Case Study, 14–15 Term Project #2. Evaluation: One Exam 30%, Two Term Projects 30% each, Report/Attendance 10%</div><div class="exp"><b>시험은 중간 한 번(30%)뿐이고 텀프로젝트가 60%</b>다. TP1은 정기구학(Ch.4), TP2는 역기구학(Ch.5)을 코드로 짜는 것이라 시험 공부가 곧 프로젝트 준비다. (강의자료 기준. 학기마다 바뀔 수 있다.)</div></div>
+<div class="exam"><b>시험</b> 수강생이 모은 시험 정보: 25년 1학기는 <b>오픈북·주관식, 회전행렬과 자유도</b>. 23년 1학기는 오픈북·주관식으로 <b>자유도, 좌표 변환, DH 파라미터, 역기구학 유도</b>. 오픈북이라도 PPT를 뒤질 시간이 없으니 한 장으로 정리해 가라는 조언이 있었다.</div>
+<h2 id="s1">Ch.1 1~4쪽<small>로봇이란?</small></h2>
+<div class="row"><div class="orig">Definition 1: a machine that resembles a living creature in being capable of moving independently. Definition 2: a device that automatically performs complicated, often repetitive tasks (Merriam-Webster). Definition 3: a machine that can perform a complicated series of tasks automatically (Oxford). Definition 4: a machine controlled by a computer that is used to perform jobs automatically (Cambridge). What is a robot, anyway? / Computer vs. Robot</div><div class="exp">공통 단어가 둘이다. <b>machine(몸이 있다) + automatically(스스로 한다)</b>. 컴퓨터는 몸이 없고, 자동차는 스스로 하지 않는다. 사람이 조종하는 수술 로봇이나 입는 로봇은 경계에 있다. 3~4쪽은 그 경계를 생각해 보라는 사진이다.</div></div>
+<h2 id="s5">Ch.1 5~15쪽<small>용도별 분류</small></h2>
+<div class="row"><div class="orig">Robot Types – by purpose: Industrial Robots, Defense Robots, Medical Robots, Service Robots, Agriculture Robots</div><div class="exp">같은 로봇 팔도 어디에 쓰느냐에 따라 다른 이름으로 불린다.</div></div>
+<div class="tw"><table><tr><th>용도</th><th>강의자료의 예</th></tr><tr><td>Industrial 산업용</td><td>용접하는 로봇 팔, 창고에서 선반을 나르는 이동 로봇</td></tr><tr><td>Defense 국방</td><td>무인기, 폭발물 처리 로봇, 무인 차량</td></tr><tr><td>Medical 의료</td><td>원격 수술 로봇, 다리에 입는 외골격 로봇</td></tr><tr><td>Service 서비스</td><td>호텔 배달, 공항 안내, 서빙, 요리</td></tr><tr><td>Agriculture 농업</td><td>농작업 자동화</td></tr></table></div>
+<h2 id="s16">Ch.1 16~23쪽<small>이동 방식별 분류</small></h2>
+<div class="row"><div class="orig">Robot Types – by mobility: Stationary, Wheeled, Tracked, Legged (Quadruped, Bipedal/Humanoid), Aerial, Underwater Robots</div><div class="exp">어떻게 돌아다니느냐로 나눈 것.</div></div>
+<div class="tw"><table><tr><th>방식</th><th>장점</th><th>단점</th></tr><tr><td>Stationary 고정</td><td>정밀하다</td><td>그 자리에서만 일한다</td></tr><tr><td>Wheeled 바퀴</td><td>빠르고 효율적</td><td>계단·험지에 약하다</td></tr><tr><td>Tracked 궤도</td><td>험지에 강하다</td><td>느리고 에너지를 많이 쓴다</td></tr><tr><td>Legged 다리</td><td>계단·험지 가능</td><td>균형 잡기가 어렵다</td></tr><tr><td>Aerial 비행</td><td>지형과 무관</td><td>짧은 비행 시간, 적은 짐</td></tr><tr><td>Underwater 수중</td><td>바닷속 작업</td><td>통신이 어렵다</td></tr></table></div>
+<div class="key"><b>참고</b> 장단점 열은 강의자료에 없는 보충 설명이다. 강의자료는 종류 이름과 사진만 있다.</div>
+<h2 id="s24">Ch.1 24쪽<small>이 수업에서 다룰 것</small></h2>
+<div class="row"><div class="orig">Our main goal: learning basic robotics theory. Simple robot models in simulation will be used for term projects</div><div class="exp">주인공은 <b>고정된 로봇 팔(manipulator)</b>이다. 다음 장부터 팔만 다룬다.</div></div>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.0(9쪽)과 Ch.1(24쪽) 강의자료다. 이 두 장은 수강생 필기본이 없다. 사진 쪽은 묶어서 설명했다. 시험 정보는 수강생이 모아 둔 것이라 실제와 다를 수 있다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>

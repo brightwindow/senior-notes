@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지능형로봇공학 Ch.2 — Configuration Space (자유도) · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>지능형로봇공학 Ch.2 — Configuration Space (자유도) · 통합 해설</h1>
+<div class="intro"><b>"이 로봇은 모터가 몇 개 필요한가?"</b>에 답하는 장이다. 링크와 관절 개수를 세어 식 하나(Grübler)에 넣으면 된다. 중간고사 1번이 매년 여기서 나온다. 계산은 초등학교 산수고, <b>세는 법에서만 틀린다.</b></div><div class="key"><b>시간이 없으면</b> 8~9쪽(강체 3, 6자유도) → 13쪽 표 → <b>15~16쪽 Grübler</b> → 17쪽 예제 4개 → 부록 중간고사 1번.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 자유도란 · 한마디로</a><a href="#p2">0-2 평면이냐 공간이냐 · m = 3 또는 6</a><b class="pt">로봇의 구성과 자유도</b><a href="#s1">1쪽 · 표지</a><a href="#s2">2쪽 · What is a robot? — 부품 이름</a><a href="#s3">3쪽 · Configuration</a><a href="#s4">4쪽 · Degree of Freedom 정의</a><a href="#s5">5쪽 · DOF 예시</a><a href="#s6">6쪽 · 동전의 자유도 ①</a><a href="#s7">7쪽 · 동전의 자유도 ② 제약</a><a href="#s8">8쪽 · 동전의 자유도 ③ 결론</a><a href="#s9">9쪽 · 공간 강체의 자유도</a><a href="#s10">10쪽 · 자유도 세는 규칙</a><a href="#s11">11쪽 · 문의 자유도</a><b class="pt">관절과 Grübler 식</b><a href="#s12">12쪽 · 관절의 종류</a><a href="#s13">13쪽 · 관절과 구속 표</a><a href="#s14">14쪽 · Open chain과 Closed chain</a><a href="#s15">15쪽 · Grübler's Formula</a><a href="#s16">16쪽 · 예: 4절 링크와 슬라이더-크랭크</a><a href="#s17">17쪽 · 연습 4개와 식이 틀리는 경우</a><b class="pt">병렬 로봇과 작업공간</b><a href="#s18">18쪽 · Delta robot</a><a href="#s19">19쪽 · Stewart platform</a><a href="#s20">20쪽 · Workspace</a><a href="#s21">21쪽 · Summary</a><b class="pt">부록</b><a href="#e0" class=apx>한 장 요약 · 오픈북이면 이것만 들고 간다</a><a href="#e1" class=apx>기출·모의 중 2장 문제 · 2026 중간고사 복원, 모의고사 1~3회</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 자유도란<small>한마디로</small></h2>
+<div class="fig"><b>쉽게 말하면</b> <b>자유도(DOF)</b> = "지금 어떤 상태인지 남에게 전화로 알려 주려면 <b>숫자가 최소 몇 개</b> 필요한가." 문은 열린 각도 하나면 된다(1). 책상 위 동전은 위치 x, y와 돌아간 각도, 셋이면 된다(3).</div>
+<h2 id="p2">0-2 평면이냐 공간이냐<small>m = 3 또는 6</small></h2>
+<div class="tw"><table><tr><th></th><th>움직임</th><th>m</th></tr><tr><td>평면(planar) 강체</td><td>앞뒤, 좌우 + 회전 1</td><td><b>3</b></td></tr><tr><td>공간(spatial) 강체</td><td>앞뒤, 좌우, 위아래 + 회전 3</td><td><b>6</b></td></tr></table></div>
+<div class="exam"><b>문제를 받으면 제일 먼저</b> 그림이 종이 위에서만 움직이면 m = 3, 입체로 움직이면 m = 6. 여기서 갈린다.</div>
+<h2 id="s1">1쪽<small>표지</small></h2>
+<div class="row"><div class="orig">Chapter 2: Configuration Space</div><div class="exp"><b>configuration = 로봇의 현재 자세</b>. configuration space = 가능한 모든 자세의 모음.</div></div>
+<h2 id="s2">2쪽<small>What is a robot? — 부품 이름</small></h2>
+<div class="row"><div class="orig">A robot is mechanically constructed from links that are connected by various types of joints. The links are usually modeled as rigid bodies. An end-effector may be attached to some link of the robot. Actuator deliver forces and torques to the joints</div><div class="exp"><b>link = 뼈, joint = 관절, actuator = 근육(모터), end-effector = 손.</b> rigid body(강체)는 휘지 않는 딱딱한 물체라는 가정이다.</div></div>
+<div class="note"><b>필기</b> links, joints, end-effector, Actuator에 동그라미. 중간고사 1번이 바로 이 개수들을 묻는다.</div>
+<h2 id="s3">3쪽<small>Configuration</small></h2>
+<div class="row"><div class="orig">Fundamental question: Where is the robot? The configuration of a robot is a complete specification of the position of every point of the robot. As the robot's links are rigid, we need only a few number of points to represent its configuration. (a) 문 θ (b) 점 (x, y) (c) 동전 (x, y, θ)</div><div class="exp">로봇에는 점이 무수히 많지만 딱딱하니까 몇 개만 알면 나머지는 따라온다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">현 상태</span>, <span class="hand">강체 → 몇 개만 알아도 ok</span>. 맞다.</div>
+<h2 id="s4">4쪽<small>Degree of Freedom 정의</small></h2>
+<div class="row"><div class="orig">Degree Of Freedom: the minimum number of n real-valued coordinates needed to represent the configuration.</div><div class="exp"><b>minimum(최소)</b>이 핵심이다. 6축 협동로봇 팔은 관절 각도 6개면 자세가 정해지니 6자유도.</div></div>
+<h2 id="s5">5쪽<small>DOF 예시</small></h2>
+<div class="row"><div class="orig">마리오 게임, 말 타는 게임, Cartesian robot, 휴머노이드(Neck 2, Shoulder 3, Elbow 1, Waist 3, Hip 3, Knee 1, Ankle 2, Total 25)</div><div class="exp">"조종하려면 버튼이 몇 개 필요한가"로 생각하면 쉽다.</div></div>
+<div class="note"><b>필기</b> 마리오 <span class="hand">2자유도</span>(좌우, 위아래), 말 <span class="hand">4자유도</span>(x, y, z + 방향), Cartesian <span class="hand">3자유도</span>, 휴머노이드의 팔과 다리에 각각 <span class="hand">6</span>.</div>
+<div class="sol"><div class="solh">휴머노이드 25 검산</div>목 2 + 허리 3 = 5. 팔 한쪽 (어깨 3 + 팔꿈치 1) = 4, 두 팔 8. 다리 한쪽 (고관절 3 + 무릎 1 + 발목 2) = 6, 두 다리 12.<br><span class="eq">5 + 8 + 12 = 25</span></div>
+<div class="only"><b>필기·자료 바로잡기</b> 팔에 적힌 <b>6</b>은 이 표와 맞지 않는다. 표에는 손목이 없어서 팔은 <b>어깨 3 + 팔꿈치 1 = 4</b>다. 다리 6은 맞다. 보통의 로봇 팔은 6자유도이지만 이 로봇의 합계 25와 맞으려면 4여야 한다.</div>
+<h2 id="s6">6쪽<small>동전의 자유도 ①</small></h2>
+<div class="row"><div class="orig">A coin on a 2D plane example. Three points A, B, C on the coin: (x<sub>a</sub>, y<sub>a</sub>), (x<sub>b</sub>, y<sub>b</sub>), (x<sub>c</sub>, y<sub>c</sub>). Total 6 degree of freedom if they are independent</div><div class="exp">점 셋이 제멋대로라면 숫자 6개. 하지만 한 동전 위에 있으니 제멋대로가 아니다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">평면 결정</span>. 점 3개면 면이 정해진다는 메모. 맞다.</div>
+<h2 id="s7">7쪽<small>동전의 자유도 ② 제약</small></h2>
+<div class="row"><div class="orig">Distances between pair of points should be constant: d(A,B) = d<sub>AB</sub>, d(B,C) = d<sub>BC</sub>, d(A,C) = d<sub>AC</sub> – 3 additional constraints</div><div class="exp">세 점 사이 거리가 고정 → 식 3개 → 자유가 3개 줄어든다. <span class="eq">6 − 3 = 3</span>.</div></div>
+<div class="note"><b>필기</b> constant에 <span class="hand">제약!</span></div>
+<h2 id="s8">8쪽<small>동전의 자유도 ③ 결론</small></h2>
+<div class="row"><div class="orig">1. First we arbitrarily pick the point A (x<sub>a</sub>, y<sub>a</sub>). 2. Point B should be on the circle of radius d<sub>AB</sub>, so we pick the angle φ<sub>AB</sub>. 3. Point C should be on the intersections of the two circles (two possible locations correspond to heads or tails). 4. Adding fourth point won't give any more information (redundant). The coin has exactly three degrees of freedom in the plane, (x<sub>a</sub>, y<sub>a</sub>, φ<sub>AB</sub>)</div><div class="exp">A를 찍는 데 2개, B는 원 위라 각도 1개, C는 이미 정해진다. <b>평면 강체 = 3자유도.</b></div></div>
+<div class="note"><b>필기</b> <span class="hand">중점 + 각도</span>. 꼭 중점이 아니라 아무 점 하나 + 각도면 된다.</div>
+<h2 id="s9">9쪽<small>공간 강체의 자유도</small></h2>
+<div class="row"><div class="orig">1. Point A is now (x<sub>a</sub>, y<sub>a</sub>, z<sub>a</sub>). 2. We need two angles to fix the point B, φ<sub>AB</sub> and ϕ<sub>AB</sub>. 3. The intersection of two spheres will be a circle, and we can fix the point C on that circle by fixing an angle θ<sub>C</sub>. So a spatial rigid body has six degrees of freedom!</div><div class="exp">A에 3개, B는 구 위라 2개(위도, 경도), C는 원 위라 1개. <span class="eq">3+2+1 = 6</span>. <b>공간 강체 = 6자유도.</b></div></div>
+<div class="note"><b>필기</b> <span class="hand">3자유도</span>, <span class="hand">위도, 경도</span>, <span class="hand">⇒ 로봇팔</span>. 손을 아무 위치, 아무 방향으로 보내려면 6이 필요해서 로봇 팔 관절이 보통 6개다. 맞다.</div>
+<h2 id="s10">10쪽<small>자유도 세는 규칙</small></h2>
+<div class="row"><div class="orig">degrees of freedom = (sum of freedoms of the points) − (number of independent constraints) (2.1) = (number of variables) − (number of independent equations) (2.2) = (sum of freedoms of the bodies) − (number of independent constraints) (2.3)</div><div class="exp">세 줄이 같은 말이다. <b>전체 자유 − 묶인 것.</b> "independent(독립)"가 꼭 붙는 이유는 17쪽에서 나온다.</div></div>
+<h2 id="s11">11쪽<small>문의 자유도</small></h2>
+<div class="row"><div class="orig">Spatial door without the joint: 6DOF. Door connected with a hinge joint: 1DOF – Hinge joint imposes 5 independent constraints. Planar door without the joint: 3DOF. Door connected with a hinge joint: 1DOF – imposes two independent constraints. Joints constrain the motion of the rigid body, reducing the overall DOF!!</div><div class="exp">공간으로 봐도 <span class="eq">6−5 = 1</span>, 평면으로 봐도 <span class="eq">3−2 = 1</span>. <b>어떻게 보든 답은 같다.</b> 관절은 "움직이게 하는 것"이 아니라 "못 움직이게 묶는 것"이다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">x, y, z + 회전 2</span>, <span class="hand">x, y</span>. 묶인 것들의 이름이다. 맞다.</div>
+<h2 id="s12">12쪽<small>관절의 종류</small></h2>
+<div class="row"><div class="orig">1DOF joints (5 constraints) – Revolute: rotation, Prismatic: translation, Helical: rotation + translation. 2DOF joints (4 constraints) – Cylindrical: rotation / translation, Universal: rotation / rotation (orthogonal). 3DOF joint (3 constraints) – Spherical: rotation / rotation / rotation</div><div class="exp">이름보다 <b>몇 가지로 움직일 수 있나</b>를 본다.</div></div>
+<div class="tw"><table><tr><th>관절</th><th>생활 속 예</th><th>자유도 f</th><th>공간 구속 c</th></tr><tr><td>R (Revolute)</td><td>문 경첩</td><td>1</td><td>5</td></tr><tr><td>P (Prismatic)</td><td>서랍</td><td>1</td><td>5</td></tr><tr><td>H (Helical)</td><td>나사 (돌면 저절로 전진)</td><td>1</td><td>5</td></tr><tr><td>C (Cylindrical)</td><td>봉에 끼운 고리 (돌기와 밀기가 따로)</td><td>2</td><td>4</td></tr><tr><td>U (Universal)</td><td>십자 이음쇠</td><td>2</td><td>4</td></tr><tr><td>S (Spherical)</td><td>어깨 관절, 볼 조인트</td><td>3</td><td>3</td></tr></table></div>
+<div class="fig"><b>H가 왜 1인가</b> 나사는 회전과 직진을 <b>동시에</b> 하지만 "한 바퀴에 1mm"처럼 묶여 있다. 숫자 하나로 둘 다 정해진다. C는 따로따로라 2다.</div>
+<div class="note"><b>필기</b> <span class="hand">+ = 6</span>. 자유도와 구속을 더하면 항상 6. 맞다.</div>
+<h2 id="s13">13쪽<small>관절과 구속 표</small></h2>
+<div class="row"><div class="orig">Joint type / dof f / Constraints c between two planar rigid bodies / spatial rigid bodies: R 1, 2, 5 / P 1, 2, 5 / H 1, N/A, 5 / C 2, N/A, 4 / U 2, N/A, 4 / S 3, N/A, 3</div><div class="exp"><b>f + c = m.</b> 평면이면 합이 3, 공간이면 6. N/A는 평면에서는 쓸 수 없는 관절.</div></div>
+<div class="note"><b>필기</b> R, P에 상자와 <span class="hand">주로 사용</span>.</div>
+<h2 id="s14">14쪽<small>Open chain과 Closed chain</small></h2>
+<div class="row"><div class="orig">Figure 2.4: (a) Four-bar linkage. (b) Slider–crank mechanism. Closed chain mechanism: any mechanism that has a closed loop</div><div class="exp">팔처럼 끝이 떠 있으면 open, 링크를 따라가다 <b>제자리로 돌아오면 closed</b>. open chain의 자유도는 그냥 관절 수라 셀 것도 없고, closed가 문제다.</div></div>
+<div class="note"><b>필기</b> 슬라이더-크랭크에 <span class="hand">ex) 증기기관차</span>, 땅에서 <span class="hand">떨어짐 ⇒ open</span>. 맞다.</div>
+<h2 id="s15">15쪽<small>Grübler's Formula</small></h2>
+<div class="row"><div class="orig">Consider a mechanism consisting of N links, where ground is also regarded as a link. Let J be the number of joints, m be the number of degrees of freedom of a rigid body (m = 3 for planar, m = 6 for spatial), f<sub>i</sub> the number of freedoms provided by joint i, and c<sub>i</sub> the number of constraints provided by joint i, where f<sub>i</sub>+c<sub>i</sub> = m. dof = m(N−1) − Σc<sub>i</sub> = m(N−1) − Σ(m−f<sub>i</sub>) = m(N−1−J) + Σf<sub>i</sub></div><div class="exp"><b>이 장에서 외울 식은 이것 하나.</b></div></div>
+<div class="eqb">dof = m(N − 1 − J) + ∑f<sub>i</sub></div>
+<div class="sol"><div class="solh">말로 풀면</div>땅은 안 움직이니 빼고 <span class="eq">(N−1)</span>개의 링크가 각각 m자유도 → <span class="eq">m(N−1)</span>. 관절마다 <span class="eq">m−f</span>만큼 묶는다 → 빼 준다. 정리한 게 위 식이다.</div>
+<div class="tw"><table><tr><th>기호</th><th>뜻</th><th>주의</th></tr><tr><td>N</td><td>링크 수</td><td><b>땅(ground)도 1개로 센다</b></td></tr><tr><td>J</td><td>관절 수</td><td>한 점에서 링크 3개가 만나면 관절 2개로 센다</td></tr><tr><td>m</td><td>평면 3, 공간 6</td><td></td></tr><tr><td>f<sub>i</sub></td><td>관절 i의 자유도</td><td>R, P는 1</td></tr></table></div>
+<div class="note"><b>필기</b> N: link 수, J: joint 수, f<sub>i</sub>: joint의 dof. 옆 그림에 6·(N−1). 맞다.</div>
+<h2 id="s16">16쪽<small>예: 4절 링크와 슬라이더-크랭크</small></h2>
+<div class="row"><div class="orig">Four-bar linkage: N=4 (including the ground), J=4, m=3, f₁..f₄=1,1,1,1. DOF = 3(4−1−4)+4 = 1. Slider-crank mechanism: N=4, J=4, m=3, f = 1,1,1,1. DOF = 1</div><div class="exp">둘 다 모터 하나로 전체가 움직인다.</div></div>
+<figure><svg viewBox="0 0 510 150" style="max-width:510px" role="img"><polyline points="45,120 80,45" fill="none" stroke="#2563b8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><polyline points="80,45 170,45" fill="none" stroke="#2563b8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><polyline points="170,45 205,120" fill="none" stroke="#2563b8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><line x1="32" y1="133" x2="58" y2="133" stroke="#5b6472" stroke-width="2" stroke-dasharray=""/><path d="M37,133 L45,122 L53,133" fill="none" stroke="#5b6472" stroke-width="1.6"/><line x1="33" y1="133" x2="29" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="39" y1="133" x2="35" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="45" y1="133" x2="41" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="51" y1="133" x2="47" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="57" y1="133" x2="53" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="192" y1="133" x2="218" y2="133" stroke="#5b6472" stroke-width="2" stroke-dasharray=""/><path d="M197,133 L205,122 L213,133" fill="none" stroke="#5b6472" stroke-width="1.6"/><line x1="193" y1="133" x2="189" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="199" y1="133" x2="195" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="205" y1="133" x2="201" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="211" y1="133" x2="207" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="217" y1="133" x2="213" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><circle cx="45" cy="120" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="45" cy="120" r="1.8" fill="#1a1a1a"/><circle cx="80" cy="45" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="80" cy="45" r="1.8" fill="#1a1a1a"/><circle cx="170" cy="45" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="170" cy="45" r="1.8" fill="#1a1a1a"/><circle cx="205" cy="120" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="205" cy="120" r="1.8" fill="#1a1a1a"/><text x="48" y="80" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">①</text><text x="125" y="34" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">②</text><text x="203" y="80" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">③</text><text x="125" y="137" fill="#5b6472" font-size="13" text-anchor="middle" font-weight="400">땅 ④</text><polyline points="300,120 335,45" fill="none" stroke="#2563b8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><polyline points="335,45 440,105" fill="none" stroke="#2563b8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><rect x="418" y="92" width="44" height="26" fill="#eef2f7" stroke="#2563b8" stroke-width="1.8"/><line x1="395" y1="120" x2="490" y2="120" stroke="#5b6472" stroke-width="2" stroke-dasharray=""/><line x1="287" y1="133" x2="313" y2="133" stroke="#5b6472" stroke-width="2" stroke-dasharray=""/><path d="M292,133 L300,122 L308,133" fill="none" stroke="#5b6472" stroke-width="1.6"/><line x1="288" y1="133" x2="284" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="294" y1="133" x2="290" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="300" y1="133" x2="296" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="306" y1="133" x2="302" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="312" y1="133" x2="308" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><circle cx="300" cy="120" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="300" cy="120" r="1.8" fill="#1a1a1a"/><circle cx="335" cy="45" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="335" cy="45" r="1.8" fill="#1a1a1a"/><circle cx="440" cy="105" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="440" cy="105" r="1.8" fill="#1a1a1a"/><text x="303" y="80" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">①</text><text x="395" y="66" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">②</text><text x="472" y="100" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">③</text><text x="360" y="137" fill="#5b6472" font-size="13" text-anchor="middle" font-weight="400">땅 ④</text></svg><figcaption>왼쪽: R 4개. 오른쪽: R 3개 + P 1개(블록과 바닥 사이)</figcaption></figure>
+<div class="note"><b>필기</b> <span class="hand">ground 제외</span>, <span class="hand">첫 번째 링크에 의해 움직임 결정</span>.</div>
+<div class="only"><b>필기·자료 바로잡기</b> "N=4 (including the ground)" 근처에 <span class="hand">ground 제외</span>라고 적혀 있는데, <b>N을 셀 때는 ground를 포함</b>한다. 식 안의 <b>−1</b>이 ground를 제외하는 역할을 한다. N에서도 빼고 −1도 하면 두 번 빼는 셈이다.</div>
+<div class="fig"><b>슬라이더-크랭크에서 관절 놓치지 않기</b> 블록에는 관절이 <b>두 개</b> 붙는다. 막대와 이어진 R 하나, 바닥과 미끄러지는 P 하나.</div>
+<h2 id="s17">17쪽<small>연습 4개와 식이 틀리는 경우</small></h2>
+<div class="row"><div class="orig">(동영상 2개: 4절 링크, 슬라이더-크랭크) + 수강생이 붙인 교재 그림: Figure 2.5 (a) k-link planar serial chain (b) Five-bar planar linkage (c) Stephenson six-bar linkage (d) Watt six-bar linkage, Figure 2.7 (a) parallelogram linkage (b) five-bar linkage in a regular and singular configuration</div><div class="exp">직접 세어 보고 표와 맞춰 본다. 전부 평면, 전부 R이다.</div></div>
+<div class="tw"><table><tr><th>기구</th><th>N</th><th>J</th><th>dof = 3(N−1−J)+J</th><th>뜻</th></tr><tr><td>(a) 4관절 직렬 팔</td><td>5</td><td>4</td><td>3(0)+4 = <b>4</b></td><td>open chain은 관절 수</td></tr><tr><td>(b) 5절 링크</td><td>5</td><td>5</td><td>3(−1)+5 = <b>2</b></td><td>모터 2개 필요</td></tr><tr><td>(c) Stephenson 6절</td><td>6</td><td>7</td><td>3(−2)+7 = <b>1</b></td><td>모터 1개</td></tr><tr><td>(d) Watt 6절</td><td>6</td><td>7</td><td>3(−2)+7 = <b>1</b></td><td>모터 1개</td></tr></table></div>
+<div class="note"><b>필기</b> 각 기구의 계산, (b) <span class="hand">둘에 의해 결정</span>, 제목에 <span class="hand">⇒ 제약 조건이 독립일 때만 성립</span>, 평행사변형에 <span class="hand">0 but 1</span>, <span class="hand">없어도 ok</span>. 모두 맞다.</div>
+<figure><svg viewBox="0 0 530 150" style="max-width:530px" role="img"><polyline points="60,120 88,50" fill="none" stroke="#2563b8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><line x1="47" y1="133" x2="73" y2="133" stroke="#5b6472" stroke-width="2" stroke-dasharray=""/><path d="M52,133 L60,122 L68,133" fill="none" stroke="#5b6472" stroke-width="1.6"/><line x1="48" y1="133" x2="44" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="54" y1="133" x2="50" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="60" y1="133" x2="56" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="66" y1="133" x2="62" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="72" y1="133" x2="68" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><polyline points="140,120 168,50" fill="none" stroke="#2563b8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><line x1="127" y1="133" x2="153" y2="133" stroke="#5b6472" stroke-width="2" stroke-dasharray=""/><path d="M132,133 L140,122 L148,133" fill="none" stroke="#5b6472" stroke-width="1.6"/><line x1="128" y1="133" x2="124" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="134" y1="133" x2="130" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="140" y1="133" x2="136" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="146" y1="133" x2="142" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="152" y1="133" x2="148" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><polyline points="220,120 248,50" fill="none" stroke="#2563b8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><line x1="207" y1="133" x2="233" y2="133" stroke="#5b6472" stroke-width="2" stroke-dasharray=""/><path d="M212,133 L220,122 L228,133" fill="none" stroke="#5b6472" stroke-width="1.6"/><line x1="208" y1="133" x2="204" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="214" y1="133" x2="210" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="220" y1="133" x2="216" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="226" y1="133" x2="222" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><line x1="232" y1="133" x2="228" y2="138" stroke="#5b6472" stroke-width="1.2" stroke-dasharray=""/><ellipse cx="168" cy="46" rx="118" ry="20" fill="#2563b8" fill-opacity=".18" stroke="#2563b8"/><circle cx="60" cy="120" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="60" cy="120" r="1.8" fill="#1a1a1a"/><circle cx="88" cy="50" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="88" cy="50" r="1.8" fill="#1a1a1a"/><circle cx="140" cy="120" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="140" cy="120" r="1.8" fill="#1a1a1a"/><circle cx="168" cy="50" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="168" cy="50" r="1.8" fill="#1a1a1a"/><circle cx="220" cy="120" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="220" cy="120" r="1.8" fill="#1a1a1a"/><circle cx="248" cy="50" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="248" cy="50" r="1.8" fill="#1a1a1a"/><text x="300" y="80" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">다리 3개의 길이와 방향이 같다</text><text x="300" y="102" fill="#9aa6b4" font-size="12.5" text-anchor="start" font-weight="400">식: 3(5−1−6)+6 = 0</text><text x="300" y="124" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="700">실제: 1 (좌우로 흔들림)</text></svg><figcaption>평행사변형 링크. 다리 하나는 없어도 똑같이 움직인다 = 겹친 구속</figcaption></figure>
+<div class="exam"><b>시험</b> 모의고사 3회 1번: 식으로 구한 값과 실제 자유도가 다른 이유. 답: <b>Grübler 식은 구속이 모두 독립일 때만 맞는다.</b> 세 번째 다리의 구속은 앞의 둘과 겹친다.</div>
+<h2 id="s18">18쪽<small>Delta robot</small></h2>
+<div class="row"><div class="orig">Upper and bottom platforms, and 3 legs. Each leg has 5 links and 3 revolute joints and 4 spherical joints. N = 2+3*5 = 17, J = 21 (9 revolute and 12 spherical), Σf = 9+12*3 = 45. 6(17−1−21)+45 = 15 DOF by Grübler's!! In fact, the parallelogram design ensures that the moving platform always parallel to the fixed platform (3 DOF)</div><div class="exp">공장에서 과자를 집는 거미 모양 로봇. 식은 15인데 <b>쓸모 있는 자유도는 3(x, y, z)</b>이다. 나머지 12는 양 끝이 볼 조인트인 막대가 <b>제자리에서 헛도는</b> 자유도 같은, 손끝에 영향 없는 것들이다.</div></div>
+<div class="note"><b>필기</b> N에 <span class="hand">상, 하판</span>, J에 <span class="hand">(3+4)·3</span>. 맞다.</div>
+<h2 id="s19">19쪽<small>Stewart platform</small></h2>
+<div class="row"><div class="orig">N=14 (2 platforms, 2*6 links), J=18 (6 spherical joints, 6 universal joints, 6 prismatic joints), Σf=36. DOF = 6(14−1−18)+36 = 6</div><div class="exp">비행 시뮬레이터 받침대. 다리 6개를 늘였다 줄였다 해서 위판을 완전히(6자유도) 움직인다.</div></div>
+<div class="sol"><div class="solh">검산</div><span class="eq">∑f = 6×3 + 6×2 + 6×1 = 36</span>, <span class="eq">6(−5)+36 = 6</span>. 다리 한 개는 유압 실린더의 통과 막대, <b>링크 2개</b>다.</div>
+<div class="note"><b>필기</b> <span class="hand">비행기</span>, 3×6 S, 1×6 P, 2×6 U. 맞다.</div>
+<h2 id="s20">20쪽<small>Workspace</small></h2>
+<div class="row"><div class="orig">Workspace: a specification of the configurations that the end-effector of the robot can reach. Figure 2.12: (a) planar 2R open chain (b) planar 3R open chain (c) spherical 2R open chain (d) 3R orienting mechanism</div><div class="exp"><b>손이 닿는 범위.</b> 자유도와는 다른 이야기다. 2R과 3R의 작업공간은 똑같은 원판일 수 있지만, 3R은 거기서 손의 방향까지 고를 수 있다.</div></div>
+<div class="note"><b>필기</b> (a)와 (b)에 <span class="hand">동일</span>. 맞다.</div>
+<h2 id="s21">21쪽<small>Summary</small></h2>
+<div class="row"><div class="orig">Robot – Link, Joint, End-effector. Joints – 1DOF: Revolute, prismatic / 2DOF: Cylindrical, universal / 3DOF: spherical</div><div class="exp">링크, 관절, 손끝. 그리고 식 하나.</div></div>
+<h2 id="e0">한 장 요약<small>오픈북이면 이것만 들고 간다</small></h2>
+<div class="sol"><div class="solh">자유도 문제 5단계</div>① 평면(m=3)인가 공간(m=6)인가<br>② <b>링크 번호를 그림에 직접 적는다. 땅이 1번.</b> 고정된 점이 여럿이어도 땅은 하나<br>③ 관절에 표시한다. 미끄러지는 곳(P) 놓치지 않기. 링크 k개가 한 핀에서 만나면 관절은 k−1개<br>④ <span class="eq">dof = m(N−1−J)+∑f<sub>i</sub></span><br>⑤ 상식으로 검산: 모터 수와 맞나? 0이나 음수가 나왔으면 땅을 안 셌거나 겹친 구속</div>
+<h2 id="e1">기출·모의 중 2장 문제<small>2026 중간고사 복원, 모의고사 1~3회</small></h2>
+<h3>2026 중간고사 1번 — gripper (15점)</h3>
+<figure><svg viewBox="0 0 500 170" style="max-width:500px" role="img"><line x1="150" y1="60" x2="350" y2="60" stroke="#5b6472" stroke-width="5" stroke-dasharray=""/><polyline points="420,150 350,60" fill="none" stroke="#2f7d4a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><polyline points="80,150 150,60" fill="none" stroke="#2f7d4a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><polyline points="268,38 375,96" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><polyline points="232,82 125,96" fill="none" stroke="#c0392b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><polyline points="268,38 232,82" fill="none" stroke="#2563b8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-opacity=".45"/><circle cx="250" cy="60" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="250" cy="60" r="1.8" fill="#1a1a1a"/><circle cx="150" cy="60" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="150" cy="60" r="1.8" fill="#1a1a1a"/><circle cx="350" cy="60" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="350" cy="60" r="1.8" fill="#1a1a1a"/><circle cx="268" cy="38" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="268" cy="38" r="1.8" fill="#1a1a1a"/><circle cx="232" cy="82" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="232" cy="82" r="1.8" fill="#1a1a1a"/><circle cx="375" cy="96" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="375" cy="96" r="1.8" fill="#1a1a1a"/><circle cx="125" cy="96" r="6.5" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><circle cx="125" cy="96" r="1.8" fill="#1a1a1a"/><text x="250" y="26" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="400">① 크랭크 (모터)</text><text x="305" y="48" fill="#c0392b" font-size="14" text-anchor="middle" font-weight="400"></text><text x="320" y="86" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">②</text><text x="180" y="102" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">③</text><text x="425" y="125" fill="#2f7d4a" font-size="12.5" text-anchor="start" font-weight="400">④ 집게</text><text x="75" y="125" fill="#2f7d4a" font-size="12.5" text-anchor="end" font-weight="400">집게 ⑤</text><text x="250" y="122" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">⑥ 손바닥 = ground</text></svg><figcaption>모터가 가운데 크랭크를 돌리면 연결 링크가 두 집게를 벌린다 (복원본 그림을 다시 그린 것)</figcaption></figure>
+<div class="sol"><div class="solh">문제</div>모터 1개가 가운데 크랭크를 돌려 두 집게를 동시에 여닫는 평면 기구. (1) actuator 수 (2) link 수 (3) joint 수 (4) 자유도</div>
+<div class="sol"><div class="solh">풀이</div>(1) <b>1</b><br>(2) 손바닥(ground) 1 + 크랭크 1 + 연결 링크 2 + 집게 2 = <b>6</b><br>(3) 크랭크–손바닥 1, 크랭크–연결 링크 2, 연결 링크–집게 2, 집게–손바닥 2 = <b>7</b> (모두 R)<br>(4) <span class="eq">3(6−1−7)+7 = </span> <b>1</b>. 모터 하나로 다 움직이는 것과 맞다.</div>
+<div class="exam"><b>2023년에도</b> "액추에이터 하나인 간단한 로봇: 자유도, 링크 수, 조인트 수, 액추에이터 수"가 나왔다고 한다. 사실상 고정 문제다.</div>
+<h3>모의고사 1회 1번 — 평면 5절 링크 로봇</h3>
+<div class="sol"><div class="solh">문제</div>고정된 두 축에 모터를 하나씩 단 5절 링크. (1)~(4) 개수와 자유도 (5) 모터 1개만 쓰면 손끝 위치를 완전히 정할 수 있나?</div>
+<div class="sol"><div class="solh">풀이</div>actuator 2, link 5(ground 1 + 4), joint 5, <span class="eq">dof = 3(5−1−5)+5 = 2</span><br>(5) <b>없다.</b> 자유도가 2라서 독립적인 입력이 2개 필요하다. 하나만 고정하면 나머지 1자유도로 손끝이 흔들린다.</div>
+<h3>모의고사 2회 1번 — 슬라이더 구동 gripper</h3>
+<div class="sol"><div class="solh">풀이</div>link: ground 1 + 슬라이더 1 + 연결 링크 2 + 집게 2 = 6. joint: P 1 + R 6 = 7. <span class="eq">dof = 3(6−1−7)+7 = 1</span><br>N에서 ground를 빼면 <span class="eq">3(5−1−7)+7 = −2</span>. 움직이는 기구인데 음수라 틀린 것을 바로 알 수 있다.</div>
+<h3>모의고사 3회 1번 — 공간 병렬 로봇 (3-RPS)</h3>
+<div class="sol"><div class="solh">풀이</div>다리 3개가 각각 R–P–S. 다리 하나에 링크 2개, 관절 3개.<br><span class="eq">N = 1+1+3×2 = 8</span>, <span class="eq">J = 9</span>, <span class="eq">∑f = 3(1+1+3) = 15</span> → <span class="eq">dof = 6(8−1−9)+15 = </span> <b>3</b></div>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.2 강의자료 21쪽(영어 원문을 조금 줄임), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 필기본에는 교재 그림 두 쪽이 끼워져 있어 17쪽에 합쳤다. 중간고사는 학생이 기억으로 복원한 것이라 그림이 실제와 다를 수 있다. 자유도 계산은 전부 다시 확인했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 필기: <b>16쪽 "ground 제외" → N은 ground 포함</b>, 5쪽 휴머노이드 팔 6 → 표 기준 4.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
