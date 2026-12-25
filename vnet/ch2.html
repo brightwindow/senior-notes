@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차네트워킹 Ch.2 — 응용 계층 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자동차네트워킹 Ch.2 — 응용 계층 · 통합 해설</h1>
+<div class="intro">웹, DNS, P2P, 동영상. 우리가 실제로 쓰는 서비스들이 어떻게 대화하는지 본다. 시험은 <b>"웹 페이지 하나를 다 받는 데 몇 RTT가 걸리나"</b>와 <b>"캐시를 두면 얼마나 빨라지나"</b>가 거의 매년 나온다.</div><div class="key"><b>시간이 없으면</b> 20~24쪽(HTTP 응답 시간) → 28~33쪽(캐시) → 46~48쪽(P2P 식) → 58쪽(DASH) → <b>부록 기출 7문제</b>.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 RTT · 왕복 시간</a><b class="pt">2.1 네트워크 앱의 원리</b><a href="#s1">1~3쪽 · Chapter 2 outline</a><a href="#s4">4쪽 · Creating a network app</a><a href="#s5">5~7쪽 · Client-server / P2P architecture</a><a href="#s8">8~9쪽 · Processes and sockets</a><a href="#s10">10쪽 · Addressing processes</a><a href="#s11">11~13쪽 · 프로토콜이 정하는 것, 앱이 필요한 것</a><a href="#s14">14~15쪽 · TCP와 UDP의 서비스</a><b class="pt">2.2 웹과 HTTP</b><a href="#s17">16~18쪽 · Web and HTTP</a><a href="#s19">19쪽 · HTTP uses TCP, stateless</a><a href="#s20">20~22쪽 · Non-persistent / Persistent HTTP</a><a href="#s23">23쪽 · Non-persistent HTTP: response time</a><a href="#s24">24쪽 · Persistent HTTP</a><a href="#s25">25~27쪽 · Cookies</a><b class="pt">웹 캐시</b><a href="#s28">28~29쪽 · Web caches (proxy server)</a><a href="#s30">30쪽 · Caching example ① 문제 상황</a><a href="#s31">31~33쪽 · Caching example ② 두 가지 해결책</a><a href="#s34">34쪽 · Conditional GET</a><b class="pt">2.4 DNS</b><a href="#s36">35~38쪽 · DNS: domain name system</a><a href="#s39">39~41쪽 · Root, TLD, authoritative, local</a><a href="#s42">42~43쪽 · DNS name resolution</a><b class="pt">2.5 P2P</b><a href="#s45">44~46쪽 · Pure P2P architecture, file distribution</a><a href="#s47">47쪽 · File distribution time: client-server</a><a href="#s48">48쪽 · File distribution time: P2P</a><a href="#s49">49쪽 · Client-server vs. P2P: example</a><b class="pt">2.6 동영상과 CDN</b><a href="#s51">50~53쪽 · Video Streaming: context, video</a><a href="#s54">54~57쪽 · Streaming stored video, playout buffering</a><a href="#s58">58~59쪽 · DASH</a><a href="#s60">60~62쪽 · Content distribution networks</a><a href="#s63">63~65쪽 · OTT, CDN content access, Netflix</a><b class="pt">2.7 소켓 프로그래밍</b><a href="#s67">66~68쪽 · Socket programming</a><a href="#s69">69~70쪽 · Socket programming with UDP</a><a href="#s71">71~72쪽 · Socket programming with TCP</a><a href="#s73">73~74쪽 · Chapter 2: summary</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — HTTP 다운로드 시간</a><a href="#e2" class=apx>기출 — 캐시 (2026 중간 1번) · 25점</a><a href="#e3x" class=apx>기출 — HTTP/2와 P2P · 2022 중간</a><a href="#e4" class=apx>한 장 요약 · HTML 1개 + 객체 k개, 전송 시간 별도</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 RTT<small>왕복 시간</small></h2>
+<div class="fig"><b>쉽게 말하면</b> <b>RTT(Round-Trip Time)</b>는 작은 패킷이 갔다가 돌아오는 시간. 카톡 "보냈어?" "응"이 오가는 시간이다. 이 장의 계산은 전부 <b>"말이 몇 번 오갔나(RTT 수) + 내용을 밀어내는 시간(L/R)"</b>으로 끝난다.</div>
+<h2 id="s1">1~3쪽<small>Chapter 2 outline</small></h2>
+<div class="row"><div class="orig">2.1 principles of network applications 2.2 Web and HTTP 2.3 electronic mail 2.4 DNS 2.5 P2P applications 2.6 video streaming and content distribution networks 2.7 socket programming with UDP and TCP. Some network apps: e-mail, web, text messaging, P2P file sharing, games, streaming, VoIP …</div><div class="exp">전자우편(2.3)은 목차에만 있고 슬라이드가 없다.</div></div>
+<h2 id="s4">4쪽<small>Creating a network app</small></h2>
+<div class="row"><div class="orig">write programs that run on (different) end systems, communicate over network. no need to write software for network-core devices: network-core devices do not run user applications</div><div class="exp">카톡을 만들 때 통신사 라우터를 고칠 필요가 없다. <b>양 끝의 프로그램만</b> 만들면 된다. 인터넷이 빨리 퍼진 이유다.</div></div>
+<h2 id="s5">5~7쪽<small>Client-server / P2P architecture</small></h2>
+<div class="row"><div class="orig">server: always-on host, permanent IP address, data centers for scaling. clients: communicate with server, may be intermittently connected, may have dynamic IP addresses, do not communicate directly with each other. P2P: no always-on server, arbitrary end systems directly communicate, self scalability – new peers bring new service capacity, as well as new service demands, complex management</div><div class="exp">누가 일을 하느냐의 차이.</div></div>
+<div class="tw"><table><tr><th></th><th>클라이언트-서버</th><th>P2P</th></tr><tr><td>중심</td><td>항상 켜진 서버</td><td>없음</td></tr><tr><td>사람이 늘면</td><td>서버가 힘들다</td><td><b>일손도 같이 는다</b>(self scalability)</td></tr><tr><td>관리</td><td>쉬움</td><td>어려움 (들락날락, IP가 바뀜)</td></tr><tr><td>예</td><td>웹, 카톡</td><td>BitTorrent</td></tr></table></div>
+<h2 id="s8">8~9쪽<small>Processes and sockets</small></h2>
+<div class="row"><div class="orig">process: program running within a host. client process: process that initiates communication. server process: process that waits to be contacted. process sends/receives messages to/from its socket. socket analogous to door</div><div class="exp"><b>먼저 말 거는 쪽이 클라이언트</b>, 기다리는 쪽이 서버. <b>소켓은 문</b>이다: 앱은 문 밖으로 메시지를 내놓기만 하고, 그 뒤는 운영체제(OS)가 한다.</div></div>
+<div class="note"><b>필기</b> 소켓 옆에 <span class="hand">IP address: 어느 컴퓨터 / Port num: 어느 프로그램 / Protocol: 어떤 방식</span>, transport 아래로는 OS가 담당. 정확하다.</div>
+<h2 id="s10">10쪽<small>Addressing processes</small></h2>
+<div class="row"><div class="orig">identifier includes both IP address and port numbers associated with process on host. HTTP server: 80, mail server: 25</div><div class="exp"><b>IP = 건물 주소, 포트 = 호수.</b> 한 컴퓨터에 프로그램이 여러 개라 IP만으로는 부족하다.</div></div>
+<div class="note"><b>필기</b> process = 실행 중인 program, IP 주소는 <span class="hand">약 40억 개</span>(2³²) → 모자라서 128bit로 늘림(IPv6). 맞다.</div>
+<h2 id="s11">11~13쪽<small>프로토콜이 정하는 것, 앱이 필요한 것</small></h2>
+<div class="row"><div class="orig">App-layer protocol defines: types of messages exchanged, message syntax, message semantics, rules. open protocols (HTTP, SMTP) / proprietary protocols (Skype). What transport service does an app need? data integrity, timing, throughput, security. file transfer/e-mail/web: no loss, elastic; real-time audio/video: loss-tolerant, time sensitive</div><div class="exp">파일은 <b>한 비트도 틀리면 안 되고</b> 늦어도 된다. 통화는 <b>조금 깨져도 되지만</b> 늦으면 안 된다.</div></div>
+<h2 id="s14">14~15쪽<small>TCP와 UDP의 서비스</small></h2>
+<div class="row"><div class="orig">TCP service: reliable transport, flow control, congestion control, connection-oriented; does not provide: timing, minimum throughput guarantee, security. UDP service: unreliable data transfer; does not provide reliability, flow control, congestion control, timing … Q: why bother? Why is there a UDP?</div><div class="exp">앱은 둘 중 하나를 고른다.</div></div>
+<div class="tw"><table><tr><th></th><th>TCP</th><th>UDP</th></tr><tr><td>연결 설정</td><td>필요 (1 RTT)</td><td>없음, 바로 보냄</td></tr><tr><td>손실</td><td>다시 보냄</td><td>신경 안 씀</td></tr><tr><td>순서</td><td>보장</td><td>보장 안 함</td></tr><tr><td>속도 조절</td><td>함</td><td>안 함</td></tr><tr><td>쓰는 곳</td><td>웹, 메일, 파일</td><td>DNS, 통화, 게임</td></tr></table></div>
+<div class="note"><b>필기</b> TCP = <span class="hand">확실한 전달</span>, UDP = <span class="hand">속도 우선</span>. 맞다. UDP가 있는 이유의 답이 "빠르고 단순하니까"다.</div>
+<h2 id="s17">16~18쪽<small>Web and HTTP</small></h2>
+<div class="row"><div class="orig">web page consists of objects. web page consists of base HTML-file which includes several referenced objects. each object is addressable by a URL: www.someschool.edu/someDept/pic.gif (host name / path name). HTTP: hypertext transfer protocol, client/server model</div><div class="exp"><b>페이지 1장 = HTML 1개 + 그림 여러 개.</b> HTML을 먼저 받아 읽어야 무슨 그림이 필요한지 안다.</div></div>
+<h2 id="s19">19쪽<small>HTTP uses TCP, stateless</small></h2>
+<div class="row"><div class="orig">client initiates TCP connection to server, port 80; server accepts TCP connection; HTTP messages exchanged; TCP connection closed. HTTP is “stateless”: server maintains no information about past client requests</div><div class="exp">서버는 <b>방금 온 손님도 처음 본 것처럼</b> 대한다. 단순해서 좋지만 로그인 유지가 안 되니 쿠키(25쪽)가 나왔다.</div></div>
+<div class="note"><b>필기</b> TCP 연결 → 연결 수락 → 메시지 교환 → 연결 종료. 과거 정보는 쿠키, 세션이 관리. 맞다.</div>
+<h2 id="s20">20~22쪽<small>Non-persistent / Persistent HTTP</small></h2>
+<div class="row"><div class="orig">non-persistent HTTP: at most one object sent over TCP connection, connection then closed; downloading multiple objects required multiple connections. persistent HTTP: multiple objects can be sent over single TCP connection</div><div class="exp"><b>하나 받을 때마다 전화를 끊고 다시 거느냐, 끊지 않고 이어서 받느냐.</b></div></div>
+<h2 id="s23">23쪽<small>Non-persistent HTTP: response time</small></h2>
+<div class="row"><div class="orig">RTT: time for a small packet to travel from client to server and back. one RTT to initiate TCP connection; one RTT for HTTP request and first few bytes of HTTP response to return; file transmission time. non-persistent HTTP response time = 2RTT + file transmission time</div><div class="exp"><b>이 식이 시험에서 가장 많이 쓰인다.</b></div></div>
+<figure><svg viewBox="0 0 400 220" style="max-width:400px" role="img"><line x1="110" y1="20" x2="110" y2="215" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray=""/><line x1="290" y1="20" x2="290" y2="215" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray=""/><text x="110" y="14" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">브라우저</text><text x="290" y="14" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">서버</text><line x1="110" y1="30" x2="281.1069517794061" y2="56.61663694346316" stroke="#2563b8" stroke-width="2" stroke-dasharray=""/><polygon points="290.0,58.0 280.4,61.1 281.8,52.2" fill="#2563b8"/><line x1="290" y1="58" x2="118.89304822059394" y2="84.61663694346316" stroke="#2563b8" stroke-width="2" stroke-dasharray=""/><polygon points="110.0,86.0 118.2,80.2 119.6,89.1" fill="#2563b8"/><line x1="110" y1="92" x2="281.1069517794061" y2="118.61663694346316" stroke="#2f7d4a" stroke-width="2" stroke-dasharray=""/><polygon points="290.0,120.0 280.4,123.1 281.8,114.2" fill="#2f7d4a"/><line x1="290" y1="122" x2="118.89304822059394" y2="148.61663694346316" stroke="#c0392b" stroke-width="2" stroke-dasharray=""/><polygon points="110.0,150.0 118.2,144.2 119.6,153.1" fill="#c0392b"/><polygon points="290,122 290,156 110,184 110,150" fill="#c0392b" fill-opacity=".18"/><line x1="290" y1="156" x2="110" y2="184" stroke="#c0392b" stroke-width="1.5" stroke-dasharray=""/><line x1="95" y1="30" x2="95" y2="86" stroke="#9aa6b4" stroke-width="1.5" stroke-dasharray=""/><text x="88" y="62" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">RTT 1</text><line x1="95" y1="92" x2="95" y2="150" stroke="#9aa6b4" stroke-width="1.5" stroke-dasharray=""/><text x="88" y="125" fill="#1a1a1a" font-size="13" text-anchor="end" font-weight="400">RTT 2</text><text x="88" y="172" fill="#c0392b" font-size="13" text-anchor="end" font-weight="400">L/R</text><text x="305" y="46" fill="#2563b8" font-size="12.5" text-anchor="start" font-weight="400">연결 요청</text><text x="305" y="108" fill="#2f7d4a" font-size="12.5" text-anchor="start" font-weight="400">파일 요청</text><text x="305" y="144" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="400">파일 전송</text></svg><figcaption>한 개 받는 데 2 RTT + L/R</figcaption></figure>
+<div class="note"><b>필기</b> 2RTT = <span class="hand">TCP 연결 1RTT + 요청/응답 1RTT</span>, 아래에 <span class="hand">객체가 10개일 때 non-p, p의 delay?</span>라고 스스로 질문해 두었다. 답은 바로 다음이다.</div>
+<div class="sol"><div class="solh">필기의 질문에 답하기</div>HTML 1개 + 그림 10개, 전송 시간은 무시하면<br>non-persistent 순차: <span class="eq">2×11 = </span> <b>22 RTT</b><br>non-persistent, 병렬 10개: HTML 2 + 그림 2 = <b>4 RTT</b><br>persistent 순차(하나 받고 다음 요청): 연결 1 + 11 = <b>12 RTT</b><br>persistent + 한꺼번에 요청(pipelining): 1 + 1 + 1 = <b>3 RTT</b></div>
+<h2 id="s24">24쪽<small>Persistent HTTP</small></h2>
+<div class="row"><div class="orig">non-persistent issues: requires 2 RTTs per object; OS overhead for each TCP connection; browsers often open parallel TCP connections. persistent HTTP: server leaves connection open after sending response; subsequent HTTP messages sent over open connection; as little as one RTT for all the referenced objects</div><div class="exp">객체마다 드는 연결 설정 1 RTT를 아낀다.</div></div>
+<div class="note"><b>필기</b> 연결을 유지해서 <span class="hand">객체를 받는데 RTT가 1번으로 줄어듦</span>. 맞다.</div>
+<h2 id="s25">25~27쪽<small>Cookies</small></h2>
+<div class="row"><div class="orig">four components: 1) cookie header line of HTTP response message 2) cookie header line in next HTTP request message 3) cookie file kept on user’s host, managed by user’s browser 4) back-end database at Web site. what cookies can be used for: authorization, shopping carts, recommendations, user session state. cookies permit sites to learn a lot about you</div><div class="exp"><b>놀이공원 손목띠.</b> 첫 방문 때 번호(1678)를 채워 주고, 다음부터 그 번호를 보여 주면 서버가 장부에서 찾아본다.</div></div>
+<div class="note"><b>필기</b> 응답으로 쿠키를 주고 → 다음 요청에 실어 보내고 → 서버 DB에서 사용자를 확인. 맞다.</div>
+<h2 id="s28">28~29쪽<small>Web caches (proxy server)</small></h2>
+<div class="row"><div class="orig">goal: satisfy client request without involving origin server. object in cache: cache returns object; else cache requests object from origin server, then returns object to client. cache acts as both client and server. why Web caching? reduce response time for client request; reduce traffic on an institution’s access link</div><div class="exp"><b>학교 앞 편의점.</b> 있으면 바로 사고(hit), 없으면 본사에서 가져와 진열해 둔다(miss).</div></div>
+<div class="note"><b>필기</b> CPU 캐시–RAM–디스크와 같은 원리라고 비교했다. 원본은 멀고 느리고, 복사본은 가깝고 빠르다. 좋은 비유고 맞다.</div>
+<h2 id="s30">30쪽<small>Caching example ① 문제 상황</small></h2>
+<div class="row"><div class="orig">avg object size: 100K bits, avg request rate 15/sec, avg data rate to browsers: 1.50 Mbps, RTT from institutional router to any origin server: 2 sec, access link rate: 1.54 Mbps. LAN utilization: 15%, access link utilization = 97%, total delay = Internet delay + access delay + LAN delay = 2 sec + minutes + usecs</div><div class="exp">사용률 97% → Ch.1 39쪽 그래프의 오른쪽 끝. 대기가 분 단위로 폭발한다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> LAN 사용률 <b>15%는 틀린 값</b>이다. 1 Gbps LAN이면 1.5M/1G = <b>0.15%</b>. 필기는 LAN을 100 Mbps로 고쳐 <b>1.5%</b>로 적었는데, 그것도 계산이 맞다. 어느 쪽이든 LAN은 한가하고 결론은 같다.</div>
+<h2 id="s31">31~33쪽<small>Caching example ② 두 가지 해결책</small></h2>
+<div class="row"><div class="orig">fatter access link: 154 Mbps → utilization 0.97%, 2 sec + usecs. Cost: increased access link speed (not cheap!). install local cache: suppose cache hit rate is 0.4. 60% of requests use access link: 0.6*1.50 Mbps = .9 Mbps, utilization = 0.9/1.54 = .58. total delay = 0.6 * (2.01) + 0.4 * (~msecs) = ~ 1.2 secs. less than with 154 Mbps link (and cheaper too!)</div><div class="exp">회선을 늘리느냐, 캐시를 두느냐.</div></div>
+<div class="tw"><table><tr><th></th><th>회선 100배</th><th>캐시 (hit 40%)</th></tr><tr><td>사용률</td><td>0.97%</td><td>58%</td></tr><tr><td>평균 지연</td><td>약 2초</td><td><b>약 1.2초</b></td></tr><tr><td>비용</td><td>비쌈</td><td>쌈</td></tr></table></div>
+<div class="key"><b>핵심</b> 캐시가 이기는 이유는 <b>40%는 인터넷 왕복 2초 자체를 안 하기</b> 때문이다. 회선을 아무리 늘려도 2초는 그대로다. 2026 중간 1번 (d)의 답이 이 문장이다.</div>
+<div class="note"><b>필기</b> 40%는 LAN 속도로, 60%는 LAN + 인터넷 RTT + access link. 이 가중 평균이 기출의 풀이 그대로다.</div>
+<h2 id="s34">34쪽<small>Conditional GET</small></h2>
+<div class="row"><div class="orig">Goal: don’t send object if cache has up-to-date cached version. If-modified-since: &lt;date&gt; → HTTP/1.0 304 Not Modified (object not modified) / HTTP/1.0 200 OK &lt;data&gt; (object modified)</div><div class="exp">"이 날짜 뒤로 바뀌었어?" 안 바뀌었으면 <b>304</b>라는 짧은 답만 온다. 내용은 안 보내니 회선을 아낀다.</div></div>
+<h2 id="s36">35~38쪽<small>DNS: domain name system</small></h2>
+<div class="row"><div class="orig">IP address (32 bit) - used for addressing datagrams. “name”, e.g., www.yahoo.com - used by humans. distributed database implemented in hierarchy of many name servers. DNS services: hostname to IP address translation, host aliasing, mail server aliasing, load distribution. why not centralize DNS? single point of failure, traffic volume, distant centralized database, maintenance: doesn’t scale!</div><div class="exp"><b>인터넷 전화번호부.</b> 이름을 넣으면 IP를 준다. 한 곳에 몰면 그곳이 죽을 때 인터넷 전체가 멈추니 나눠 놓았다.</div></div>
+<div class="note"><b>필기</b> DNS 아래에 <span class="hand">UDP (속도)</span>. 맞다. 질문 하나 답 하나라 연결 설정이 아깝다.</div>
+<h2 id="s39">39~41쪽<small>Root, TLD, authoritative, local</small></h2>
+<div class="row"><div class="orig">root name servers: 13 worldwide. top-level domain (TLD) servers: responsible for com, org, net, edu … and all top-level country domains. authoritative DNS servers: organization’s own DNS server(s). Local DNS name server: does not strictly belong to hierarchy; each ISP has one; when host makes DNS query, query is sent to its local DNS server; has local cache of recent name-to-address translation pairs</div><div class="exp">층마다 아는 범위가 다르다.</div></div>
+<div class="tw"><table><tr><th>서버</th><th>아는 것</th></tr><tr><td>Root</td><td>.com 담당이 누구인지</td></tr><tr><td>TLD</td><td>naver.com 담당이 누구인지</td></tr><tr><td>Authoritative</td><td>www.naver.com의 <b>실제 IP</b></td></tr><tr><td>Local</td><td>내 대신 물어봐 주는 심부름꾼, 최근 답을 기억</td></tr></table></div>
+<h2 id="s42">42~43쪽<small>DNS name resolution</small></h2>
+<div class="row"><div class="orig">iterated query: contacted server replies with name of server to contact. “I don’t know this name, but ask this server”. recursive query: puts burden of name resolution on contacted name server, heavy load at upper levels of hierarchy?</div><div class="exp">묻는 방법 두 가지.</div></div>
+<div class="tw"><table><tr><th></th><th>Iterated</th><th>Recursive</th></tr><tr><td>방식</td><td>"난 몰라, <b>저기</b> 물어봐"</td><td>"기다려, <b>내가</b> 알아다 줄게"</td></tr><tr><td>누가 고생</td><td>local DNS</td><td>물어본 윗 서버들</td></tr><tr><td>문제</td><td></td><td>꼭대기(root)에 부하가 몰림</td></tr></table></div>
+<div class="note"><b>필기</b> ① iterated ② recursive로 번호를 매기고, local이 하나씩 물어보는 과정을 적었다. 맞다. 실제로는 내 PC → local은 recursive, local → 바깥은 iterated가 보통이다.</div>
+<h2 id="s45">44~46쪽<small>Pure P2P architecture, file distribution</small></h2>
+<div class="row"><div class="orig">no always-on server; arbitrary end systems directly communicate. file distribution (BitTorrent), Streaming (KanKan), VoIP (Skype). Question: how much time to distribute file (size F) from one server to N peers? u<sub>s</sub>: server upload capacity, d<sub>i</sub>: peer i download capacity, u<sub>i</sub>: peer i upload capacity</div><div class="exp">파일 F를 N명 모두에게 주는 데 걸리는 <b>최소 시간</b>을 비교한다.</div></div>
+<h2 id="s47">47쪽<small>File distribution time: client-server</small></h2>
+<div class="row"><div class="orig">server transmission: must sequentially send (upload) N file copies: NF/u<sub>s</sub>. client: each client must download file copy: F/d<sub>min</sub>. D<sub>c-s</sub> ≥ max{NF/u<sub>s</sub>, F/d<sub>min</sub>}. increases linearly in N</div><div class="exp">서버가 N부를 <b>혼자</b> 다 올려야 한다. 그리고 제일 느린 사람이 다 받아야 끝난다.</div></div>
+<div class="eqb">D<sub>c−s</sub> ≥ max { <span class="f"><i>NF</i><i>u<sub>s</sub></i></span>, <span class="f"><i>F</i><i>d<sub>min</sub></i></span> }</div>
+<div class="note"><b>필기</b> max를 쓰는 이유는 <span class="hand">서버 업로드, 고객 다운이 동시에 일어남</span>. 정확하다: 동시에 진행되니 더하지 않고 <b>더 오래 걸리는 쪽</b>이 전체 시간이다.</div>
+<h2 id="s48">48쪽<small>File distribution time: P2P</small></h2>
+<div class="row"><div class="orig">server transmission: must upload at least one copy: F/u<sub>s</sub>. client: F/d<sub>min</sub>. clients: as aggregate must download NF bits; max upload rate is u<sub>s</sub> + Σu<sub>i</sub>. D<sub>P2P</sub> ≥ max{F/u<sub>s</sub>, F/d<sub>min</sub>, NF/(u<sub>s</sub> + Σu<sub>i</sub>)}</div><div class="exp">셋 중 가장 오래 걸리는 것이 전체 시간.</div></div>
+<div class="eqb">D<sub>P2P</sub> ≥ max { <span class="f"><i>F</i><i>u<sub>s</sub></i></span>, <span class="f"><i>F</i><i>d<sub>min</sub></i></span>, <span class="f"><i>NF</i><i>u<sub>s</sub>+Σu<sub>i</sub></i></span> }</div>
+<div class="fig"><b>쉽게 말하면</b> 분자 NF도 N에 비례하지만 <b>분모 Σu<sub>i</sub>도 같이 커진다.</b> 숙제를 한 명이 전부 복사해 주느냐, 받은 사람이 또 복사해 주느냐의 차이다.</div>
+<h2 id="s49">49쪽<small>Client-server vs. P2P: example</small></h2>
+<div class="row"><div class="orig">client upload rate = u, F/u = 1 hour, u<sub>s</sub> = 10u, d<sub>min</sub> ≥ u<sub>s</sub></div><div class="exp">숫자를 넣은 그래프.</div></div>
+<figure><svg viewBox="0 0 420 192" style="max-width:420px" role="img"><line x1="46" y1="170" x2="390" y2="170" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray=""/><line x1="46" y1="170" x2="46" y2="15" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray=""/><text x="395" y="175" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">N</text><text x="60" y="14" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">시간(h)</text><polyline points="46.0,170.0 51.5,167.6 57.0,165.2 62.5,162.7 68.0,160.3 73.5,157.9 79.0,155.5 84.5,153.1 90.0,150.6 95.5,148.2 101.0,145.8 106.5,143.4 112.0,141.0 117.5,138.5 123.0,136.1 128.5,133.7 134.0,131.3 139.5,128.9 145.0,126.4 150.5,124.0 156.0,121.6 161.5,119.2 167.0,116.8 172.5,114.3 178.0,111.9 183.5,109.5 189.0,107.1 194.5,104.7 200.0,102.2 205.5,99.8 211.0,97.4 216.5,95.0 222.0,92.6 227.5,90.1 233.0,87.7 238.5,85.3 244.0,82.9 249.5,80.5 255.0,78.0 260.5,75.6 266.0,73.2 271.5,70.8 277.0,68.4 282.5,65.9 288.0,63.5 293.5,61.1 299.0,58.7 304.5,56.3 310.0,53.8 315.5,51.4 321.0,49.0 326.5,46.6 332.0,44.2 337.5,41.7 343.0,39.3 348.5,36.9 354.0,34.5 359.5,32.1 365.0,29.6 370.5,27.2 376.0,24.8" fill="none" stroke="#c0392b" stroke-width="2.6"/><polyline points="46.0,170.0 51.5,167.7 57.0,165.6 62.5,163.8 68.0,162.1 73.5,160.5 79.0,159.1 84.5,157.8 90.0,156.6 95.5,155.4 101.0,154.4 106.5,153.4 112.0,152.5 117.5,151.7 123.0,150.9 128.5,150.1 134.0,149.4 139.5,148.7 145.0,148.1 150.5,147.5 156.0,147.0 161.5,146.4 167.0,145.9 172.5,145.4 178.0,145.0 183.5,144.5 189.0,144.1 194.5,143.7 200.0,143.3 205.5,143.0 211.0,142.6 216.5,142.3 222.0,141.9 227.5,141.6 233.0,141.3 238.5,141.0 244.0,140.8 249.5,140.5 255.0,140.2 260.5,140.0 266.0,139.8 271.5,139.5 277.0,139.3 282.5,139.1 288.0,138.9 293.5,138.7 299.0,138.5 304.5,138.3 310.0,138.1 315.5,137.9 321.0,137.7 326.5,137.6 332.0,137.4 337.5,137.2 343.0,137.1 348.5,136.9 354.0,136.8 359.5,136.6 365.0,136.5 370.5,136.4 376.0,136.2" fill="none" stroke="#2563b8" stroke-width="2.6"/><text x="300" y="42" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">클라이언트-서버  N/10</text><text x="325" y="120" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">P2P  N/(10+N)</text><line x1="46" y1="126" x2="380" y2="126" stroke="#9aa6b4" stroke-width="1" stroke-dasharray="4 4"/><text x="40" y="130" fill="#1a1a1a" font-size="12" text-anchor="end" font-weight="400">1</text><text x="346" y="186" fill="#1a1a1a" font-size="12" text-anchor="middle" font-weight="400">30</text><line x1="346" y1="167" x2="346" y2="173" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/></svg><figcaption>P2P는 아무리 늘어도 1시간을 넘지 않는다</figcaption></figure>
+<div class="note"><b>필기</b> 두 곡선에 NF/u<sub>s</sub> = 0.1N, NF/(u<sub>s</sub>+Nu) = N/(10+N)을 직접 적었다. 맞다.</div>
+<h2 id="s51">50~53쪽<small>Video Streaming: context, video</small></h2>
+<div class="row"><div class="orig">video traffic: major consumer of Internet bandwidth. challenge: scale / heterogeneity. solution: distributed, application-level infrastructure. coding: use redundancy within and between images: spatial (within image), temporal (from one image to next). CBR: constant bit rate, VBR: variable bit rate. MPEG 1 1.5 Mbps, MPEG2 3-6 Mbps</div><div class="exp"><b>공간 압축</b>: 한 장면에서 같은 색이 이어지면 "보라색 × 100개"로. <b>시간 압축</b>: 앞 장면과 달라진 부분만.</div></div>
+<h2 id="s54">54~57쪽<small>Streaming stored video, playout buffering</small></h2>
+<div class="row"><div class="orig">server-to-client bandwidth will vary over time. packet loss and delay due to congestion will delay playout, or result in poor video quality. continuous playout constraint: once client playout begins, playback must match original timing … but network delays are variable (jitter), so will need client-side buffer. client-side buffering and playout delay: compensate for network-added delay, delay jitter</div><div class="exp">패킷이 들쭉날쭉 도착하니(<b>jitter</b>) 조금 모아 두고 틀기 시작한다. 유튜브에서 처음에 잠깐 도는 원이 그 시간이다.</div></div>
+<div class="note"><b>필기</b> 버퍼에 미리 쌓아 네트워크 지연을 흡수, 버퍼가 비면 멈춘다. 맞다.</div>
+<h2 id="s58">58~59쪽<small>DASH</small></h2>
+<div class="row"><div class="orig">DASH: Dynamic, Adaptive Streaming over HTTP. server: divides video file into multiple chunks; each chunk stored, encoded at different rates; manifest file: provides URLs for different chunks. client: periodically measures server-to-client bandwidth; consulting manifest, requests one chunk at a time. “intelligence” at client: when to request chunk, what encoding rate to request, where to request chunk</div><div class="exp">영상을 몇 초짜리 조각으로 자르고, 조각마다 여러 화질을 만들어 둔다. <b>고르는 건 클라이언트다.</b></div></div>
+<div class="sol"><div class="solh">2019 중간 3번 답안</div><b>서버</b>: 영상을 청크로 나누고, 각 청크를 여러 전송률로 인코딩해 저장하고, URL 목록인 manifest 파일을 제공한다.<br><b>클라이언트</b>: 대역폭을 주기적으로 재고, manifest를 보고 다음 청크를 <b>언제(버퍼가 비거나 넘치지 않게), 어떤 화질로(지금 대역폭이 감당하는 최대), 어디서(가깝고 여유 있는 서버)</b> 받을지 스스로 정한다.</div>
+<div class="note"><b>필기</b> <span class="hand">네트워크 상황에 따라 화질 자동 적응</span>. 맞다. 유튜브 "자동" 화질이다.</div>
+<h2 id="s60">60~62쪽<small>Content distribution networks</small></h2>
+<div class="row"><div class="orig">option 1: single, large “mega-server”: single point of failure, point of network congestion, long path to distant clients, multiple copies of video sent over outgoing link … doesn’t scale. option 2: store/serve multiple copies of videos at multiple geographically distributed sites (CDN). enter deep: push CDN servers deep into many access networks, close to users (Akamai, 1700 locations). bring home: smaller number (10’s) of larger clusters in POPs near (but not within) access networks (Limelight)</div><div class="exp">복사본을 전국에 깔아 둔다. <b>enter deep</b> = 동네마다 작은 가게(빠르지만 관리가 힘듦), <b>bring home</b> = 도시마다 큰 창고 몇 개(관리가 쉽지만 조금 멂).</div></div>
+<h2 id="s63">63~65쪽<small>OTT, CDN content access, Netflix</small></h2>
+<div class="row"><div class="orig">“over the top”: Internet host-host communication as a service. from which CDN node to retrieve content? what content to place in which CDN node? CDN content access: 1. Bob gets URL for video from netcinema.com web page 2. resolve via Bob’s local DNS 3. netcinema’s DNS returns URL http://KingCDN.com/… 4&5. Resolve via KingCDN’s authoritative DNS, which returns IP address of KingCDN server with video 6. request video from KINGCDN server, streamed via HTTP. Case study: Netflix: Amazon cloud, CDN servers, manifest file, DASH streaming</div><div class="exp">요점: <b>DNS가 길잡이</b> 노릇을 한다. 영화사 주소를 물었더니 "CDN 회사에 물어봐", 거기 물었더니 <b>가까운 서버의 IP</b>를 준다.</div></div>
+<div class="note"><b>필기</b> manifest file 안에 CDN 주소가 있어 접속한 CDN이 느려지면 다른 CDN으로 이동한다고 적었다. 맞다.</div>
+<h2 id="s67">66~68쪽<small>Socket programming</small></h2>
+<div class="row"><div class="orig">socket: door between application process and end-end-transport protocol. UDP: unreliable datagram. TCP: reliable, byte stream-oriented. Application Example: 1. Client reads a line of characters from its keyboard and sends the data to the server. 2. The server receives the data and converts characters to uppercase. 3. The server sends the modified data to the client. 4. The client displays the line on its screen</div><div class="exp">소문자를 보내면 대문자로 돌려주는 예제.</div></div>
+<h2 id="s69">69~70쪽<small>Socket programming with UDP</small></h2>
+<div class="row"><div class="orig">no “connection” between client & server: no handshaking before sending data; sender explicitly attaches IP destination address and port # to each packet; rcvr extracts sender IP address and port# from received packet. transmitted data may be lost or received out-of-order. serverSocket = socket(AF_INET,SOCK_DGRAM)</div><div class="exp"><b>엽서</b>: 매번 주소를 적어서 보낸다. 서버는 소켓 하나로 모든 손님을 받는다.</div></div>
+<h2 id="s71">71~72쪽<small>Socket programming with TCP</small></h2>
+<div class="row"><div class="orig">client must contact server: server process must first be running, server must have created socket (door) that welcomes client’s contact. when contacted by client, server TCP creates new socket for server process to communicate with that particular client. TCP provides reliable, in-order byte-stream transfer (“pipe”). serverSocket = socket(), connectionSocket = serverSocket.accept()</div><div class="exp"><b>전화</b>: 먼저 연결한다. 서버에는 <b>안내 데스크 소켓</b>(serverSocket) 하나와 <b>손님마다 새로 만드는 상담 소켓</b>(connectionSocket)이 있다.</div></div>
+<div class="exam"><b>시험</b> 2023 중간 3번이 이 차이를 물었다. "TCP는 (출발 IP, 출발 포트, 도착 IP, 도착 포트)마다 소켓이 따로, UDP는 하나." 풀이는 Ch.3 부록에.</div>
+<h2 id="s73">73~74쪽<small>Chapter 2: summary</small></h2>
+<div class="row"><div class="orig">application architectures, service requirements, transport service model, specific protocols, socket programming. important themes: control vs. data msgs, centralized vs. decentralized, stateless vs. stateful, reliable vs. unreliable msg transfer, “complexity at network edge”</div><div class="exp"><b>복잡한 일은 가장자리에서.</b> 인터넷 설계의 큰 원칙이다.</div></div>
+<h2 id="e1">기출 — HTTP 다운로드 시간<small></small></h2>
+<h3>2024 중간 2번</h3>
+<div class="sol"><div class="solh">문제</div>속도 R, 전파 T<sub>p</sub>. HTML L<sub>h</sub> bit + 이미지 N개(각 L<sub>i</sub>). SYN, ACK, Request는 각 L<sub>c</sub> bit. (a) non-persistent, 이미지 N개는 병렬 (b) persistent 1개로 순차 (c) T<sub>p</sub> = 2μs, L<sub>c</sub> = 500, R = 1G일 때 (a) ≤ (b)인 N</div>
+<div class="sol"><div class="solh">(a)</div>HTML: SYN → SYNACK → Request → 파일, 편도 4번: <span class="eq"><span class="f"><i>3L<sub>c</sub>+L<sub>h</sub></i><i>R</i></span>+4T<sub>p</sub></span><br>이미지: N개가 대역폭을 나눠 쓰니 속도가 R/N: <span class="eq"><span class="f"><i>N(3L<sub>c</sub>+L<sub>i</sub>)</i><i>R</i></span>+4T<sub>p</sub></span><br><b><span class="eq">T<sub>NP−MC</sub> = <span class="f"><i>3(N+1)L<sub>c</sub>+L<sub>h</sub>+NL<sub>i</sub></i><i>R</i></span>+8T<sub>p</sub></span></b></div>
+<div class="sol"><div class="solh">(b)</div>연결은 처음 한 번. 이미지마다 Request + 파일: <span class="eq">N(<span class="f"><i>L<sub>c</sub>+L<sub>i</sub></i><i>R</i></span>+2T<sub>p</sub>)</span><br><b><span class="eq">T<sub>P−SC</sub> = <span class="f"><i>(N+3)L<sub>c</sub>+L<sub>h</sub>+NL<sub>i</sub></i><i>R</i></span>+(2N+4)T<sub>p</sub></span></b></div>
+<div class="sol"><div class="solh">(c)</div><span class="eq"><span class="f"><i>2NL<sub>c</sub></i><i>R</i></span>+4T<sub>p</sub> ≤ 2NT<sub>p</sub></span> → <span class="eq">N(T<sub>p</sub>−<span class="f"><i>L<sub>c</sub></i><i>R</i></span>) ≥ 2T<sub>p</sub></span> → 1.5N ≥ 4 → <b>N ≥ 3</b></div>
+<h3>2023 중간 2번</h3>
+<div class="sol"><div class="solh">문제</div>병목 R<sub>b</sub>를 클라이언트 N명이 공유. 각자 HTML + 객체 k개(모두 L)를 받는다. (a) 병렬 연결 n개, non-persistent와 persistent (b) persistent, n = 1, hit ratio h인 캐시(캐시 링크 R<sub>o</sub>)가 유리하려면?</div>
+<div class="sol"><div class="solh">(a)</div>객체는 모두 k+1개. 병목을 지나는 총량은 NL(k+1)로 같다.<br><b><span class="eq">T<sub>NP</sub> = 2⌈<span class="f"><i>k+1</i><i>n</i></span>⌉RTT+<span class="f"><i>NL(k+1)</i><i>R<sub>b</sub></i></span></span></b><br><b><span class="eq">T<sub>P</sub> = RTT+⌈<span class="f"><i>k+1</i><i>n</i></span>⌉RTT+<span class="f"><i>NL(k+1)</i><i>R<sub>b</sub></i></span></span></b></div>
+<div class="sol"><div class="solh">(b)</div>n = 1이면 <span class="eq">T<sub>P</sub> = (k+2)RTT+<span class="f"><i>NL(k+1)</i><i>R<sub>b</sub></i></span></span>. 캐시: <span class="eq">(1−h)T<sub>P</sub>+<span class="f"><i>NL(k+1)</i><i>R<sub>o</sub></i></span> ≤ T<sub>P</sub></span><br>→ <span class="eq"><span class="f"><i>NL(k+1)</i><i>R<sub>o</sub></i></span> ≤ h·T<sub>P</sub></span> → <b><span class="eq">R<sub>o</sub> ≥ <span class="f"><i>NL(k+1)R<sub>b</sub></i><i>h((k+2)RTT·R<sub>b</sub>+NL(k+1))</i></span></span></b></div>
+<div class="exam"><b>모범답안의 가정</b> HTML도 객체 하나로 세어 <span class="eq">⌈(k+1)/n⌉</span>로 계산했다. 실제로는 HTML을 읽어야 나머지를 요청할 수 있으므로 <span class="eq">1+⌈k/n⌉</span>번이 더 정확하다. n = 1이면 둘이 같다. 시험에서는 "HTML 포함 k+1개를 병렬로 받는다고 본다"를 한 줄 적어 두면 안전하다.</div>
+<h3>2019 중간 2번</h3>
+<div class="sol"><div class="solh">문제</div>R = 100 Mbps, L = 1 Mbit, r = 20/s, 링크 지연 <span class="eq">D<sub>l</sub> = <span class="f"><i>L</i><i>R−rL</i></span></span>. 단방향 외부 100 ms, 내부 1 ms. 객체 12개. (a) non-persistent 순차 (b) persistent 3개 병렬 (c) (b) + hit 2/3 캐시</div>
+<div class="sol"><div class="solh">풀이 (공식 답안 없음, 직접 풂)</div><span class="eq">D<sub>l</sub> = <span class="f"><i>1</i><i>80</i></span> = 12.5</span> ms, RTT = 2×101 = 202 ms<br>(a) <span class="eq">12(2×202+12.5) = </span> <b>4998 ms</b><br>(b) 연결마다 4개: <span class="eq">202+4(202+12.5) = </span> <b>1060 ms</b><br>(c) 링크 부하가 1/3로: <span class="eq">D<sub>l</sub> = <span class="f"><i>1</i><i>100−20/3</i></span> = 10.7</span> ms. 객체 하나 평균 = <span class="eq"><span class="f"><i>1</i><i>3</i></span>(202+10.7)+<span class="f"><i>2</i><i>3</i></span>(2) = 72.2</span> ms → 캐시와 연결 2 + 4×72.2 = <b>약 291 ms</b><br>가정: 요청은 하나씩 차례로, 세 연결은 동시에, 캐시와의 RTT는 2 ms.</div>
+<h2 id="e2">기출 — 캐시 (2026 중간 1번)<small>25점</small></h2>
+<div class="sol"><div class="solh">문제</div>R, L, r, <span class="eq">ρ = <span class="f"><i>rL</i><i>R</i></span></span>, 인터넷 지연 T, 평균 대기 <span class="eq">W<sub>q</sub> = <span class="f"><i>L</i><i>R</i></span>·<span class="f"><i>ρ</i><i>1−ρ</i></span></span>, 내부망 지연 0. (a) 캐시로 대기가 1/10이 되는 h (b) 방안 1: 회선 2R (c) 방안 2: 캐시 h (d) h = 1/4, L = 1M, R = 15M, T = 32/225초일 때 방안 2가 유리한 ρ</div>
+<div class="sol"><div class="solh">(a)</div>캐시를 두면 부하가 (1−h)ρ. <span class="eq"><span class="f"><i>1−h</i><i>1−(1−h)ρ</i></span> = <span class="f"><i>1</i><i>10(1−ρ)</i></span></span> → <span class="eq">(1−h)(10−9ρ) = 1</span> → <b><span class="eq">h = <span class="f"><i>9(1−ρ)</i><i>10−9ρ</i></span></span></b> (이상이면 1/10 이하)</div>
+<div class="sol"><div class="solh">(b)(c)</div>전송 + 대기를 합치면 <span class="eq"><span class="f"><i>L</i><i>R</i></span>(1+<span class="f"><i>ρ</i><i>1−ρ</i></span>) = <span class="f"><i>L</i><i>R</i></span>·<span class="f"><i>1</i><i>1−ρ</i></span></span>. 이걸 쓰면 둘 다 한 줄이다.<br>방안 1: <b><span class="eq">T+<span class="f"><i>L</i><i>2R</i></span>·<span class="f"><i>1</i><i>1−ρ/2</i></span></span></b><br>방안 2: <b><span class="eq">(1−h)(T+<span class="f"><i>L</i><i>R</i></span>·<span class="f"><i>1</i><i>1−(1−h)ρ</i></span>)</span></b> (hit는 지연 0)</div>
+<div class="sol"><div class="solh">(d)</div><span class="eq"><span class="f"><i>8</i><i>75</i></span>+<span class="f"><i>1</i><i>20(1−3ρ/4)</i></span> &lt; <span class="f"><i>32</i><i>225</i></span>+<span class="f"><i>1</i><i>30(1−ρ/2)</i></span></span> → ρ = 1/2에서 양쪽이 0.1867로 같다 → <b>0 ≤ ρ &lt; 1/2</b><br><b>이유</b>: 캐시는 요청 1/4의 인터넷 왕복 T를 통째로 없앤다. 회선이 한가할 때는 이 이득이 크다. 붐비면(ρ가 크면) 대기가 지배적이 되고, 부하를 절반으로 줄이는 회선 2배가 3/4로 줄이는 캐시보다 낫다.</div>
+<h2 id="e3x">기출 — HTTP/2와 P2P<small>2022 중간</small></h2>
+<h3>2022 중간 2번 — 프레임 인터리빙</h3>
+<div class="sol"><div class="solh">문제</div>HTML 1프레임, 비디오 1000, 이미지 2개 각 10. HTML → 비디오 → 이미지 순. 각 파일이 끝나는 프레임 시각은?</div>
+<div class="tw"><table><tr><th></th><th>HTML</th><th>비디오</th><th>이미지 1</th><th>이미지 2</th></tr><tr><td>인터리빙 없음</td><td>1</td><td>1001</td><td>1011</td><td>1021</td></tr><tr><td>인터리빙 있음</td><td>1</td><td>1021</td><td><b>30</b></td><td><b>31</b></td></tr></table></div>
+<div class="sol"><div class="solh">계산</div>HTML 뒤로 (비디오, 이미지1, 이미지2)가 한 바퀴씩 돈다. 이미지 1의 10번째: 1 + 3×9 + 2 = 30.<br>없으면 큰 비디오가 앞을 막아(<b>HOL blocking</b>, 앞사람 때문에 뒤가 밀림) 이미지가 1000프레임을 기다린다. 비디오는 20프레임만 늦어질 뿐이다.</div>
+<h3>2022 중간 3번 — 파일 분배 시간</h3>
+<div class="sol"><div class="solh">답안 뼈대</div>47~48쪽의 두 식을 유도 이유와 함께 쓰고, 49쪽 그래프를 그린다. "C-S는 서버 업로드가 병목이라 N에 비례해 는다. P2P는 업로드하는 사람도 같이 늘어 증가가 완만하고 한 값에 가까워진다."</div>
+<h2 id="e4">한 장 요약<small>HTML 1개 + 객체 k개, 전송 시간 별도</small></h2>
+<div class="tw"><table><tr><th>방식</th><th>RTT 수</th></tr><tr><td>non-persistent 순차</td><td>2(k+1)</td></tr><tr><td>non-persistent 병렬 n개</td><td>2 + 2⌈k/n⌉</td></tr><tr><td>persistent 순차</td><td>k + 2</td></tr><tr><td>persistent + pipelining</td><td>3</td></tr><tr><td>평균 지연 (캐시)</td><td>(1−h)·(miss 지연) + h·(hit 지연)</td></tr></table></div>
+<details class="q"><summary>HTTP가 stateless인데 로그인은 어떻게 유지되나?</summary><div>쿠키. 서버가 응답에 번호를 실어 주면 브라우저가 저장했다가 다음 요청마다 붙여 보내고, 서버는 DB에서 그 번호를 찾는다.</div></details>
+<details class="q"><summary>DNS가 TCP 대신 UDP를 쓰는 이유?</summary><div>짧은 질문과 답 하나뿐이라 연결 설정 시간이 아깝고, 답이 없으면 다시 물으면 된다.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 2 강의자료 74쪽(교재 Kurose & Ross 슬라이드를 줄여 옮김). 쪽 번호는 PDF 순서이고, 슬라이드에 인쇄된 번호는 중간부터 어긋난다. 손글씨는 같은 자료의 수강생 필기에서 옮겼고 작은 글씨는 뜻만 적었다. 기출은 2019·2022·2023·2024·2026 중간이며, 2019를 빼고 배포된 답안과 대조해 다시 계산했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 30쪽 LAN 사용률 15% → 0.15% (1 Gbps 기준).</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
