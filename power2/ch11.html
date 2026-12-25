@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전력공학2 Ch.11 — 과도안정도 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>전력공학2 Ch.11 — 과도안정도 · 통합 해설</h1>
+<div class="intro">고장이 나면 발전기는 전기를 못 내보내는데 증기는 계속 들어온다. 그래서 회전자가 <b>빨라진다.</b> 고장을 빨리 없애면 다시 제자리로 돌아오고, 늦으면 영영 튕겨 나간다(탈조). 이 장은 <b>돌아올 수 있는지를 넓이 두 개로 판정</b>하는 법(등면적법)이다. 뒤쪽 FACTS는 계산 없는 암기 부분이다.</div><div class="key"><b>시간이 없으면</b> 7쪽(가속·감속) → 13~14쪽 → 17쪽 → 19쪽(등면적법) → <b>25쪽 예제 11.4, 11.6</b> → 27~28쪽(개선법) → 부록 기출. FACTS는 29쪽 표만 외운다.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 위상각 δ란 · 이 장의 주인공</a><a href="#p2">0-2 회전 운동 = F = ma · 토크로 바뀐 뉴턴 법칙</a><b class="pt">개요 · 안정도란</b><a href="#s1">1쪽 · 표지</a><a href="#s2">2쪽 · 발전소의 제어기</a><a href="#s3">3쪽 · 최대 전송 전력과 탈조</a><a href="#s4">4쪽 · 전력계통 안정도</a><a href="#s5">5쪽 · 안정도의 종류</a><a href="#s6">6쪽 · 참고: 안정도의 분류</a><b class="pt">11.1 동요방정식</b><a href="#s7">7쪽 · 동요방정식 ① 운동방정식</a><a href="#s8">8쪽 · 동요방정식 ② 기준축 바꾸기</a><a href="#s9">9쪽 · 동요방정식 ③ 토크를 전력으로</a><a href="#s10">10쪽 · 관성정수 H</a><a href="#s11">11쪽 · 동요방정식 ④ 전기각으로</a><a href="#s12">12쪽 · 동요방정식 ⑤ 댐핑</a><a href="#s13">13쪽 · 동요방정식 (최종)</a><a href="#s14">14쪽 · 예제 11.1</a><b class="pt">11.2 단순모델과 무한모선</b><a href="#s15">15쪽 · 동기기의 단순 모델</a><a href="#s16">16쪽 · 무한모선에 연결된 발전기</a><a href="#s17">17쪽 · 예제 11.3</a><b class="pt">11.3 등면적법</b><a href="#s18">18쪽 · 기계적 입력이 갑자기 늘면</a><a href="#s19">19쪽 · 등면적법</a><a href="#s20">20쪽 · 등면적법 증명 ①</a><a href="#s21">21쪽 · 등면적법 증명 ②</a><a href="#s22">22쪽 · 고장 발생 시 재폐로 — 곡선 세 개</a><a href="#s23">23쪽 · 안정한 사례</a><a href="#s24">24쪽 · 불안정한 사례</a><a href="#s25">25쪽 · 예제 11.4와 11.6</a><b class="pt">11.4~11.6 수치적분과 개선법</b><a href="#s26">26쪽 · 동요방정식의 수치적분</a><a href="#s27">27쪽 · 개선법 ① 정상상태 안정도</a><a href="#s28">28쪽 · 개선법 ② 과도안정도</a><b class="pt">FACTS</b><a href="#s29">29쪽 · FACTS — 유연송전시스템</a><a href="#s30">30쪽 · TCSC</a><a href="#s31">31쪽 · SSSC</a><a href="#s32">32쪽 · SVC ① 구성</a><a href="#s33">33쪽 · SVC ② TCR</a><a href="#s34">34쪽 · SVC ③ TSC</a><a href="#s35">35쪽 · SVC ④ 조합</a><a href="#s36">36쪽 · STATCOM</a><a href="#s37">37쪽 · UPFC</a><a href="#s38">38쪽 · 과제</a><b class="pt">부록</b><a href="#e0" class=apx>한 장 요약 — 푸는 순서 · 시험 직전에 볼 것</a><a href="#e1" class=apx>기출·모의 중 11장 문제 · 기말고사 복원, 모의고사 1회</a><a href="#e2" class=apx>서술형 답안 · 38쪽 과제 4문제</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 위상각 δ란<small>이 장의 주인공</small></h2>
+<div class="fig"><b>쉽게 말하면</b> 발전기와 계통은 <b>고무줄로 연결된 두 회전목마</b>다. 같은 속도로 돌지만 발전기가 조금 앞서 있고, 그 앞선 각도가 δ다. 앞서 있을수록 고무줄이 세게 당겨져 전력을 많이 보낸다. 그런데 <b>90도를 넘으면 앞서갈수록 당기는 힘이 약해지고</b>, 너무 멀어지면 고무줄이 풀린다.</div>
+<h2 id="p2">0-2 회전 운동 = F = ma<small>토크로 바뀐 뉴턴 법칙</small></h2>
+<div class="tw"><table><tr><th>직선 운동</th><th>회전 운동</th><th>발전기에서</th></tr><tr><td>힘 F</td><td>토크 T</td><td>터빈이 미는 T<sub>m</sub>, 전기가 잡아당기는 T<sub>e</sub></td></tr><tr><td>질량 m</td><td>관성 모멘트 J</td><td>회전자의 무게</td></tr><tr><td>가속도 a</td><td>각가속도 α</td><td>δ의 2차 미분</td></tr></table></div>
+<div class="exam"><b>각도 단위</b> 적분할 때 δ는 <b>라디안</b>이다. 도 → 라디안은 ×π/180. 계산기 모드를 확인한다.</div>
+<h2 id="s1">1쪽<small>표지</small></h2>
+<div class="row"><div class="orig">전력공학 II · Ch.11 Transient Stability (과도안정도)</div><div class="exp">기말 범위의 계산 문제 1순위다.</div></div>
+<h2 id="s2">2쪽<small>발전소의 제어기</small></h2>
+<div class="row"><div class="orig">조속기(governor): 발전기 회전자의 회전속도를 규정대로 유지하기 위해 발전기의 기계적 입력에너지를 조정하는 장치. 여자기(exciter): 계자권선에 여자전류를 공급하는 장치. 자동전압조정기(AVR): 발전기 출력 전압을 일정하게 제어하는 장치</div><div class="exp"><b>조속기 = 증기 밸브 → 속도·주파수 → 유효전력 P.</b> <b>여자기(AVR) = 자석 세기 → 전압 → 무효전력 Q.</b></div></div>
+<div class="note"><b>필기</b> 조속기에 <span class="hand">(P) 속도를 조절</span>, "규정대로"에 <span class="hand">일정하게 (X)</span>, 여자기에 <span class="hand">(Q) = 자계를 형성</span>, AVR에 <span class="hand">발전기의 P,V 조절</span>.</div>
+<div class="only"><b>필기·자료 바로잡기</b> AVR이 조절하는 것은 <b>V와 Q</b>다. P,V 조절이라는 메모는 "단자 전압을 일정하게 해서 PV 모선처럼 만든다"는 뜻으로 읽어야 맞고, <b>P는 조속기 담당</b>이다. "규정대로"를 "일정하게"와 구분한 메모는 중요하다. 12장의 속도 드룹 때문에 부하가 늘면 속도가 조금 떨어지게 정해 두었기 때문이다.</div>
+<div class="exam"><b>시험</b> 과제 서술형 "조속기란?", "여자기란?"</div>
+<h2 id="s3">3쪽<small>최대 전송 전력과 탈조</small></h2>
+<div class="row"><div class="orig">송전 선로의 임피던스, 송수전 양단에 설치된 기기의 임피던스 등에 의해 최대 전송 전력(극한 전력)이 제한됨 → 정태 안정 극한 전력. 탈조(step out): 송전 선로에서 안전하게 송전할 수 있는 최대 전력 이상의 전력을 보내거나, 고장 혹은 급격한 부하 변동이 있을 경우에 발전기의 동기가 깨지는 현상</div><div class="exp"><span class="eq">P = <span class="f"><i>E<sub>f</sub>E<sub>r</sub></i><i>X</i></span>sinθ</span> 이니 90도에서 최대 <span class="eq"><span class="f"><i>E<sub>f</sub>E<sub>r</sub></i><i>X</i></span></span>. 그 이상은 어떻게 해도 못 보낸다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">탈조가 위험한 이유? ⇒ 대형 회전체에서 동기가 깨지면 공진 발생… 대형 사고</span>, <span class="hand">기계적 ≠ 전기적 ⇒ 헛도는 것처럼</span>. 맞다.</div>
+<h2 id="s4">4쪽<small>전력계통 안정도</small></h2>
+<div class="row"><div class="orig">계통이 정상상태 운전점에서 운전되다가 동요가 발생하여도 동기를 상실하지 않고 다른 정상상태 운전점으로 회복하는 능력을 의미. 동요(외란): 부하 변동, 발전기 탈락, 선로 고장 등</div><div class="exp">골짜기의 공이다. 툭 쳤을 때 <b>원래 자리든 옆 골짜기든 어딘가에 다시 앉으면</b> 안정. 굴러떨어지면 불안정.</div></div>
+<h2 id="s5">5쪽<small>안정도의 종류</small></h2>
+<div class="row"><div class="orig">정태 안정도(steady-state): 정상 운전 상태에서 부하를 조금씩 증가했을 경우 안정 운전을 지속할 수 있는지를 판단. 과도 안정도(transient): 부하가 급변하는 경우나 사고발생 시 탈조하지 않고 운전할 수 있는지를 판단. 동태 안정도(dynamic): AVR(자동전압조정기)이나 조속기 등의 제어효과까지 고려한 안정도. 최근에 고속 기기를 사용하여 그 영향을 고려할 필요가 있음</div><div class="exp"><b>정태 = 천천히, 과도 = 갑자기, 동태 = 제어기까지 포함.</b></div></div>
+<div class="note"><b>필기</b> 정태에 <span class="hand">느린 변화</span>, 정태·과도에 <span class="hand">조속기, 여자기 고려 X</span>, 과도 그림에 <span class="hand">30~40%</span>. 실제로는 사고에 대비해 극한 전력보다 훨씬 낮게 운전한다는 뜻이다. 맞다.</div>
+<h2 id="s6">6쪽<small>참고: 안정도의 분류</small></h2>
+<div class="row"><div class="orig">전력계통 안정도 → 위상각 안정도(동기 유지능력, 동기기 토크 균형) / 주파수 안정도(주파수 유지능력, 유효전력 균형) / 전압 안정도(전압 유지능력, 무효전력 균형). 외란의 크기(미소/대규모), 관심기간(단기/장기)으로 세분</div><div class="exp">이 장은 <b>위상각 안정도, 대규모 외란, 단기</b>다. 주파수는 12장.</div></div>
+<div class="note"><b>필기</b> 전압 안정도에 P–V 곡선과 <span class="hand">전압이 확 떨어지는 곳!</span>(코 끝 = 전압 붕괴점). 맞다.</div>
+<h2 id="s7">7쪽<small>동요방정식 ① 운동방정식</small></h2>
+<div class="row"><div class="orig">회전자의 운동 방정식 Jα<sub>m</sub>(t) = T<sub>m</sub>(t) − T<sub>e</sub>(t) = T<sub>a</sub>(t). 정상상태: T<sub>m</sub> = T<sub>e</sub> → T<sub>a</sub> = 0 → ω 일정 → f 일정. 가/감속: T<sub>m</sub> > T<sub>e</sub> → T<sub>a</sub> > 0 → ω 증가 → f 증가. T<sub>m</sub> &lt; T<sub>e</sub> → T<sub>a</sub> &lt; 0 → ω 감소 → f 감소</div><div class="exp">미는 힘이 크면 빨라지고, 잡아당기는 힘이 크면 느려진다.</div></div>
+<div class="key"><b>이 장 전체의 한 줄</b> <b>고장 → 전기를 못 내보냄(P<sub>e</sub>↓) → P<sub>m</sub> > P<sub>e</sub> → 가속. 고장 제거 → P<sub>e</sub>↑ → 감속.</b></div>
+<div class="note"><b>필기</b> <span class="hand">F = ma, T = J·α</span>, <span class="hand">반드시 이해하고 넘어갈 것</span>.</div>
+<h2 id="s8">8쪽<small>동요방정식 ② 기준축 바꾸기</small></h2>
+<div class="row"><div class="orig">회전자 위상각은 고정축 대신에 동기속도로 회전하는 회전축에 대한 회전자 각 위치를 측정하는 것이 편리. θ<sub>m</sub>(t) = ω<sub>msyn</sub>t + δ<sub>m</sub>(t)</div><div class="exp">땅에서 보면 각도가 계속 커지기만 한다. <b>같은 속도로 도는 회전목마 위에서</b> 보면 δ만 남고, 정상상태면 멈춰 보인다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(회전목마를 같이 탄 느낌)</span>, <span class="hand">정상상태 → 일정 (DC처럼)</span>. 맞다. dq 좌표계와 같은 발상이다.</div>
+<h2 id="s9">9쪽<small>동요방정식 ③ 토크를 전력으로</small></h2>
+<div class="row"><div class="orig">J d²δ<sub>m</sub>/dt² = T<sub>m</sub> − T<sub>e</sub> = T<sub>a</sub>. ω<sub>m</sub>(t)를 곱하고 발전기의 3상 VA 정격치 S<sub>rated</sub>로 나눔 → (Jω<sub>m</sub>/S<sub>rated</sub>) d²δ<sub>m</sub>/dt² = p<sub>mp.u.</sub> − p<sub>ep.u.</sub> = p<sub>ap.u.</sub></div><div class="exp">전력 = 토크 × 각속도. 전력은 p.u.로 쓰기 좋으니 바꾼다. ω<sub>msyn</sub>t는 두 번 미분하면 0이라 θ의 2차 미분이 δ의 2차 미분과 같다.</div></div>
+<h2 id="s10">10쪽<small>관성정수 H</small></h2>
+<div class="row"><div class="orig">정규화된 관성정수 H = (동기속도에서 저장된 운동에너지)/(발전기 VA 정격) = ½Jω<sub>msyn</sub>²/S<sub>rated</sub> [J/VA 또는 p.u.-s]. J는 값의 범위가 상당히 넓지만 H는 보통 1~10 p.u.-s 사이에 존재. 2H(ω<sub>m</sub>(t)/ω<sub>msyn</sub>²) d²δ<sub>m</sub>/dt² = p<sub>mp.u.</sub> − p<sub>ep.u.</sub></div><div class="exp">H의 단위는 <b>초</b>다. "증기를 끊고 <b>저장된 회전에너지만으로 정격 출력을 몇 초</b> 낼 수 있나." H = 3이면 3초.</div></div>
+<div class="note"><b>필기</b> 별 세 개와 <span class="hand">(정의!)</span>, <span class="hand">그 출력으로 얼마의 에너지를 낼 수 있나?</span>, <span class="hand">H가 크다: 오랜 시간 버팀: 관성 大 ⇒ "강한 계통!" 회전속도 잘 안 바뀜</span>. 맞다.</div>
+<h2 id="s11">11쪽<small>동요방정식 ④ 전기각으로</small></h2>
+<div class="row"><div class="orig">ω<sub>p.u.</sub>(t) = ω<sub>m</sub>(t)/ω<sub>msyn</sub>. P극 동기 발전기의 전력(전기적) 위상각 δ = (P/2)δ<sub>m</sub>, 전기적 동기 각속도 ω<sub>syn</sub> = (P/2)ω<sub>msyn</sub>. 대입하면 (2H/ω<sub>syn</sub>)ω<sub>p.u.</sub>(t) d²δ/dt² = p<sub>mp.u.</sub> − p<sub>ep.u.</sub> = p<sub>ap.u.</sub></div><div class="exp">분자·분모에 똑같이 P/2가 곱해져서 모양이 안 변한다. 60Hz면 ω<sub>syn</sub> = 377 rad/s.</div></div>
+<h2 id="s12">12쪽<small>동요방정식 ⑤ 댐핑</small></h2>
+<div class="row"><div class="orig">발전기가 동기속도를 벗어날 때, 속도 편차에 비례하는 댐핑 토크 항을 추가. D는 일반적으로 0과 2 사이의 값. (2H/ω<sub>syn</sub>)ω<sub>p.u.</sub> d²δ/dt² = p<sub>m</sub> − p<sub>e</sub> − (D/ω<sub>syn</sub>)(dδ/dt). 두 개의 1차 미분방정식: dδ/dt = ω(t) − ω<sub>syn</sub>, (2H/ω<sub>syn</sub>)ω<sub>p.u.</sub> dω/dt = p<sub>m</sub> − p<sub>e</sub> − (D/ω<sub>syn</sub>)dδ/dt</div><div class="exp">흔들릴수록 브레이크가 걸리는 항. 이게 있어야 진동이 잦아든다. 손계산 문제는 거의 D = 0으로 준다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">damper winding 영향</span>, dδ/dt에 <span class="hand">Δω</span>. 맞다.</div>
+<h2 id="s13">13쪽<small>동요방정식 (최종)</small></h2>
+<div class="row"><div class="orig">과도 순간에도 회전자 속도는 동기속도를 크게 벗어나지 않음. 따라서 간략화를 위해 ω<sub>p.u.</sub>(t)를 1.0으로 근사할 수 있음. 블록선도: ΔP<sub>m</sub> − ΔP<sub>L</sub> → 1/(Ms+D) → Δω<sub>r</sub></div><div class="exp">시험에서는 이 꼴로 쓴다.</div></div>
+<div class="eqb"><span class="f"><i>2H</i><i>ω<sub>syn</sub></i></span>·<span class="f"><i>d<sup>2</sup>δ</i><i>dt<sup>2</sup></i></span> = p<sub>m</sub> − p<sub>e</sub></div>
+<div class="sol"><div class="solh">p<sub>e</sub> = 0일 때 (3상 단락이 발전기 앞에서)</div>p<sub>m</sub>이 상수라 두 번 적분하면 끝이다. 처음 속도 편차는 0.<br><div class="eqb">δ(t) = δ<sub>0</sub> + <span class="f"><i>ω<sub>syn</sub> p<sub>m</sub></i><i>4H</i></span>t<sup>2</sup></div>자유낙하의 ½gt²과 같은 모양이다.</div>
+<div class="note"><b>필기</b> 식에 큰 동그라미, <span class="hand">이건 알고 있어야…</span>.</div>
+<h2 id="s14">14쪽<small>예제 11.1</small></h2>
+<div class="row"><div class="orig">3상, 60Hz, 500MVA, 15kV, 32극 수력발전기, H = 2.0 p.u.-s, D = 0. (a) ω<sub>syn</sub>과 ω<sub>msyn</sub> (b) 동요방정식 (c) 초기 p<sub>m</sub> = p<sub>e</sub> = 1.0, δ = 10°이고 발전기 단자에서 3상 지락고장이 발생하여 p<sub>e</sub> = 0이 된다. 3주기 후의 전력위상각</div><div class="exp">단자가 단락되면 단자 전압이 0이라 전력을 한 톨도 못 보낸다.</div></div>
+<div class="sol"><div class="solh">풀이</div>(a) <span class="eq">ω<sub>syn</sub> = 2π60 = 377</span> rad/s, <span class="eq">ω<sub>msyn</sub> = <span class="f"><i>2</i><i>32</i></span>×377 = 23.56</span> rad/s<br>(b) <span class="eq"><span class="f"><i>4</i><i>2π60</i></span>ω<sub>p.u.</sub><span class="f"><i>d<sup>2</sup>δ</i><i>dt<sup>2</sup></i></span> = p<sub>m</sub> − p<sub>e</sub></span><br>(c) <span class="eq">t = <span class="f"><i>3</i><i>60</i></span> = 0.05</span>초, <span class="eq">δ = <span class="f"><i>377</i><i>8</i></span>(0.05)<sup>2</sup> + 0.1745 = 0.2923</span> rad = <b>16.75°</b></div>
+<div class="note"><b>필기</b> <span class="hand">안정, 불안정 판단하는 문제 나올 거야</span>, <span class="hand">3주기 후 전력 물어볼 수 있을라나? (P = V₁V₂/X sinθ에 16.75°)</span>, <span class="hand">지락사고: V₁ = 0</span>.</div>
+<h2 id="s15">15쪽<small>동기기의 단순 모델</small></h2>
+<div class="row"><div class="orig">가정: 발전기는 평형 3상 정상상태에서 운전, 여자는 일정, 기계손·포화·돌극성은 무시. 직축 과도 리액턴스 X′<sub>d</sub> 배후의 내부 전압 E′으로 표현</div><div class="exp">7장에서는 X″(차과도)였는데 여기선 <b>X′(과도)</b>다. 흔들림은 몇 주기가 아니라 1초쯤 가는 일이라서 그 시간대의 값을 쓴다.</div></div>
+<h2 id="s16">16쪽<small>무한모선에 연결된 발전기</small></h2>
+<div class="row"><div class="orig">단순화를 위해 계통을 리액턴스에 연결된 "무한 모선"으로 모델링. 무한 모선(infinite bus): 전압 크기, 위상, 주파수가 일정한 이상적인 전압원. 일반적으로 무한 모선의 위상을 0으로 설정 → 발전기 전력 위상각 = 상차각. 무한 모선으로 전달되는 유효전력 p<sub>e</sub> = (E′V<sub>bus</sub>/X<sub>eq</sub>)sinδ. 과도 상태에서 E′와 V<sub>bus</sub>는 상수 → p<sub>e</sub>는 δ의 사인 함수임</div><div class="exp">바다에 강물이 흘러드는 셈이다. 발전기 하나가 뭘 해도 바다 수위는 안 변한다.</div></div>
+<div class="eqb">p<sub>e</sub> = <span class="f"><i>E′V<sub>bus</sub></i><i>X<sub>eq</sub></i></span>sinδ,  X<sub>eq</sub> = X′<sub>d</sub> + X</div>
+<div class="note"><b>필기</b> 무한 모선에 <span class="hand">'이상 전원' 느낌</span>, <span class="hand">(송전계통에서는 저항 무시!)</span>. 맞다.</div>
+<h2 id="s17">17쪽<small>예제 11.3</small></h2>
+<div class="row"><div class="orig">60Hz 동기발전기(X′<sub>d</sub> = 0.30)가 변압기(X<sub>TR</sub> = 0.10)와 병렬 송전선로(X<sub>12</sub> = 0.20, X<sub>13</sub> = 0.10, X<sub>23</sub> = 0.20)를 통해 무한 모선(1.0)에 연결. 무한 모선이 지상역률 0.95로 1.0 p.u.의 유효전력을 공급받는다. (a) 발전기의 내부 전압 (b) δ에 대한 전기적 출력 방정식</div><div class="exp">선로는 1–2 직결과 1–3–2 우회로의 병렬이다.</div></div>
+<div class="sol"><div class="solh">풀이</div>(a) <span class="eq">X<sub>eq</sub> = 0.30+0.10+0.20 ∥ (0.10+0.20) = 0.520</span><br><span class="eq">I = <span class="f"><i>1.0</i><i>1.0×0.95</i></span>∠−cos<sup>−1</sup>0.95 = 1.0526∠−18.195°</span><br><span class="eq">E′ = 1.0 + j0.520(1.0526∠−18.195°) = 1.1709+j0.5200 = 1.2812∠23.95°</span><br>(b) <span class="eq">p<sub>e</sub> = <span class="f"><i>1.2812×1.0</i><i>0.520</i></span>sinδ = 2.4638 sinδ</span> p.u.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 교재 11.3(b)에는 <b>2.4628</b> sinδ로 찍혀 있는데 1.2812 ÷ 0.520 = <b>2.4638</b>이다. 뒤의 예제 11.4와 11.6도 2.4638을 쓴다.</div>
+<div class="note"><b>필기</b> <span class="hand">(풀어보세요)</span></div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 2번(10점)</b>. 임피던스만 조금 바뀌어 나왔다고 한다.</div>
+<h2 id="s18">18쪽<small>기계적 입력이 갑자기 늘면</small></h2>
+<div class="row"><div class="orig">초기 정상상태(p<sub>e</sub> = p<sub>m</sub> = p<sub>m0</sub>, δ = δ₀)에서 p<sub>m</sub>이 p<sub>m1</sub>으로 변동. 관성 때문에 δ는 순간적으로 변할 수 없음 → p<sub>m</sub> > p<sub>e</sub> → 회전자 가속 → δ 증가 → δ = δ₁이 되면 p<sub>e</sub> = p<sub>m1</sub>이 되어 d²δ/dt² = 0이나 dδ/dt > 0이어 δ는 계속 증가 → δ > δ₁이면 p<sub>m</sub> &lt; p<sub>e</sub> → 회전자 감속 → δ는 최대치 δ₂에 도달했다가 감소 → δ₁을 중심으로 진동. 실제 시스템에서는 댐핑으로 인해 δ₁으로 수렴. 만약 δ가 δ₃를 지나가면 p<sub>m</sub> > p<sub>e</sub>이므로 다시 가속 → 불안정</div><div class="exp"><b>그네</b>와 같다. 균형점 δ₁에서 힘은 0이지만 속도가 있으니 지나친다. 반대편 끝 δ₂에서 멈췄다 돌아온다.</div></div>
+<figure><svg viewBox="0 0 440 215" style="max-width:440px" role="img"><polygon points="81.1,108.8 81.9,108.8 82.8,108.8 83.7,108.8 84.5,108.8 85.4,108.8 86.2,108.8 87.1,108.8 87.9,108.8 88.8,108.8 89.7,108.8 90.5,108.8 91.4,108.8 92.2,108.8 93.1,108.8 93.9,108.8 94.8,108.8 95.7,108.8 96.5,108.8 97.4,108.8 98.2,108.8 99.1,108.8 100.0,108.8 100.8,108.8 101.7,108.8 102.5,108.8 103.4,108.8 104.2,108.8 105.1,108.8 106.0,108.8 106.8,108.8 107.7,108.8 108.5,108.8 109.4,108.8 110.2,108.8 111.1,108.8 112.0,108.8 112.8,108.8 113.7,108.8 114.5,108.8 115.4,108.8 115.4,108.8 114.5,109.7 113.7,110.7 112.8,111.6 112.0,112.5 111.1,113.5 110.2,114.4 109.4,115.4 108.5,116.4 107.7,117.3 106.8,118.3 106.0,119.3 105.1,120.3 104.2,121.2 103.4,122.2 102.5,123.2 101.7,124.2 100.8,125.2 100.0,126.2 99.1,127.3 98.2,128.3 97.4,129.3 96.5,130.3 95.7,131.4 94.8,132.4 93.9,133.4 93.1,134.5 92.2,135.5 91.4,136.6 90.5,137.6 89.7,138.7 88.8,139.7 87.9,140.8 87.1,141.9 86.2,142.9 85.4,144.0 84.5,145.1 83.7,146.1 82.8,147.2 81.9,148.3 81.1,149.4" fill="#c0392b" fill-opacity=".28"/><polygon points="115.4,108.8 116.3,107.8 117.3,106.8 118.2,105.8 119.1,104.8 120.1,103.9 121.0,102.9 121.9,101.9 122.9,101.0 123.8,100.0 124.7,99.1 125.7,98.2 126.6,97.2 127.5,96.3 128.5,95.4 129.4,94.5 130.3,93.6 131.2,92.7 132.2,91.8 133.1,91.0 134.0,90.1 135.0,89.2 135.9,88.4 136.8,87.6 137.8,86.7 138.7,85.9 139.6,85.1 140.6,84.3 141.5,83.5 142.4,82.7 143.4,81.9 144.3,81.1 145.2,80.4 146.2,79.6 147.1,78.9 148.0,78.1 149.0,77.4 149.9,76.7 150.8,75.9 151.8,75.2 152.7,74.5 152.7,108.8 151.8,108.8 150.8,108.8 149.9,108.8 149.0,108.8 148.0,108.8 147.1,108.8 146.2,108.8 145.2,108.8 144.3,108.8 143.4,108.8 142.4,108.8 141.5,108.8 140.6,108.8 139.6,108.8 138.7,108.8 137.8,108.8 136.8,108.8 135.9,108.8 135.0,108.8 134.0,108.8 133.1,108.8 132.2,108.8 131.2,108.8 130.3,108.8 129.4,108.8 128.5,108.8 127.5,108.8 126.6,108.8 125.7,108.8 124.7,108.8 123.8,108.8 122.9,108.8 121.9,108.8 121.0,108.8 120.1,108.8 119.1,108.8 118.2,108.8 117.3,108.8 116.3,108.8 115.4,108.8" fill="#2563b8" fill-opacity=".28"/><line x1="50" y1="20" x2="50" y2="190" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="50" y1="190" x2="404.8672286269283" y2="190" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="44" y="22" fill="#1a1a1a" font-size="14" text-anchor="end" font-weight="400">P</text><text x="409.8672286269283" y="195" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">δ</text><polyline points="50.0,190.0 52.7,186.4 55.5,182.7 58.2,179.1 61.0,175.4 63.7,171.8 66.5,168.2 69.2,164.6 72.0,161.1 74.7,157.5 77.5,154.0 80.2,150.5 83.0,147.0 85.7,143.5 88.5,140.1 91.2,136.7 94.0,133.4 96.7,130.1 99.5,126.8 102.2,123.6 105.0,120.4 107.7,117.3 110.5,114.2 113.2,111.2 116.0,108.2 118.7,105.3 121.5,102.4 124.2,99.6 127.0,96.9 129.7,94.2 132.5,91.6 135.2,89.0 138.0,86.6 140.7,84.2 143.5,81.8 146.2,79.6 149.0,77.4 151.7,75.3 154.5,73.3 157.2,71.3 160.0,69.4 162.7,67.7 165.5,66.0 168.2,64.4 171.0,62.8 173.7,61.4 176.4,60.0 179.2,58.8 181.9,57.6 184.7,56.5 187.4,55.5 190.2,54.6 192.9,53.8 195.7,53.1 198.4,52.5 201.2,52.0 203.9,51.6 206.7,51.2 209.4,51.0 212.2,50.8 214.9,50.8 217.7,50.8 220.4,51.0 223.2,51.2 225.9,51.6 228.7,52.0 231.4,52.5 234.2,53.1 236.9,53.8 239.7,54.6 242.4,55.5 245.2,56.5 247.9,57.6 250.7,58.8 253.4,60.0 256.2,61.4 258.9,62.8 261.7,64.4 264.4,66.0 267.2,67.7 269.9,69.4 272.7,71.3 275.4,73.3 278.2,75.3 280.9,77.4 283.7,79.6 286.4,81.8 289.2,84.2 291.9,86.6 294.7,89.0 297.4,91.6 300.1,94.2 302.9,96.9 305.6,99.6 308.4,102.4 311.1,105.3 313.9,108.2 316.6,111.2 319.4,114.2 322.1,117.3 324.9,120.4 327.6,123.6 330.4,126.8 333.1,130.1 335.9,133.4 338.6,136.7 341.4,140.1 344.1,143.5 346.9,147.0 349.6,150.5 352.4,154.0 355.1,157.5 357.9,161.1 360.6,164.6 363.4,168.2 366.1,171.8 368.9,175.4 371.6,179.1 374.4,182.7 377.1,186.4 379.9,190.0" fill="none" stroke="#1a1a1a" stroke-width="2.2"/><line x1="50" y1="149.4" x2="379.8672286269283" y2="149.4" stroke="#9aa6b4" stroke-width="1.2" stroke-dasharray=""/><text x="44" y="153.4" fill="#9aa6b4" font-size="12" text-anchor="end" font-weight="400">pₘ₀</text><line x1="50" y1="108.80000000000001" x2="379.8672286269283" y2="108.80000000000001" stroke="#9aa6b4" stroke-width="1.2" stroke-dasharray=""/><text x="44" y="112.80000000000001" fill="#9aa6b4" font-size="12" text-anchor="end" font-weight="400">pₘ₁</text><line x1="81.07672435268779" y1="190" x2="81.07672435268779" y2="108.80000000000001" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="81.07672435268779" y="207" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">δ₀</text><line x1="115.39679146826032" y1="190" x2="115.39679146826032" y2="108.80000000000001" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="115.39679146826032" y="207" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">δ₁</text><line x1="152.69594594185259" y1="190" x2="152.69594594185259" y2="74.54566851535688" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="152.69594594185259" y="207" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">δ₂</text><line x1="314.47043715866795" y1="190" x2="314.47043715866795" y2="108.80000000000001" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="314.47043715866795" y="207" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">δ₃</text><text x="93.07672435268779" y="125.03999999999999" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">A₁</text><text x="137.04636870505647" y="97.19999999999999" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="700">A₂</text></svg><figcaption>빨강 A₁ = 가속 면적, 파랑 A₂ = 감속 면적. 둘이 같아지는 δ₂에서 멈춘다</figcaption></figure>
+<div class="note"><b>필기</b> 빗금에 <span class="hand">넓이를 이용하기 ⇒ "등면적법"</span>, δ₃에 <span class="hand">넘어가버리면 안 돼!</span> 맞다.</div>
+<h2 id="s19">19쪽<small>등면적법</small></h2>
+<div class="row"><div class="orig">안정도와 최대 전력위상각을 계산하기 위해, 컴퓨터를 이용한 수치계산으로 동요방정식을 풀 수 있음 → 복잡. 1기 무한모선 시스템이나 2기 시스템에서는 동요방정식을 풀지 않고 안정도를 판단할 수 있는 방법이 존재 → 등면적법. δ₀ &lt; δ &lt; δ₁ 구간에서 p<sub>m</sub> > p<sub>e</sub> → A₁은 가속 영역. δ₁ &lt; δ &lt; δ₂ 구간에서 p<sub>m</sub> &lt; p<sub>e</sub> → A₂는 감속 영역. A₁ = A₂일 수 있으면 해당 외란에 대해 전력계통은 안정함</div><div class="exp">가속하며 얻은 에너지(A₁)를 감속하며 다 갚을(A₂) 수 있느냐. <b>갚을 공간이 남아 있으면 안정.</b></div></div>
+<div class="eqb">∫(p<sub>m</sub> − p<sub>e</sub>)dδ = ∫(p<sub>e</sub> − p<sub>m</sub>)dδ  (A<sub>1</sub> = A<sub>2</sub>)</div>
+<div class="note"><b>필기</b> 안정함에 동그라미, <span class="hand">갔다가 돌아옴</span>.</div>
+<h2 id="s20">20쪽<small>등면적법 증명 ①</small></h2>
+<div class="row"><div class="orig">ω<sub>p.u.</sub> = 1을 가정하면 (2H/ω<sub>syn</sub>)d²δ/dt² = p<sub>m</sub> − p<sub>e</sub>. 양변에 dδ/dt를 곱하고 d/dt[dδ/dt]² = 2(dδ/dt)(d²δ/dt²)을 이용하면 (H/ω<sub>syn</sub>) d/dt[dδ/dt]² = (p<sub>m</sub> − p<sub>e</sub>)dδ/dt. dt를 곱하고 δ₀에서 δ까지 적분하면 (H/ω<sub>syn</sub>)[dδ/dt]² = ∫(p<sub>m</sub> − p<sub>e</sub>)dδ</div><div class="exp">왼쪽은 <b>운동에너지</b>(½mv² 꼴), 오른쪽은 <b>한 일</b>(힘 × 거리)이다. 일-에너지 정리다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(증명은 한번 보기만 하세유)</span></div>
+<h2 id="s21">21쪽<small>등면적법 증명 ②</small></h2>
+<div class="row"><div class="orig">δ = δ₀과 δ = δ₂에서 dδ/dt = 0이므로 ∫(p<sub>m</sub> − p<sub>e</sub>)dδ = 0. 적분구간을 가/감속 구간으로 분리하면 A₁ = A₂</div><div class="exp">양 끝에서 속도가 0이면 한 일의 합도 0. 그래서 가속 넓이와 감속 넓이가 같다.</div></div>
+<h2 id="s22">22쪽<small>고장 발생 시 재폐로 — 곡선 세 개</small></h2>
+<div class="row"><div class="orig">발전기의 기계적 입력은 P₀로 일정하다 가정. 고장 전: 2회선 운전으로 전력-상차각 곡선은 A. 고장 발생: 곡선은 B, P₀ > P → 발전기는 가속하여 상차각은 증가함. 고장 구간 제거: 1회선 운전으로 곡선은 C, P₀ &lt; P → 발전기는 감속하여 상차각은 증가하다 감소함</div><div class="exp">문제를 풀 때 <b>항상 곡선 세 개</b>를 그린다: 고장 전, 고장 중, 고장 후. X가 작을수록 곡선이 높다.</div></div>
+<div class="tw"><table><tr><th></th><th>회로</th><th>X<sub>eq</sub></th><th>곡선</th></tr><tr><td>고장 전 A</td><td>2회선</td><td>작다</td><td>높다</td></tr><tr><td>고장 중 B</td><td>단락이 옆길로 빼감</td><td>아주 크다</td><td>아주 낮다 (또는 0)</td></tr><tr><td>고장 후 C</td><td>1회선</td><td>중간</td><td>중간</td></tr></table></div>
+<div class="note"><b>필기</b> a → b → c → d 이동 경로를 화살표로, <span class="hand">b→c 가속, 감속 &gt; 가속</span>, <span class="hand">새로운 운전점</span>. 맞다.</div>
+<h2 id="s23">23쪽<small>안정한 사례</small></h2>
+<div class="row"><div class="orig">고장 전: a점에서 운전. t = 0에 사고 발생 후 t = t<sub>e1</sub>에 사고 제거됨. 고장 중 b~c: 위상차각은 고장이 제거될 때까지 지속적으로 증가, 고장이 제거되는 순간(c~d) 상차각의 속력 > 0. 고장 제거 후 d~e: 상차각은 감속되며 결국에 정지, A₁과 A₂가 동일한 e점을 기점으로 상차각 감소 시작, 최종적으로 평형점 f로 수렴</div><div class="exp">고장을 없앤 순간 바로 멈추지 않는다. 속도가 붙어 있어서 e까지 더 갔다가 돌아온다.</div></div>
+<h2 id="s24">24쪽<small>불안정한 사례</small></h2>
+<div class="row"><div class="orig">안정한 사례에 비해 늦게 고장이 제거됨. 사고 제거 후 d~e: 상차각은 감속되지만 정지하지 못함. e: A₂가 A₁보다 작아 상차각의 속력 > 0. e~: P가 P<sub>m</sub>보다 작아져 다시 상차각의 속력 증가. 최종적으로 탈조</div><div class="exp">늦게 없애면 A₁은 커지고 남은 감속 공간은 줄어든다. <b>두 배로 손해</b>다. 갚지 못한 채 고개(e)를 넘으면 그다음은 내리막이라 끝이다.</div></div>
+<div class="note"><b>필기</b> e점 이후로 <span class="hand">'탈조'</span>. 맞다.</div>
+<h2 id="s25">25쪽<small>예제 11.4와 11.6</small></h2>
+<div class="row"><div class="orig">11.4: 예제 11.3의 상태에서 모선 1의 선로 1–3 쪽(F)에서 3상 단락고장 발생. 3주기 후에 고장이 스스로 제거되고 모든 차단기는 닫힌 상태. H = 3.0, p<sub>m</sub> 일정. 안정도 판단과 최대 전력위상각 / 11.6: 같은 상태에서 모선 3(선로 1–3)에서 3상 지락고장 발생, 선로 1–3과 2–3을 개방하여 제거. 임계고장제거 위상각 (자료에는 25쪽이 두 장이다.)</div><div class="exp">11.4는 "고장 중 전력 0, 고장 후 원래대로", 11.6은 "고장 중에도 조금 보냄, 고장 후 1회선".</div></div>
+<div class="sol"><div class="solh">예제 11.4</div>① 고장 중 p<sub>e</sub> = 0: <span class="eq">δ<sub>1</sub> = 0.4179 + <span class="f"><i>377×1.0</i><i>12</i></span>(0.05)<sup>2</sup> = 0.4964</span> rad = 28.44°<br>② <span class="eq">A<sub>1</sub> = 1.0×(0.4964−0.4179) = 0.0785</span><br>③ <span class="eq">A<sub>2</sub> = ∫(2.4638sinδ − 1)dδ</span> (0.4964부터 δ₂까지) = 0.0785 → <span class="eq">2.4638cosδ<sub>2</sub> + δ<sub>2</sub> = 2.5843</span> → 반복계산으로 <span class="eq">δ<sub>2</sub> = 0.7003</span> rad = <b>40.12°</b><br>④ 한계각 <span class="eq">180° − 23.95° = 156.05°</span>보다 작다 → <b>안정</b></div>
+<div class="sol"><div class="solh">예제 11.6</div>① 고장 중(모선 3이 땅에 붙음): <span class="eq">X<sub>Th</sub> = 0.40 + 0.20 ∥ 0.10 = 0.4667</span>, <span class="eq">V<sub>Th</sub> = <span class="f"><i>0.10</i><i>0.30</i></span> = 0.3333</span> → <span class="eq">p<sub>e2</sub> = <span class="f"><i>1.2812×0.3333</i><i>0.4667</i></span>sinδ = 0.9152sinδ</span><br>② 고장 후: <span class="eq">X = 0.40+0.20 = 0.60</span> → <span class="eq">p<sub>e3</sub> = 2.1353sinδ</span>, 한계각 <span class="eq">δ<sub>3</sub> = π − sin<sup>−1</sup><span class="f"><i>1</i><i>2.1353</i></span> = 2.6542</span> rad<br>③ <span class="eq">A<sub>1</sub> = A<sub>2</sub></span>: <span class="eq">∫(1−0.9152sinδ)dδ</span> (0.4179 → δ<sub>cr</sub>) <span class="eq">= ∫(2.1353sinδ−1)dδ</span> (δ<sub>cr</sub> → 2.6542)<br>④ <span class="eq">−1.2201cosδ<sub>cr</sub> = 0.4868</span> → <span class="eq">δ<sub>cr</sub> = 1.981</span> rad = <b>113.5°</b></div>
+<figure><svg viewBox="0 0 440 215" style="max-width:440px" role="img"><polygon points="93.9,132.0 98.0,132.0 102.1,132.0 106.2,132.0 110.3,132.0 114.4,132.0 118.5,132.0 122.6,132.0 126.7,132.0 130.8,132.0 134.9,132.0 139.0,132.0 143.1,132.0 147.2,132.0 151.3,132.0 155.4,132.0 159.5,132.0 163.6,132.0 167.7,132.0 171.8,132.0 176.0,132.0 180.1,132.0 184.2,132.0 188.3,132.0 192.4,132.0 196.5,132.0 200.6,132.0 204.7,132.0 208.8,132.0 212.9,132.0 217.0,132.0 221.1,132.0 225.2,132.0 229.3,132.0 233.4,132.0 237.5,132.0 241.6,132.0 245.7,132.0 249.8,132.0 253.9,132.0 258.0,132.0 258.0,141.3 253.9,140.5 249.8,139.8 245.7,139.2 241.6,138.6 237.5,138.1 233.4,137.7 229.3,137.4 225.2,137.2 221.1,137.0 217.0,136.9 212.9,136.9 208.8,137.0 204.7,137.2 200.6,137.4 196.5,137.7 192.4,138.1 188.3,138.6 184.2,139.2 180.1,139.8 176.0,140.5 171.8,141.3 167.7,142.2 163.6,143.1 159.5,144.1 155.4,145.2 151.3,146.4 147.2,147.6 143.1,148.9 139.0,150.2 134.9,151.6 130.8,153.1 126.7,154.6 122.6,156.2 118.5,157.8 114.4,159.4 110.3,161.2 106.2,162.9 102.1,164.7 98.0,166.6 93.9,168.5" fill="#c0392b" fill-opacity=".28"/><polygon points="258.0,76.4 259.8,77.3 261.6,78.2 263.3,79.1 265.1,80.0 266.9,81.0 268.6,82.0 270.4,83.0 272.2,84.1 273.9,85.2 275.7,86.3 277.5,87.5 279.2,88.7 281.0,89.9 282.8,91.1 284.5,92.4 286.3,93.7 288.1,95.0 289.8,96.3 291.6,97.7 293.4,99.1 295.1,100.5 296.9,102.0 298.7,103.5 300.4,105.0 302.2,106.5 304.0,108.1 305.7,109.6 307.5,111.2 309.3,112.9 311.0,114.5 312.8,116.2 314.6,117.8 316.3,119.5 318.1,121.3 319.9,123.0 321.6,124.8 323.4,126.6 325.2,128.4 326.9,130.2 328.7,132.0 328.7,132.0 326.9,132.0 325.2,132.0 323.4,132.0 321.6,132.0 319.9,132.0 318.1,132.0 316.3,132.0 314.6,132.0 312.8,132.0 311.0,132.0 309.3,132.0 307.5,132.0 305.7,132.0 304.0,132.0 302.2,132.0 300.4,132.0 298.7,132.0 296.9,132.0 295.1,132.0 293.4,132.0 291.6,132.0 289.8,132.0 288.1,132.0 286.3,132.0 284.5,132.0 282.8,132.0 281.0,132.0 279.2,132.0 277.5,132.0 275.7,132.0 273.9,132.0 272.2,132.0 270.4,132.0 268.6,132.0 266.9,132.0 265.1,132.0 263.3,132.0 261.6,132.0 259.8,132.0 258.0,132.0" fill="#2563b8" fill-opacity=".28"/><line x1="50" y1="20" x2="50" y2="190" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="50" y1="190" x2="404.8672286269283" y2="190" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="44" y="22" fill="#1a1a1a" font-size="14" text-anchor="end" font-weight="400">P</text><text x="409.8672286269283" y="195" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">δ</text><polyline points="50.0,190.0 52.7,186.3 55.5,182.5 58.2,178.8 61.0,175.1 63.7,171.3 66.5,167.6 69.2,164.0 72.0,160.3 74.7,156.6 77.5,153.0 80.2,149.4 83.0,145.8 85.7,142.3 88.5,138.8 91.2,135.3 94.0,131.9 96.7,128.5 99.5,125.1 102.2,121.8 105.0,118.5 107.7,115.3 110.5,112.2 113.2,109.1 116.0,106.0 118.7,103.0 121.5,100.1 124.2,97.2 127.0,94.4 129.7,91.6 132.5,89.0 135.2,86.3 138.0,83.8 140.7,81.3 143.5,78.9 146.2,76.6 149.0,74.4 151.7,72.2 154.5,70.2 157.2,68.2 160.0,66.2 162.7,64.4 165.5,62.7 168.2,61.0 171.0,59.5 173.7,58.0 176.4,56.6 179.2,55.3 181.9,54.1 184.7,53.0 187.4,52.0 190.2,51.0 192.9,50.2 195.7,49.5 198.4,48.9 201.2,48.3 203.9,47.9 206.7,47.5 209.4,47.3 212.2,47.1 214.9,47.1 217.7,47.1 220.4,47.3 223.2,47.5 225.9,47.9 228.7,48.3 231.4,48.9 234.2,49.5 236.9,50.2 239.7,51.0 242.4,52.0 245.2,53.0 247.9,54.1 250.7,55.3 253.4,56.6 256.2,58.0 258.9,59.5 261.7,61.0 264.4,62.7 267.2,64.4 269.9,66.2 272.7,68.2 275.4,70.2 278.2,72.2 280.9,74.4 283.7,76.6 286.4,78.9 289.2,81.3 291.9,83.8 294.7,86.3 297.4,89.0 300.1,91.6 302.9,94.4 305.6,97.2 308.4,100.1 311.1,103.0 313.9,106.0 316.6,109.1 319.4,112.2 322.1,115.3 324.9,118.5 327.6,121.8 330.4,125.1 333.1,128.5 335.9,131.9 338.6,135.3 341.4,138.8 344.1,142.3 346.9,145.8 349.6,149.4 352.4,153.0 355.1,156.6 357.9,160.3 360.6,164.0 363.4,167.6 366.1,171.3 368.9,175.1 371.6,178.8 374.4,182.5 377.1,186.3 379.9,190.0" fill="none" stroke="#9aa6b4" stroke-width="2.2"/><text x="214.93361431346415" y="40.09960000000001" fill="#9aa6b4" font-size="12.5" text-anchor="middle" font-weight="400">고장 전 2.46</text><polyline points="50.0,190.0 52.7,186.8 55.5,183.5 58.2,180.3 61.0,177.1 63.7,173.8 66.5,170.6 69.2,167.4 72.0,164.3 74.7,161.1 77.5,157.9 80.2,154.8 83.0,151.7 85.7,148.7 88.5,145.6 91.2,142.6 94.0,139.6 96.7,136.7 99.5,133.8 102.2,130.9 105.0,128.1 107.7,125.3 110.5,122.5 113.2,119.9 116.0,117.2 118.7,114.6 121.5,112.1 124.2,109.6 127.0,107.1 129.7,104.7 132.5,102.4 135.2,100.2 138.0,98.0 140.7,95.8 143.5,93.8 146.2,91.7 149.0,89.8 151.7,87.9 154.5,86.1 157.2,84.4 160.0,82.7 162.7,81.2 165.5,79.7 168.2,78.2 171.0,76.9 173.7,75.6 176.4,74.4 179.2,73.3 181.9,72.2 184.7,71.3 187.4,70.4 190.2,69.6 192.9,68.9 195.7,68.2 198.4,67.7 201.2,67.2 203.9,66.8 206.7,66.5 209.4,66.3 212.2,66.2 214.9,66.2 217.7,66.2 220.4,66.3 223.2,66.5 225.9,66.8 228.7,67.2 231.4,67.7 234.2,68.2 236.9,68.9 239.7,69.6 242.4,70.4 245.2,71.3 247.9,72.2 250.7,73.3 253.4,74.4 256.2,75.6 258.9,76.9 261.7,78.2 264.4,79.7 267.2,81.2 269.9,82.7 272.7,84.4 275.4,86.1 278.2,87.9 280.9,89.8 283.7,91.7 286.4,93.8 289.2,95.8 291.9,98.0 294.7,100.2 297.4,102.4 300.1,104.7 302.9,107.1 305.6,109.6 308.4,112.1 311.1,114.6 313.9,117.2 316.6,119.9 319.4,122.5 322.1,125.3 324.9,128.1 327.6,130.9 330.4,133.8 333.1,136.7 335.9,139.6 338.6,142.6 341.4,145.6 344.1,148.7 346.9,151.7 349.6,154.8 352.4,157.9 355.1,161.1 357.9,164.3 360.6,167.4 363.4,170.6 366.1,173.8 368.9,177.1 371.6,180.3 374.4,183.5 377.1,186.8 379.9,190.0" fill="none" stroke="#2563b8" stroke-width="2.2"/><polyline points="50.0,190.0 52.7,188.6 55.5,187.2 58.2,185.8 61.0,184.5 63.7,183.1 66.5,181.7 69.2,180.3 72.0,179.0 74.7,177.6 77.5,176.3 80.2,174.9 83.0,173.6 85.7,172.3 88.5,171.0 91.2,169.7 94.0,168.4 96.7,167.1 99.5,165.9 102.2,164.7 105.0,163.5 107.7,162.3 110.5,161.1 113.2,159.9 116.0,158.8 118.7,157.7 121.5,156.6 124.2,155.5 127.0,154.5 129.7,153.5 132.5,152.5 135.2,151.5 138.0,150.6 140.7,149.6 143.5,148.7 146.2,147.9 149.0,147.1 151.7,146.3 154.5,145.5 157.2,144.7 160.0,144.0 162.7,143.4 165.5,142.7 168.2,142.1 171.0,141.5 173.7,141.0 176.4,140.4 179.2,140.0 181.9,139.5 184.7,139.1 187.4,138.7 190.2,138.4 192.9,138.1 195.7,137.8 198.4,137.6 201.2,137.4 203.9,137.2 206.7,137.1 209.4,137.0 212.2,136.9 214.9,136.9 217.7,136.9 220.4,137.0 223.2,137.1 225.9,137.2 228.7,137.4 231.4,137.6 234.2,137.8 236.9,138.1 239.7,138.4 242.4,138.7 245.2,139.1 247.9,139.5 250.7,140.0 253.4,140.4 256.2,141.0 258.9,141.5 261.7,142.1 264.4,142.7 267.2,143.4 269.9,144.0 272.7,144.7 275.4,145.5 278.2,146.3 280.9,147.1 283.7,147.9 286.4,148.7 289.2,149.6 291.9,150.6 294.7,151.5 297.4,152.5 300.1,153.5 302.9,154.5 305.6,155.5 308.4,156.6 311.1,157.7 313.9,158.8 316.6,159.9 319.4,161.1 322.1,162.3 324.9,163.5 327.6,164.7 330.4,165.9 333.1,167.1 335.9,168.4 338.6,169.7 341.4,171.0 344.1,172.3 346.9,173.6 349.6,174.9 352.4,176.3 355.1,177.6 357.9,179.0 360.6,180.3 363.4,181.7 366.1,183.1 368.9,184.5 371.6,185.8 374.4,187.2 377.1,188.6 379.9,190.0" fill="none" stroke="#c0392b" stroke-width="2.2"/><line x1="50" y1="132" x2="379.8672286269283" y2="132" stroke="#1a1a1a" stroke-width="1.2" stroke-dasharray=""/><text x="44" y="136" fill="#1a1a1a" font-size="12" text-anchor="end" font-weight="400">pₘ = 1</text><text x="214.93361431346415" y="82.1526" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="400">고장 후 2.14</text><text x="170.75" y="161.0" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="400">고장 중 0.92</text><line x1="93.87950000000001" y1="190" x2="93.87950000000001" y2="132" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="93.87950000000001" y="207" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">δ₀</text><line x1="258.026" y1="190" x2="258.026" y2="76.43690788773068" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="258.026" y="207" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">δcr</text><line x1="328.691" y1="190" x2="328.691" y2="132" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="328.691" y="207" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">δ₃</text><text x="155.0" y="138.96" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">A₁</text><text x="281.0" y="117.5" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="700">A₂</text></svg><figcaption>예제 11.6. 113.5°보다 늦으면 A₂로 A₁을 못 갚는다</figcaption></figure>
+<div class="exam"><b>임계 = 딱 한계까지 쓰는 것</b> 임계고장제거 위상각은 <b>A₂를 한계각 δ₃까지 전부 썼을 때</b> A₁과 같아지는 각도다. 일반식: <span class="eq">cosδ<sub>cr</sub> = <span class="f"><i>p<sub>m</sub>(δ<sub>3</sub>−δ<sub>0</sub>) + P<sub>3</sub>cosδ<sub>3</sub> − P<sub>2</sub>cosδ<sub>0</sub></i><i>P<sub>3</sub>−P<sub>2</sub></i></span></span></div>
+<div class="note"><b>필기</b> 11.4에 <span class="hand">V<sub>bus</sub> = 0이다!</span>, 임계고장제거시간에 <span class="hand">그 시간 이전에 차단이 되어야 한다!</span>, 11.6에 <span class="hand">이를 이용하여 그래프 그릴 수 있어야 함!</span>, V<sub>Th</sub> 식에 물음표.</div>
+<div class="fig"><b>V<sub>Th</sub> 물음표의 답</b> 고장점(모선 3)이 0V이므로 무한모선 1.0V가 X<sub>12</sub> = 0.2와 X<sub>13</sub> = 0.1로 <b>전압 분배</b>된다. 모선 1에서 본 전압은 0.1에 걸리는 몫 = 0.1/0.3. X<sub>23</sub>은 무한모선과 땅 사이에 직접 걸려 있어서 영향이 없다.</div>
+<h2 id="s26">26쪽<small>동요방정식의 수치적분</small></h2>
+<div class="row"><div class="orig">다기계통의 안정도에서는 각 기기의 동요방정식을 풀기 위해 수치적분 기법을 이용. 등면적법은 1기 무한 모선 계통, 또는 2기 계통에 적용할 수 있음. 오일러 법: x<sub>t+Δt</sub> = x<sub>t</sub> + (dx<sub>t</sub>/dt)Δt. 개선된 오일러 법, Runge-Kutta, Picard, Milne 등</div><div class="exp">지금 기울기대로 Δt만큼 직진하고, 거기서 다시 기울기를 잰다. 수치해석 과목의 그 오일러법이다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(참고!)</span></div>
+<h2 id="s27">27쪽<small>개선법 ① 정상상태 안정도</small></h2>
+<div class="row"><div class="orig">높은 시스템 전압 레벨 / 송전선로의 추가 / 송전선로 직렬 리액턴스 값을 감소시킴 / 변압기 누설 리액턴스의 값을 감소시킴 / 송전선로에 직렬로 커패시터 설치 / 무효전력 보상장치와 FACTS 설비 사용</div><div class="exp">전부 <span class="eq"><span class="f"><i>E′V</i><i>X</i></span></span>를 키우는 방법이다. <b>V를 올리거나 X를 내리거나.</b> 곡선이 높아지면 A₁은 줄고 A₂는 커진다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">C 그래프를 더 위로: 감속 구간↑, 가속 구간↓</span>, 직렬 커패시터에 <span class="hand">(L–C 공진 발생 가능)</span>, 보상장치에 <span class="hand">조상설비</span>. 맞다.</div>
+<h2 id="s28">28쪽<small>개선법 ② 과도안정도</small></h2>
+<div class="row"><div class="orig">고속 고장 제거 / 고속 회로 차단기의 재폐로 / 단일 극 스위칭(고장의 대부분은 1선 지락고장, 독립극 차단기를 이용하여 고장 상만 차단, 건전상으로 전력 유통 가능) / 큰 기기 관성, 낮은 과도 리액턴스 / 고속 응답, 높은 이득의 여자기 / 고속 밸브 응동 / 제동 저항기</div><div class="exp">이번엔 <b>시간과 면적</b>을 건드린다.</div></div>
+<div class="tw"><table><tr><th>방법</th><th>원리</th></tr><tr><td>고속 고장 제거</td><td>가속 시간이 짧아져 A₁이 작아진다</td></tr><tr><td>고속 재폐로</td><td>1회선(C)에서 2회선(A) 곡선으로 올라가 A₂가 커진다</td></tr><tr><td>단일 극 스위칭</td><td>고장 중에도 나머지 두 상으로 전력을 보내 P<sub>e</sub>가 덜 떨어진다</td></tr><tr><td>큰 관성 H</td><td>같은 힘에도 천천히 가속한다</td></tr><tr><td>낮은 X′<sub>d</sub></td><td>곡선 전체가 높아진다</td></tr><tr><td>고속 여자기</td><td>E′를 빨리 올려 P<sub>e</sub>를 키운다</td></tr><tr><td>고속 밸브 응동</td><td>증기를 줄여 P<sub>m</sub>을 내린다</td></tr><tr><td>제동 저항기</td><td>남는 전력을 저항에서 태워 P<sub>e</sub>를 키운다</td></tr></table></div>
+<div class="note"><b>필기</b> 각 항목에 <span class="hand">(θ값 줄이기)</span>, <span class="hand">(C→A로 올라가기)</span>, <span class="hand">(조속기를 빠르게)</span>, <span class="hand">에너지를 태움</span>. 맞다.</div>
+<div class="exam"><b>시험</b> <b>기말 모의 1번 (5)</b>와 과제 서술형 "개선 방법과 그 원리". 방법 이름만 쓰면 반쪽 점수다. 원리를 같이 쓴다.</div>
+<h2 id="s29">29쪽<small>FACTS — 유연송전시스템</small></h2>
+<div class="row"><div class="orig">FACTS(Flexible AC Transmission System): 전력변환기술을 이용하여 능동적인 전력 제어를 수행. 전력수송설비의 기능을 고도화하고 전력 시스템 설비 이용률을 극대화. 직렬보상기기: 선로에 전압을 인가 or 직렬 임피던스를 변경 → 선로 유효전력을 제어 → 선로 과부하 문제 완화, 선로 가용 용량 증대. 병렬보상기기: 시스템 연결부에 전류를 인가하여 무효전력을 조절 → 전압을 일정수준으로 유지. 직병렬보상기기: 직렬부에 전압을, 병렬부에 전류를 인가 → 조류 혼잡 완화 및 전압 보상에 적용</div><div class="exp"><b>직렬 = P 제어, 병렬 = Q(전압) 제어, 직병렬 = 둘 다.</b></div></div>
+<div class="tw"><table><tr><th>종류</th><th>제어하는 것</th><th>사이리스터형 (임피던스를 바꿈)</th><th>인버터형 (전원을 만들어 넣음)</th></tr><tr><td>직렬</td><td>P</td><td><b>TCSC</b></td><td><b>SSSC</b></td></tr><tr><td>병렬</td><td>Q</td><td><b>SVC</b></td><td><b>STATCOM</b></td></tr><tr><td>직·병렬</td><td>P와 Q</td><td>—</td><td><b>UPFC, IPFC</b></td></tr></table></div>
+<div class="note"><b>필기</b> <span class="hand">passive → active로!</span>, 이용률에 <span class="hand">설비 정격 대비 얼마나 올릴 수 있는가?</span>, 병렬에 <span class="hand">조상설비</span>. 맞다.</div>
+<h2 id="s30">30쪽<small>TCSC</small></h2>
+<div class="row"><div class="orig">TCSC(Thyristor Controlled Series Compensator): 사이리스터로 제어되는 리액터와 커패시터의 병렬연결로 구성. 개방모드: 항상 off, 커패시터만이 선로에 삽입, 용량성. 단락모드: 항상 on, 대부분의 전류가 인덕터로 흐름(X<sub>L</sub> ≪ X<sub>C</sub>), 유도성. 점호제어모드: 한 주기의 일부 구간은 on, 나머지 구간은 off. 도통 시간이 길면 유도성으로, 짧으면 용량성으로 동작</div><div class="exp">선로의 X를 마음대로 바꾸는 장치. 용량성으로 쓰면 선로의 L을 상쇄해 X가 줄고 <span class="eq">P = <span class="f"><i>V<sub>1</sub>V<sub>2</sub></i><i>X</i></span>sinθ</span>가 커진다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">다이오드: on·off 불가 / 사이리스터: on만 제어 / IGBT: on·off 둘 다 제어</span>, <span class="hand">X를 제어하면 P를 제어 가능</span>, C와 선로 L이 <span class="hand">서로 cancel</span>. 맞다.</div>
+<h2 id="s31">31쪽<small>SSSC</small></h2>
+<div class="row"><div class="orig">SSSC(Static Synchronous Series Compensator): 전압의 크기/위상을 신속히 제어할 수 있는 전압원이 직렬로 연결된 효과. 선로로 흐르는 전류와 90° 위상차를 갖는 교류 전원을 선로에 직렬로 주입하여 수전단에 공급되는 유/무효전력을 증가/감소시킴. 조류(유효전력) 제어, 과도 안정도 향상 등의 효과</div><div class="exp">실제 C를 다는 대신 <b>C가 있는 것처럼 보이는 전압</b>을 인버터로 만들어 넣는다. 전류와 90°라서 유효전력을 안 먹고, 그래서 작은 직류 커패시터 하나로 된다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">교류전압–전류 위상차 90° ⇒ P = VI cos90° = 0, Q만 주고받음</span>, <span class="hand">P = 0이므로 작은 DC Cap 하나로 전압을 계속 생성</span>. 정확하다.</div>
+<h2 id="s32">32쪽<small>SVC ① 구성</small></h2>
+<div class="row"><div class="orig">SVC(Static Var Compensator): 기존의 기계식 차단기에 의해 개폐 제어되던 무효전력 보상장치인 리액터와 캐패시터를 Thyristor를 이용하여 개폐제어하는 무효전력 보상 설비. 연속적인 무효전력 제어가 가능. TCR(Thyristor Controlled Reactor, 연속), TSC(Thyristor Switched Capacitor, on/off), FC(Fixed Capacitor)로 구성</div><div class="exp">리액터는 Q를 먹고(전압 내림), 커패시터는 Q를 준다(전압 올림).</div></div>
+<div class="note"><b>필기</b> <span class="hand">Q) 무효전력을 보상하는 이유? ⇒ 역률 1에 가까워지면 같은 전류로 더 많은 P… ⇒ (계통 운영 입장) Q를 제어 … V를 제어! 양질의 전력</span>. 맞다.</div>
+<h2 id="s33">33쪽<small>SVC ② TCR</small></h2>
+<div class="row"><div class="orig">리액터를 Thyristor 스위치를 이용하여 개폐함. on 시점을 제어하여 등가 리액턴스를 제어(위상제어). 연속적인 무효전력 제어가 가능. 고조파 전류가 흐르기 때문에 고조파 필터가 필요. 점호각 α = 90°일 때 도통각 σ = 180°, α = 100° → σ = 160°, α = 130° → σ = 100°</div><div class="exp">늦게 켤수록 전류가 짧게 흐르고, 그만큼 리액터가 약해진 것처럼 보인다. <span class="eq">σ = 2(180° − α)</span>. 파형이 잘려서 사인파가 아니니 고조파가 생긴다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">정현파가 아니기 때문에…</span>. 맞다.</div>
+<h2 id="s34">34쪽<small>SVC ③ TSC</small></h2>
+<div class="row"><div class="orig">캐패시터를 여러 개 두어 이를 Thyristor를 이용하여 개별 개폐함. 과도전류를 제한하고, 계통과 공진을 피하기 위해 직렬 리액터를 삽입. 계단적으로 무효전력이 보상됨</div><div class="exp">커패시터는 아무 때나 켜면 돌입 전류가 터진다(<span class="eq">i = C<span class="f"><i>dv</i><i>dt</i></span></span>). 계통 전압과 커패시터 전압이 <b>같아지는 순간(최댓값)</b>에만 켜니까 켜고 끄기만 되고 연속 제어는 못 한다.</div></div>
+<div class="note"><b>필기</b> 파형에서 V와 V<sub>C</sub>가 최대인 시점을 표시, <span class="hand">스위치 느낌</span>, <span class="hand">큰 전류</span>. 맞다.</div>
+<h2 id="s35">35쪽<small>SVC ④ 조합</small></h2>
+<div class="row"><div class="orig">연속적인 무효전력 보상 범위 확대를 위해 TCR, TSC, FC를 조합하여 사용</div><div class="exp">TSC로 큼직하게 계단을 놓고, 계단 사이를 TCR로 메운다.</div></div>
+<h2 id="s36">36쪽<small>STATCOM</small></h2>
+<div class="row"><div class="orig">STATCOM(Static Compensator): 전압의 크기/위상을 신속히 제어할 수 있는 전압원이 병렬로 연결된 효과. 연계점 전압과 90° 위상 차를 갖는 전류를 주입하여 무효전력을 공급/흡수. 연속적인 전압제어, 전송 용량 증대, 과도 안정도를 개선 등의 효과. V₀ = V이면 i = 0, V₀ > V이면 용량성, V₀ &lt; V이면 유도성</div><div class="exp">인버터가 만든 전압 V₀이 계통보다 <b>높으면 Q를 준다(커패시터처럼)</b>, 낮으면 Q를 먹는다(리액터처럼).</div></div>
+<h2 id="s37">37쪽<small>UPFC</small></h2>
+<div class="row"><div class="orig">UPFC(Unified Power Flow Controller): 선로에 걸리는 전압을 임의의 크기와 위상을 갖도록 신속히 제어하여 선로로 전송되는 유/무효전력을 총체적으로 보상하는 기능</div><div class="exp">STATCOM(병렬)과 SSSC(직렬)를 직류 링크로 등을 맞댄 것. 병렬 쪽이 유효전력을 대 주니 직렬 쪽이 <b>아무 위상의</b> 전압이나 넣을 수 있다.</div></div>
+<h2 id="s38">38쪽<small>과제</small></h2>
+<div class="row"><div class="orig">11장 연습문제 4, 12, 14. 다음에 답하시오: 조속기란? / 여자기란? / 과도 안정도란? / 과도 안정도 개선 방법과 그 원리는?</div><div class="exp">서술형 답과 12번은 부록에 있다.</div></div>
+<h2 id="e0">한 장 요약 — 푸는 순서<small>시험 직전에 볼 것</small></h2>
+<div class="sol"><div class="solh">안정도 문제 6단계</div>① <span class="eq">X<sub>eq</sub></span>와 I → <span class="eq">E′ = V + jX<sub>eq</sub>I</span> → E′와 δ₀<br>② 곡선 세 개: 고장 전 P₁, 고장 중 P₂, 고장 후 P₃ (각각 <span class="eq"><span class="f"><i>E′V</i><i>X</i></span></span>)<br>③ 고장 중 p<sub>e</sub> = 0이면 <span class="eq">δ<sub>1</sub> = δ<sub>0</sub> + <span class="f"><i>ω<sub>syn</sub>p<sub>m</sub></i><i>4H</i></span>t<sup>2</sup></span> (라디안)<br>④ <span class="eq">A<sub>1</sub> = ∫(p<sub>m</sub>−p<sub>e2</sub>)dδ</span><br>⑤ 한계각 <span class="eq">δ<sub>3</sub> = π − sin<sup>−1</sup><span class="f"><i>p<sub>m</sub></i><i>P<sub>3</sub></i></span></span>까지 쓸 수 있는 A₂의 최댓값과 비교<br>⑥ A₂최대 > A₁이면 <b>안정</b></div>
+<h2 id="e1">기출·모의 중 11장 문제<small>기말고사 복원, 모의고사 1회</small></h2>
+<h3>기말고사 복원 3번 — 3주기 후 위상각과 안정도 (18점)</h3>
+<div class="sol"><div class="solh">문제</div>예제 11.3의 회로에서 E′ = 1.2∠45°. 모선 1에서 일시적 3상 단락, 3주기 후 스스로 제거. H = 3.0, 60Hz. (a) 3주기일 때 위상각 (b) 안정도 판별과 이유. (복원본에 p<sub>m</sub>이 없다.)</div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">P<sub>max</sub> = <span class="f"><i>1.2</i><i>0.52</i></span> = 2.308</span>, 고장 중 p<sub>e</sub> = 0, <span class="eq">δ<sub>1</sub> = 0.7854 + <span class="f"><i>377p<sub>m</sub></i><i>12</i></span>(0.05)<sup>2</sup></span></div>
+<div class="tw"><table><tr><th></th><th>p<sub>m</sub> = 1.0으로 두면</th><th>고장 전 정상상태 p<sub>m</sub> = 2.308 sin45° = 1.632</th></tr><tr><td>(a) δ₁</td><td>0.864 rad = <b>49.5°</b></td><td>0.914 rad = <b>52.3°</b></td></tr><tr><td>A₁</td><td>0.0785</td><td>0.209</td></tr><tr><td>쓸 수 있는 A₂</td><td>1.749</td><td>0.688</td></tr><tr><td>최대각</td><td>55.0°</td><td>78.9°</td></tr><tr><td>한계각</td><td>154.3°</td><td>135°</td></tr><tr><td>(b)</td><td><b>안정</b></td><td><b>안정</b></td></tr></table></div>
+<div class="exam"><b>p<sub>m</sub>을 안 줬다면</b> 정상상태였으면 p<sub>m</sub> = p<sub>e</sub>(δ₀)여야 한다. "고장 전 정상상태이므로 p<sub>m</sub> = 1.632"라고 근거를 쓰고 푸는 것이 앞뒤가 맞는다. 이유 문장: "가속 면적 A₁보다 쓸 수 있는 감속 면적이 커서 한계각에 도달하기 전에 A₁ = A₂가 되므로 동기를 유지한다."</div>
+<h3>기말 모의고사 2번 — 임계 고장제거 위상각 (15점)</h3>
+<div class="sol"><div class="solh">문제</div>무한모선에 역률 0.9 지상, 0.9 p.u. 공급. X′<sub>d</sub> = 0.30, X<sub>T</sub> = 0.10, X₁₂ = 0.25, X₁₃ = 0.10, X₂₃ = 0.15. 모선 3에서 3상 단락, 선로 1–3과 2–3을 개방해 제거. δ<sub>cr</sub>은?</div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">X<sub>eq</sub> = 0.40+0.25 ∥ 0.25 = 0.525</span>, <span class="eq">I = 1.0∠−25.8°</span> → <span class="eq">E′ = 1.317∠21.0°</span>, δ₀ = 0.367 rad<br>고장 중: <span class="eq">X<sub>Th</sub> = 0.40+0.25 ∥ 0.10 = 0.4714</span>, <span class="eq">V<sub>Th</sub> = <span class="f"><i>0.10</i><i>0.35</i></span> = 0.2857</span> → <span class="eq">0.798sinδ</span><br>고장 후: X = 0.65 → <span class="eq">2.025sinδ</span>, 한계각 2.681 rad<br><span class="eq">cosδ<sub>cr</sub> = <span class="f"><i>0.9(2.681−0.367)+2.025cos2.681−0.798cos0.367</i><i>2.025−0.798</i></span> = −0.388</span> → <b>δ<sub>cr</sub> = 1.97 rad = 113°</b></div>
+<h3>기말 모의고사 3번 = 과제 11.12 — 고장 없이 선로만 개방 (10점)</h3>
+<div class="sol"><div class="solh">문제</div>예제 11.3 상태(E′ = 1.281∠23.95°, p<sub>m</sub> = 1.0)에서 고장 없이 차단기 B12가 열렸다. 최대 위상각과 안정도는?</div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">X = 0.30+0.10+0.10+0.20 = 0.70</span> → <span class="eq">p<sub>e</sub> = 1.830sinδ</span><br>새 평형점 <span class="eq">δ<sub>1</sub> = sin<sup>−1</sup><span class="f"><i>1</i><i>1.830</i></span> = 33.1°</span>. 고장이 없으니 곡선이 하나뿐이고 A₁, A₂를 한 번에 적분한다:<br><span class="eq">1.0(δ<sub>2</sub>−0.4179) = 1.830(cos0.4179 − cosδ<sub>2</sub>)</span> → <b>δ₂ = 0.744 rad = 42.6°</b><br>한계각 180° − 33.1° = 146.9°보다 작으므로 <b>안정</b></div>
+<h2 id="e2">서술형 답안<small>38쪽 과제 4문제</small></h2>
+<details class="q"><summary>조속기란?</summary><div>발전기 회전자의 회전속도를 규정대로 유지하기 위해 증기 밸브 등을 조절해 발전기의 기계적 입력에너지를 조정하는 장치. 속도(주파수)와 유효전력을 담당한다.</div></details>
+<details class="q"><summary>여자기란?</summary><div>동기발전기의 계자권선에 여자전류(직류)를 공급하는 장치. 여자전류로 내부 유도전압을 조절하며, AVR과 함께 단자 전압과 무효전력을 담당한다.</div></details>
+<details class="q"><summary>과도 안정도란?</summary><div>부하가 급변하거나 사고가 발생했을 때, 발전기가 탈조하지 않고(동기를 잃지 않고) 새로운 정상상태로 돌아가 계속 운전할 수 있는 능력.</div></details>
+<details class="q"><summary>과도 안정도 개선 방법과 그 원리는? (모의 1-5)</summary><div>① P–δ 곡선을 높인다: 계통 전압 상승, 선로 추가, 직렬 커패시터·FACTS로 X 감소 → 가속 면적은 줄고 감속 면적은 커진다. ② 가속 면적을 줄인다: 고속 고장 제거, 고속 재폐로, 단일 극 스위칭. ③ 가속을 늦추거나 감속을 키운다: 큰 관성, 고속 여자기(E′ 상승), 고속 밸브 응동(Pm 감소), 제동 저항기(Pe 증가).</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.11 강의자료 38쪽(표현을 조금 줄임), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 시험 문제는 학생 복원본과 모의고사다. 숫자는 전부 코드로 다시 계산했다. 과제 11.4, 11.14의 풀이는 싣지 않았다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 필기: 2쪽 AVR은 P,V가 아니라 <b>V와 Q</b>. 교재: 예제 11.3(b) 2.4628 → <b>2.4638</b>.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
