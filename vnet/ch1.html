@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차네트워킹 Ch.1 — 컴퓨터 네트워크와 인터넷 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자동차네트워킹 Ch.1 — 컴퓨터 네트워크와 인터넷 · 통합 해설</h1>
+<div class="intro">인터넷이 무엇으로 되어 있고, <b>데이터 하나가 목적지에 닿기까지 시간이 얼마나 걸리는지</b> 계산하는 장. 말은 많지만 시험에 나오는 계산은 거의 하나다: <b>L/R(밀어내는 시간)과 d/s(날아가는 시간)를 언제 몇 번 더하느냐.</b> 매년 중간고사 1번이 이 장이다.</div><div class="key"><b>시간이 없으면</b> 0부 → 22쪽(store-and-forward) → 37~39쪽(네 가지 지연) → 44쪽(병목) → 49·51쪽(계층) → <b>부록 기출 5문제</b>.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 단위와 두 가지 시간 · 이 장의 전부</a><b class="pt">1.1 인터넷이란</b><a href="#s1">1~2쪽 · 인터넷의 규모</a><a href="#s3">3~5쪽 · Chapter 1 roadmap</a><a href="#s6">6~7쪽 · “Nuts and bolts” view — 부품으로 보기</a><a href="#s8">8쪽 · A service view — 서비스로 보기</a><a href="#s9">9~10쪽 · What’s a protocol?</a><b class="pt">1.2 네트워크의 가장자리</b><a href="#s12">11~12쪽 · A closer look at network structure</a><a href="#s13">13쪽 · Access networks and physical media</a><a href="#s14">14쪽 · Enterprise access networks (Ethernet)</a><a href="#s15">15쪽 · Wireless access networks</a><a href="#s16">16쪽 · Host: sends packets of data</a><a href="#s17">17~19쪽 · Physical media</a><b class="pt">1.3 네트워크의 중심</b><a href="#s21">20~21쪽 · The network core</a><a href="#s22">22쪽 · Store-and-forward — 가장 중요한 쪽</a><a href="#s23">23쪽 · Queueing delay, loss</a><a href="#s24">24쪽 · Two key network-core functions</a><a href="#s25">25~34쪽 · Internet structure: network of networks</a><b class="pt">1.4 지연, 손실, 수율</b><a href="#s36">35~36쪽 · How do loss and delay occur?</a><a href="#s37">37~38쪽 · Four sources of packet delay</a><a href="#s39">39쪽 · Queueing delay (revisited)</a><a href="#s40">40~41쪽 · “Real” Internet delays and routes</a><a href="#s42">42쪽 · Packet loss</a><a href="#s43">43~45쪽 · Throughput</a><b class="pt">1.5 프로토콜 계층</b><a href="#s47">46~48쪽 · Protocol “layers”, Why layering?</a><a href="#s49">49쪽 · Internet protocol stack</a><a href="#s50">50쪽 · ISO/OSI reference model</a><a href="#s51">51쪽 · Encapsulation — 봉투 안의 봉투</a><a href="#s52">52쪽 · Introduction: summary</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — 전송 시간 계산 · 중간고사 1번 계열</a><a href="#e2" class=apx>기출 — 대기와 확률</a><a href="#e4" class=apx>한 장 요약과 서술형</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 단위와 두 가지 시간<small>이 장의 전부</small></h2>
+<div class="tw"><table><tr><th></th><th>뜻</th><th>조심</th></tr><tr><td>bit / Byte</td><td>1 Byte = 8 bit</td><td>파일 크기는 Byte, 속도는 bit</td></tr><tr><td>K, M, G</td><td>10³, 10⁶, 10⁹</td><td>100 Mbps = 1초에 10⁸ bit</td></tr><tr><td>L/R</td><td>길이 L인 패킷을 속도 R로 <b>밀어내는</b> 시간</td><td>링크 길이와 무관</td></tr><tr><td>d/s</td><td>첫 비트가 거리 d를 <b>날아가는</b> 시간</td><td>패킷 크기와 무관</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> 고속도로 톨게이트를 떠올린다. 차 10대가 요금소를 <b>한 대씩 빠져나가는 시간</b>이 L/R, 빠져나간 차가 <b>다음 요금소까지 달리는 시간</b>이 d/s다.</div>
+<h2 id="s1">1~2쪽<small>인터넷의 규모</small></h2>
+<div class="row"><div class="orig">Internet Host Count (1970~2018) / Average Utilization of IPv4 Address</div><div class="exp">연결된 기기 수가 로그 눈금에서도 계속 올라 10억을 넘었다. 주소가 모자라는 문제(IPv4 고갈)는 Ch.4에서 다룬다.</div></div>
+<h2 id="s3">3~5쪽<small>Chapter 1 roadmap</small></h2>
+<div class="row"><div class="orig">Computer Networking: A Top Down Approach, Kurose & Ross. 1.1 what is the Internet? 1.2 network edge 1.3 network core 1.4 delay, loss, throughput in networks 1.5 protocol layers, service models</div><div class="exp"><b>Top-down</b>: 사용자가 보는 응용(웹)부터 시작해 아래로 내려간다.</div></div>
+<h2 id="s6">6~7쪽<small>“Nuts and bolts” view — 부품으로 보기</small></h2>
+<div class="row"><div class="orig">millions of connected computing devices: hosts = end systems, running network apps. communication links: fiber, copper, radio, satellite; transmission rate: bandwidth. Packet switches: forward packets (chunks of data): routers and switches. Internet: “network of networks”, Interconnected ISPs. protocols control sending, receiving of msgs. Internet standards: RFC, IETF</div><div class="exp"><b>호스트</b>(끝에 있는 기기), <b>링크</b>(선이나 전파), <b>패킷 스위치</b>(중간에서 넘겨주는 장치), 이 셋이 전부다.</div></div>
+<div class="note"><b>필기</b> bandwidth에 <span class="hand">대역폭 : 전송률</span>, packet switch에 "패킷을 전달하는 장치", protocol에 "데이터 전송 규칙". 맞다.</div>
+<h2 id="s8">8쪽<small>A service view — 서비스로 보기</small></h2>
+<div class="row"><div class="orig">Infrastructure that provides services to applications: Web, VoIP, email, games … provides programming interface to apps: hooks that allow sending and receiving app programs to “connect” to Internet</div><div class="exp">같은 인터넷을 <b>앱이 쓰는 기반 시설</b>로 본 것. 우체국의 창구에 해당하는 게 programming interface(소켓, Ch.2)다.</div></div>
+<h2 id="s9">9~10쪽<small>What’s a protocol?</small></h2>
+<div class="row"><div class="orig">protocols define format, order of msgs sent and received among network entities, and actions taken on msg transmission, receipt</div><div class="exp"><b>형식, 순서, 행동.</b> 이 세 단어가 정의다.</div></div>
+<div class="note"><b>필기</b> format에 <span class="hand">형식</span>, order에 <span class="hand">순서</span>, actions에 <span class="hand">행동</span>. 정확하다.</div>
+<h2 id="s12">11~12쪽<small>A closer look at network structure</small></h2>
+<div class="row"><div class="orig">network edge: hosts: clients and servers; servers often in data centers. access networks, physical media: wired, wireless communication links. network core: interconnected routers, network of networks</div><div class="exp"><b>edge</b> = 쓰는 기기, <b>access</b> = 첫 라우터까지 들어가는 길, <b>core</b> = 라우터끼리의 그물.</div></div>
+<div class="note"><b>필기</b> 그림에 선을 그어 <span class="hand">edge</span> / <span class="hand">core</span>를 나눴다.</div>
+<h2 id="s13">13쪽<small>Access networks and physical media</small></h2>
+<div class="row"><div class="orig">Q: How to connect end systems to edge router? residential access nets / institutional access networks / mobile access networks. keep in mind: bandwidth (bits per second) of access network? shared or dedicated?</div><div class="exp">첫 관문. 여기 속도가 보통 전체 속도를 정한다.</div></div>
+<div class="note"><b>필기</b> bandwidth = 전송 가능한 속도(bps). shared 아래에 Wi-Fi 등을 적고 <span class="hand">가령 100M, 10명이면 공유해서 사용</span>이라는 뜻의 메모, dedicated는 유선. 맞다: 공유면 사람이 늘수록 내 몫이 준다.</div>
+<h2 id="s14">14쪽<small>Enterprise access networks (Ethernet)</small></h2>
+<div class="row"><div class="orig">typically used in companies, universities, etc. 10 Mbps, 100Mbps, 1Gbps, 10Gbps transmission rates. today, end systems typically connect into Ethernet switch</div><div class="exp">스위치가 건물 안을 묶고, 라우터가 바깥(ISP)으로 내보낸다.</div></div>
+<h2 id="s15">15쪽<small>Wireless access networks</small></h2>
+<div class="row"><div class="orig">shared wireless access network connects end system to router via base station aka “access point”. wireless LANs: within building (100 ft), 802.11b/g (WiFi): 11, 54 Mbps. wide-area wireless access: provided by telco (cellular) operator, 10’s km, between 1 and 10 Mbps, 3G, 4G: LTE</div><div class="exp">숫자는 2012년 교재 기준이라 지금보다 훨씬 작다. 구분만 기억한다: <b>Wi-Fi = 건물 안, 셀룰러 = 넓은 지역.</b></div></div>
+<h2 id="s16">16쪽<small>Host: sends packets of data</small></h2>
+<div class="row"><div class="orig">takes application message; breaks into smaller chunks, known as packets, of length L bits; transmits packet into access network at transmission rate R. packet transmission delay = time needed to transmit L-bit packet into link = L (bits) / R (bits/sec)</div><div class="exp">메시지를 잘라 패킷으로 만들고 한 비트씩 밀어낸다.</div></div>
+<div class="eqb">d<sub>trans</sub> = <span class="f"><i>L</i><i>R</i></span></div>
+<div class="note"><b>필기</b> L = 패킷 길이, R = 전송률, 상자에 "packet transmission delay" 강조. 맞다.</div>
+<h2 id="s17">17~19쪽<small>Physical media</small></h2>
+<div class="row"><div class="orig">bit: propagates between transmitter/receiver pairs. guided media: signals propagate in solid media: copper, fiber, coax. unguided media: signals propagate freely, e.g., radio. twisted pair: Category 5: 100 Mbps, 1 Gbps Ethernet; Category 6: 10Gbps. coaxial cable: broadband, HFC. fiber optic cable: 10’s-100’s Gbps, low error rate, immune to electromagnetic noise. radio: reflection, obstruction by objects, interference; satellite: 270 msec end-end delay</div><div class="exp">신호가 지나가는 길.</div></div>
+<div class="tw"><table><tr><th>매체</th><th>특징</th></tr><tr><td>꼬임선(TP)</td><td>랜선. 두 가닥을 꼬아 잡음을 상쇄</td></tr><tr><td>동축</td><td>케이블 TV. 한 선에 여러 채널</td></tr><tr><td>광섬유</td><td>가장 빠르고 오류가 적다. 전자기 잡음에 강함</td></tr><tr><td>전파</td><td>선이 없다. 반사, 막힘, 간섭에 약함</td></tr><tr><td>위성</td><td><b>270ms</b>: 정지궤도 36,000km를 오르내리는 시간</td></tr></table></div>
+<h2 id="s21">20~21쪽<small>The network core</small></h2>
+<div class="row"><div class="orig">mesh of interconnected routers. packet-switching: hosts break application-layer messages into packets; forward packets from one router to the next, across links on path from source to destination; each packet transmitted at full link capacity</div><div class="exp"><b>각 패킷은 링크의 속도 전부를 쓴다.</b> 대신 나눠 쓰는 건 시간이다(순서대로).</div></div>
+<div class="note"><b>필기</b> 옆에 <span class="hand">forwarding vs. routing</span>. 24쪽에서 구분한다.</div>
+<h2 id="s22">22쪽<small>Store-and-forward — 가장 중요한 쪽</small></h2>
+<div class="row"><div class="orig">takes L/R seconds to transmit (push out) L-bit packet into link at R bps. store and forward: entire packet must arrive at router before it can be transmitted on next link. end-end delay = 2L/R (assuming zero propagation delay). L = 7.5 Mbits, R = 1.5 Mbps: one-hop transmission delay = 5 sec</div><div class="exp">라우터는 <b>패킷을 끝까지 다 받은 뒤에야</b> 다음으로 보낸다. 그래서 링크를 하나 지날 때마다 L/R이 한 번씩 붙는다.</div></div>
+<figure><svg viewBox="0 0 440 175" style="max-width:440px" role="img"><text x="18" y="56" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">링크 1</text><line x1="75" y1="64" x2="420" y2="64" stroke="#9aa6b4" stroke-width="1.5" stroke-dasharray=""/><rect x="80" y="40" width="58" height="22" fill="#2563b8" fill-opacity=".22" stroke="#2563b8"/><text x="109" y="56" fill="#2563b8" font-size="12" text-anchor="middle" font-weight="400">패킷 1</text><rect x="140" y="40" width="58" height="22" fill="#2f7d4a" fill-opacity=".22" stroke="#2f7d4a"/><text x="169" y="56" fill="#2f7d4a" font-size="12" text-anchor="middle" font-weight="400">패킷 2</text><rect x="200" y="40" width="58" height="22" fill="#c0392b" fill-opacity=".22" stroke="#c0392b"/><text x="229" y="56" fill="#c0392b" font-size="12" text-anchor="middle" font-weight="400">패킷 3</text><text x="18" y="96" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">링크 2</text><line x1="75" y1="104" x2="420" y2="104" stroke="#9aa6b4" stroke-width="1.5" stroke-dasharray=""/><rect x="140" y="80" width="58" height="22" fill="#2563b8" fill-opacity=".22" stroke="#2563b8"/><text x="169" y="96" fill="#2563b8" font-size="12" text-anchor="middle" font-weight="400">패킷 1</text><rect x="200" y="80" width="58" height="22" fill="#2f7d4a" fill-opacity=".22" stroke="#2f7d4a"/><text x="229" y="96" fill="#2f7d4a" font-size="12" text-anchor="middle" font-weight="400">패킷 2</text><rect x="260" y="80" width="58" height="22" fill="#c0392b" fill-opacity=".22" stroke="#c0392b"/><text x="289" y="96" fill="#c0392b" font-size="12" text-anchor="middle" font-weight="400">패킷 3</text><text x="18" y="136" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">링크 3</text><line x1="75" y1="144" x2="420" y2="144" stroke="#9aa6b4" stroke-width="1.5" stroke-dasharray=""/><rect x="200" y="120" width="58" height="22" fill="#2563b8" fill-opacity=".22" stroke="#2563b8"/><text x="229" y="136" fill="#2563b8" font-size="12" text-anchor="middle" font-weight="400">패킷 1</text><rect x="260" y="120" width="58" height="22" fill="#2f7d4a" fill-opacity=".22" stroke="#2f7d4a"/><text x="289" y="136" fill="#2f7d4a" font-size="12" text-anchor="middle" font-weight="400">패킷 2</text><rect x="320" y="120" width="58" height="22" fill="#c0392b" fill-opacity=".22" stroke="#c0392b"/><text x="349" y="136" fill="#c0392b" font-size="12" text-anchor="middle" font-weight="400">패킷 3</text><text x="248" y="164" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">한 칸 = L/R. 패킷 3개, 링크 3개 → 5칸</text></svg><figcaption>계단 모양. 첫 패킷이 링크 수만큼, 나머지는 하나당 한 칸씩</figcaption></figure>
+<div class="key"><b>공식</b> 링크 N개, 패킷 P개: <span class="eq">T = (N+P−1)<span class="f"><i>L</i><i>R</i></span></span>. 전파 지연이 있으면 <span class="eq">+N·d<sub>prop</sub></span>. <b>중간고사 1번은 거의 이 식의 변형이다.</b></div>
+<div class="note"><b>필기</b> <span class="hand">전송하려는 패킷 하나의 모든 비트가 라우터에 도착해야 라우터가 다음 링크로 보냄</span>. 정확한 정의다.</div>
+<h2 id="s23">23쪽<small>Queueing delay, loss</small></h2>
+<div class="row"><div class="orig">If arrival rate (in bits) to link exceeds transmission rate of link for a period of time: packets will queue, wait to be transmitted on link; packets can be dropped (lost) if memory (buffer) fills up</div><div class="exp">들어오는 쪽 100 Mb/s, 나가는 쪽 1.5 Mb/s면 줄이 생기고, 줄 설 자리가 없으면 버려진다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">host→라우터 속도(arrival) &gt; 라우터→링크 속도(transmission)</span>, 버퍼가 다 차면 들어온 패킷을 버린다. 맞다.</div>
+<h2 id="s24">24쪽<small>Two key network-core functions</small></h2>
+<div class="row"><div class="orig">routing: determines source-destination route taken by packets (routing algorithms). forwarding: move packets from router’s input to appropriate router output (local forwarding table)</div><div class="exp">이름이 비슷하지만 하는 일이 다르다.</div></div>
+<div class="note"><b>필기</b> routing = 어떤 경로로 보낼지 결정, forwarding = 라우터 → 다음 노드로 패킷을 넘김. 맞다.</div>
+<div class="fig"><b>내비와 교차로</b> <b>Routing</b>은 출발 전에 내비가 전체 길을 짜는 것(전역, 느림). <b>Forwarding</b>은 교차로마다 표지판을 보고 핸들을 꺾는 것(지역, 빠름). Ch.4가 forwarding, Ch.5가 routing이다.</div>
+<h2 id="s25">25~34쪽<small>Internet structure: network of networks</small></h2>
+<div class="row"><div class="orig">End systems connect to Internet via access ISPs. Access ISPs in turn must be interconnected. connecting each access ISP to each other directly doesn’t scale: O(N²) connections. → global transit ISP → competitors → Internet exchange point (IXP), peering link → regional networks → content provider networks (e.g., Google). at center: “tier-1” commercial ISPs, content provider network: private network that connects its data centers to Internet, often bypassing tier-1, regional ISPs</div><div class="exp">열 쪽에 걸친 그림이 하는 말은 하나다. <b>모두를 직접 잇는 건 불가능하니 층을 만들었다.</b></div></div>
+<div class="tw"><table><tr><th>이름</th><th>하는 일</th></tr><tr><td>access ISP</td><td>집·학교를 인터넷에 연결 (지역 통신사)</td></tr><tr><td>regional ISP</td><td>동네 ISP들을 모아 위로 연결</td></tr><tr><td>tier-1 ISP</td><td>나라와 대륙을 잇는 꼭대기</td></tr><tr><td>IXP</td><td>ISP들이 만나 서로 트래픽을 교환하는 장소</td></tr><tr><td>peering</td><td>대등한 ISP끼리 <b>서로 돈을 받지 않고</b> 직접 연결</td></tr><tr><td>content provider</td><td>구글처럼 자기 망을 깔아 사용자 가까이 가는 회사</td></tr></table></div>
+<div class="note"><b>필기</b> O(N²)에 "사용자가 많으면 불가능", peering link에 "서로 직접 전달", 구글에 "자체 개발 네트워크". 맞다.</div>
+<h2 id="s36">35~36쪽<small>How do loss and delay occur?</small></h2>
+<div class="row"><div class="orig">packets queue in router buffers: packet arrival rate to link (temporarily) exceeds output link capacity; packets queue, wait for turn</div><div class="exp"><b>평균은 괜찮아도 잠깐 몰리면</b> 줄이 생긴다.</div></div>
+<h2 id="s37">37~38쪽<small>Four sources of packet delay</small></h2>
+<div class="row"><div class="orig">d<sub>nodal</sub> = d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub>. d<sub>proc</sub>: check bit errors, determine output link, typically &lt; msec. d<sub>queue</sub>: time waiting at output link for transmission, depends on congestion level of router. d<sub>trans</sub> = L/R. d<sub>prop</sub> = d/s, s: propagation speed in medium (~2x10⁸ m/sec). d<sub>trans</sub> and d<sub>prop</sub> very different</div><div class="exp">라우터 하나를 지날 때 붙는 시간 네 가지.</div></div>
+<div class="tw"><table><tr><th>지연</th><th>무엇</th><th>무엇에 달렸나</th></tr><tr><td>처리 proc</td><td>오류 검사, 나갈 문 찾기</td><td>장비 성능 (보통 무시)</td></tr><tr><td>대기 queue</td><td>줄 서기</td><td><b>혼잡도</b> (유일하게 들쭉날쭉)</td></tr><tr><td>전송 trans</td><td><b>L/R</b> 밀어내기</td><td>패킷 길이, 링크 속도</td></tr><tr><td>전파 prop</td><td><b>d/s</b> 날아가기</td><td>거리, 매체 속도</td></tr></table></div>
+<div class="note"><b>필기</b> 대기 지연 옆에 <span class="hand">링크 사용률 ρ = traffic/capacity</span>, <span class="hand"><span class="eq">d<sub>queue</sub> = <span class="f"><i>ρ</i><i>1−ρ</i></span>·<span class="f"><i>L</i><i>R</i></span></span></span>. 슬라이드에 없는 식인데, 도착이 무작위인 경우(M/M/1)의 평균이고 <b>2026 중간 1번에 이 식이 그대로 나왔다.</b></div>
+<h2 id="s39">39쪽<small>Queueing delay (revisited)</small></h2>
+<div class="row"><div class="orig">R: link bandwidth (bps), L: packet length (bits), a: average packet arrival rate. traffic intensity = La/R. La/R ~ 0: avg. queueing delay small. La/R → 1: avg. queueing delay large. La/R &gt; 1: more “work” arriving than can be serviced, average delay infinite!</div><div class="exp">ρ가 1에 가까워지면 줄이 <b>폭발적으로</b> 길어진다.</div></div>
+<figure><svg viewBox="0 0 420 175" style="max-width:420px" role="img"><line x1="46" y1="150" x2="310" y2="150" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray=""/><line x1="46" y1="150" x2="46" y2="15" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray=""/><text x="318" y="155" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">ρ = La/R</text><text x="80" y="14" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">평균 대기</text><polyline points="46.0,150.0 48.8,149.9 51.6,149.8 54.4,149.7 57.2,149.5 60.0,149.4 62.7,149.3 65.5,149.2 68.3,149.0 71.1,148.9 73.9,148.8 76.7,148.6 79.5,148.5 82.3,148.3 85.1,148.2 87.8,148.0 90.6,147.8 93.4,147.7 96.2,147.5 99.0,147.3 101.8,147.1 104.6,146.9 107.4,146.7 110.2,146.5 113.0,146.3 115.8,146.1 118.5,145.9 121.3,145.7 124.1,145.4 126.9,145.2 129.7,144.9 132.5,144.6 135.3,144.4 138.1,144.1 140.9,143.8 143.7,143.5 146.4,143.2 149.2,142.8 152.0,142.5 154.8,142.1 157.6,141.7 160.4,141.3 163.2,140.9 166.0,140.5 168.8,140.1 171.6,139.6 174.3,139.1 177.1,138.6 179.9,138.0 182.7,137.4 185.5,136.8 188.3,136.2 191.1,135.5 193.9,134.8 196.7,134.0 199.5,133.2 202.2,132.3 205.0,131.3 207.8,130.3 210.6,129.3 213.4,128.1 216.2,126.8 219.0,125.5 221.8,124.0 224.6,122.4 227.3,120.6 230.1,118.7 232.9,116.5 235.7,114.2 238.5,111.5 241.3,108.5 244.1,105.1 246.9,101.2 249.7,96.7 252.5,91.5 255.2,85.4 258.0,78.0 260.8,68.9 263.6,57.6 266.4,43.1 269.2,23.8" fill="none" stroke="#2563b8" stroke-width="2.6"/><line x1="286" y1="150" x2="286" y2="18" stroke="#c0392b" stroke-width="1.4" stroke-dasharray=""/><text x="286" y="168" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">1</text><text x="166" y="168" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">0.5</text><line x1="166" y1="147" x2="166" y2="153" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/></svg><figcaption>ρ가 0.5에서 0.9로 가면 대기는 1배에서 9배로 뛴다</figcaption></figure>
+<div class="note"><b>필기</b> <span class="hand">ρ = 트래픽/용량 → 0.4인데도 congestion 발생?</span> 실제 트래픽에는 burst가 있어서 처리 속도 100Mbps인데 순간 150Mbps가 들어오면 큐가 생기고 일부가 손실된다. <b>좋은 지적이고 맞다.</b> ρ는 평균일 뿐이다.</div>
+<h2 id="s40">40~41쪽<small>“Real” Internet delays and routes</small></h2>
+<div class="row"><div class="orig">traceroute program: provides delay measurement from source to router along end-end Internet path towards destination. sends three packets that will reach router i on path towards destination; router i will return packets to sender; sender times interval between transmission and reply. … 22 ms → 104 ms (trans-oceanic link). * means no response</div><div class="exp">명령창에서 <b>tracert</b>(윈도우)로 직접 해 볼 수 있다. 중간에 22ms에서 104ms로 뛴 곳이 <b>대서양을 건넌 구간</b>이다(전파 지연).</div></div>
+<h2 id="s42">42쪽<small>Packet loss</small></h2>
+<div class="row"><div class="orig">queue (aka buffer) preceding link in buffer has finite capacity. packet arriving to full queue dropped (aka lost). lost packet may be retransmitted by previous node, by source end system, or not at all</div><div class="exp">줄 설 자리가 다 차면 버린다.</div></div>
+<div class="note"><b>필기</b> queue = buffer, 가득 차면 손실, ① 이전 노드나 ② 출발지가 재전송할 수 있다. 맞다. ①은 Wi-Fi 같은 링크 계층(Ch.6~7), ②는 TCP(Ch.3), 아예 안 하는 것은 UDP다.</div>
+<h2 id="s43">43~45쪽<small>Throughput</small></h2>
+<div class="row"><div class="orig">throughput: rate (bits/time unit) at which bits transferred between sender/receiver. instantaneous / average. R<sub>s</sub> &lt; R<sub>c</sub>, R<sub>s</sub> &gt; R<sub>c</sub>: What is average end-end throughput? bottleneck link: link on end-end path that constrains end-end throughput. per-connection end-end throughput: min(R<sub>c</sub>, R<sub>s</sub>, R/10). in practice: R<sub>c</sub> or R<sub>s</sub> is often bottleneck</div><div class="exp">굵기가 다른 관을 이으면 <b>가장 가는 관</b>이 흐름을 정한다.</div></div>
+<div class="eqb">수율 = min(R<sub>1</sub>, R<sub>2</sub>, …)</div>
+<div class="note"><b>필기</b> <span class="hand">min(R₁, R₂, R₃ …)이 bottleneck link</span>. R<sub>s</sub> &gt; R<sub>c</sub>면 링크가 병목이 되어 큐와 혼잡이 생긴다. 맞다.</div>
+<h2 id="s47">46~48쪽<small>Protocol “layers”, Why layering?</small></h2>
+<div class="row"><div class="orig">Networks are complex, with many “pieces”. explicit structure allows identification, relationship of complex system’s pieces. modularization eases maintenance, updating of system: change of implementation of layer’s service transparent to rest of system. layering considered harmful?</div><div class="exp"><b>층을 나누면 한 층만 바꿔 끼울 수 있다.</b> 유선을 Wi-Fi로 바꿔도 웹 브라우저는 그대로다.</div></div>
+<div class="note"><b>필기</b> 층을 나눈 것의 단점으로 <span class="hand">① 기능 중복 ② 비효율 ③ 계층 구분이 애매</span>. 맞다. 예: 오류 검사를 링크, IP, TCP에서 각각 또 한다.</div>
+<h2 id="s49">49쪽<small>Internet protocol stack</small></h2>
+<div class="row"><div class="orig">application: supporting network applications (FTP, SMTP, HTTP). transport: process-process data transfer (TCP, UDP). network: routing of datagrams from source to destination (IP, routing protocols). link: data transfer between neighboring network elements (Ethernet, 802.11 (WiFi), PPP). physical: bits “on the wire”</div><div class="exp"><b>위에서 아래로 다섯 층.</b> 순서와 이름은 외운다.</div></div>
+<div class="tw"><table><tr><th>층</th><th>하는 일</th><th>데이터 이름</th><th>이 과목</th></tr><tr><td>응용</td><td>앱끼리의 대화</td><td>message</td><td>Ch.2</td></tr><tr><td>전송</td><td><b>프로세스</b>에서 프로세스로</td><td>segment</td><td>Ch.3</td></tr><tr><td>네트워크</td><td><b>호스트</b>에서 호스트로</td><td>datagram</td><td>Ch.4, 5</td></tr><tr><td>링크</td><td><b>옆 장치</b>까지</td><td>frame</td><td>Ch.6, 7, 차량망</td></tr><tr><td>물리</td><td>비트를 신호로</td><td>bit</td><td>–</td></tr></table></div>
+<div class="note"><b>필기</b> FTP 파일 전송, SMTP 메일 전송, HTTP 웹페이지 전송. TCP는 <span class="hand">loss 발생 시 재전달 요청</span>, UDP는 loss가 생길 수 있지만 빠름(DNS). transport·network 묶음에 <span class="hand">CORE</span>. 맞다.</div>
+<div class="fig"><b>택배로 외우기</b> 응용 = 편지 내용, 전송 = 몇 호 누구 앞(포트 번호), 네트워크 = 건물 주소(IP), 링크 = 다음 물류센터까지 트럭, 물리 = 도로.</div>
+<h2 id="s50">50쪽<small>ISO/OSI reference model</small></h2>
+<div class="row"><div class="orig">presentation: allow applications to interpret meaning of data, e.g., encryption, compression, machine-specific conventions. session: synchronization, checkpointing, recovery of data exchange. Internet stack “missing” these layers! these services, if needed, must be implemented in application</div><div class="exp">OSI는 7층, 인터넷은 5층. 빠진 두 층(표현, 세션)은 <b>필요하면 앱이 알아서</b> 한다.</div></div>
+<h2 id="s51">51쪽<small>Encapsulation — 봉투 안의 봉투</small></h2>
+<div class="row"><div class="orig">message M → segment H<sub>t</sub> M → datagram H<sub>n</sub> H<sub>t</sub> M → frame H<sub>l</sub> H<sub>n</sub> H<sub>t</sub> M. switch: link, physical. router: network, link, physical</div><div class="exp">내려갈 때마다 <b>자기 층의 머리말(헤더)</b>을 하나씩 붙이고, 올라갈 때 하나씩 뗀다.</div></div>
+<figure><svg viewBox="0 0 400 155" style="max-width:400px" role="img"><text x="20" y="32" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">message</text><rect x="230" y="14" width="120" height="25" fill="#f3f5f8" stroke="#5b6472"/><text x="290" y="31" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">M (내용)</text><text x="20" y="66" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">segment</text><rect x="196" y="48" width="34" height="25" fill="#2563b8" fill-opacity=".18" stroke="#2563b8"/><text x="213" y="65" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">Hₜ</text><rect x="230" y="48" width="120" height="25" fill="#f3f5f8" stroke="#5b6472"/><text x="290" y="65" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">M (내용)</text><text x="20" y="100" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">datagram</text><rect x="162" y="82" width="34" height="25" fill="#2f7d4a" fill-opacity=".18" stroke="#2f7d4a"/><text x="179" y="99" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">Hₙ</text><rect x="196" y="82" width="34" height="25" fill="#2563b8" fill-opacity=".18" stroke="#2563b8"/><text x="213" y="99" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">Hₜ</text><rect x="230" y="82" width="120" height="25" fill="#f3f5f8" stroke="#5b6472"/><text x="290" y="99" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">M (내용)</text><text x="20" y="134" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">frame</text><rect x="128" y="116" width="34" height="25" fill="#c0392b" fill-opacity=".18" stroke="#c0392b"/><text x="145" y="133" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">Hₗ</text><rect x="162" y="116" width="34" height="25" fill="#2f7d4a" fill-opacity=".18" stroke="#2f7d4a"/><text x="179" y="133" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">Hₙ</text><rect x="196" y="116" width="34" height="25" fill="#2563b8" fill-opacity=".18" stroke="#2563b8"/><text x="213" y="133" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">Hₜ</text><rect x="230" y="116" width="120" height="25" fill="#f3f5f8" stroke="#5b6472"/><text x="290" y="133" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">M (내용)</text></svg><figcaption>층을 내려갈수록 머리말이 하나씩 늘어난다</figcaption></figure>
+<div class="note"><b>필기</b> 라우터 옆 <span class="hand">어디로 가야 할지 결정?</span>, 스위치에 "H<sub>l</sub> 확인만 함". 맞다: <b>스위치는 2층까지, 라우터는 3층까지</b> 뜯어 본다.</div>
+<div class="exam"><b>시험</b> 2024 기말 5번(라우터를 지날 때 MAC 주소가 어떻게 바뀌나)이 이 그림의 응용이다. 라우터에서 H<sub>l</sub>은 <b>새것으로 갈아 끼운다.</b></div>
+<h2 id="s52">52쪽<small>Introduction: summary</small></h2>
+<div class="row"><div class="orig">Internet overview / what’s a protocol? / network edge, core, access network / performance: loss, delay, throughput / layering, service models</div><div class="exp">시험용으로는 L/R 계산과 다섯 계층, 이 둘이다.</div></div>
+<h2 id="e1">기출 — 전송 시간 계산<small>중간고사 1번 계열</small></h2>
+<h3>2023 중간 1번 — 한 덩어리 vs 쪼개기</h3>
+<div class="sol"><div class="solh">문제</div>M = 10⁸ bit, 스위치 2개(링크 3개), 각 링크 R = 1 Gbps. 전파·대기·처리는 무시. (a) 통째로 보낼 때와 10⁵ bit 패킷으로 나눌 때 (b) 통째로 보낼 때 비트오류율 2×10⁻⁹, 노드마다 성공할 때까지 재전송하면 평균 시간은?</div>
+<div class="sol"><div class="solh">(a)</div>통째: <span class="eq">3×<span class="f"><i>10<sup>8</sup></i><i>10<sup>9</sup></i></span> = </span> <b>300 ms</b><br>쪼개기: 패킷 1000개, 하나에 0.1ms → <span class="eq">(3+1000−1)×0.1 = </span> <b>100.2 ms</b><br>쪼개면 세 링크가 <b>동시에</b> 일하기 때문에 약 3배 빠르다.</div>
+<div class="sol"><div class="solh">(b)</div>패킷이 깨질 확률 <span class="eq">1−(1−e)<sup>M</sup> ≈ Me = 0.2</span>. 성공까지 평균 횟수 <span class="eq"><span class="f"><i>1</i><i>1−0.2</i></span> = 1.25</span> → 300×1.25 = <b>375 ms</b></div>
+<h3>2024 중간 1번 — 회선 교환 vs 패킷 교환</h3>
+<div class="sol"><div class="solh">문제</div>M bit를 링크 K개(각 R bps, 전파 T<sub>p</sub>)로. (a) C bit 설정 메시지를 보내고 같은 크기의 응답을 받은 뒤 회선으로 전송 (b) L bit씩 나누고 헤더 H를 붙여 패킷으로 (c) (b)를 최소로 하는 L</div>
+<div class="sol"><div class="solh">(a)</div>설정과 응답은 store-and-forward로 왕복: <span class="eq">2K(<span class="f"><i>C</i><i>R</i></span>+T<sub>p</sub>)</span>. 회선이 열리면 중간에 멈추지 않고 한 번에: <span class="eq"><span class="f"><i>M</i><i>R</i></span>+KT<sub>p</sub></span><br><b><span class="eq">T<sub>CS</sub> = 2K(<span class="f"><i>C</i><i>R</i></span>+T<sub>p</sub>)+<span class="f"><i>M</i><i>R</i></span>+KT<sub>p</sub></span></b></div>
+<div class="sol"><div class="solh">(b)</div><b><span class="eq">T<sub>PS</sub> = K(<span class="f"><i>L+H</i><i>R</i></span>+T<sub>p</sub>)+(<span class="f"><i>M</i><i>L</i></span>−1)<span class="f"><i>L+H</i><i>R</i></span></span></b> (첫 패킷 + 나머지 패킷)</div>
+<div class="sol"><div class="solh">(c)</div>L로 미분해 0: <span class="eq">K+<span class="f"><i>M</i><i>L</i></span>−1−<span class="f"><i>M(L+H)</i><i>L<sup>2</sup></i></span> = 0</span> → <span class="eq">(K−1)L<sup>2</sup> = MH</span> → <b><span class="eq">L<sub>opt</sub> = √(<span class="f"><i>MH</i><i>K−1</i></span>)</span></b><br>크면 store-and-forward 대기가 길고, 작으면 헤더 낭비가 크다. 그 균형점.</div>
+<h2 id="e2">기출 — 대기와 확률<small></small></h2>
+<h3>2022 중간 1번 — 리틀의 법칙</h3>
+<div class="sol"><div class="solh">문제</div>전송률 R, 패킷 길이 L, 도착률 A. (a) 부하 ρ (b) P(n) = (1−ρ)ρ<sup>n−1</sup>일 때 평균 N (c) N = A·D로 D를 쓰고, L = 8000 bit, R = 96 kbps, D ≤ 3/8초이려면 A<sub>max</sub>?</div>
+<div class="sol"><div class="solh">풀이</div>(a) <span class="eq">ρ = <span class="f"><i>AL</i><i>R</i></span></span> (b) N에서 ρN을 빼면 <span class="eq">N(1−ρ) = 1</span> → <b><span class="eq">N = <span class="f"><i>1</i><i>1−ρ</i></span></span></b><br>(c) <span class="eq">D = <span class="f"><i>1</i><i>A(1−ρ)</i></span> ≤ <span class="f"><i>3</i><i>8</i></span></span>, R/L = 12 → <span class="eq">A<sup>2</sup>−12A+32 ≤ 0</span> → 4 ≤ A ≤ 8 → <b>A<sub>max</sub> = 8 패킷/초</b></div>
+<div class="exam"><b>37쪽 식과 다른 이유</b> 보통의 M/M/1은 n이 <b>0부터</b>라 <span class="eq">N = <span class="f"><i>ρ</i><i>1−ρ</i></span></span>다. 이 문제는 P(n)을 n ≥ 1로 줬기 때문에 1/(1−ρ)가 된다. 문제에 준 확률을 그대로 따라야 한다. (보통 식을 쓰면 A<sub>max</sub> = 9.33이 나온다.)</div>
+<h3>2019 중간 1번 — 회선 부족 확률</h3>
+<div class="sol"><div class="solh">문제</div>가입자 N명, 회선 K개, 각자 확률 p로 사용. (a) 회선이 모자랄 확률 (b) 정규분포로 근사해 1% 이하가 되는 최소 K</div>
+<div class="sol"><div class="solh">풀이</div>(a) 동시에 쓰는 사람 수가 이항분포: <b><span class="eq">P = Σ<sub>i=K+1</sub><sup>N</sup> {}<sub>N</sub>C<sub>i</sub> p<sup>i</sup>(1−p)<sup>N−i</sup></span></b><br>(b) 평균 Np, 분산 Np(1−p). 위쪽 1%의 z값은 2.33 → <b><span class="eq">K<sub>min</sub> = ⌈Np+2.33√(Np(1−p))⌉</span></b><br>예: N = 100, p = 0.1 → 10+2.33×3 = 16.99 → 17회선</div>
+<div class="fig"><b>통계적 다중화</b> 100명에게 회선 100개가 아니라 <b>17개면 99% 충분하다.</b> 패킷 교환이 회선 교환보다 효율적인 이유가 이것이다.</div>
+<h3>2026 중간 1번</h3>
+<div class="sol"><div class="solh">안내</div>37쪽 필기의 대기 식을 쓰는 문제. 웹 캐시가 핵심이라 풀이는 Ch.2 부록에 두었다.</div>
+<h2 id="e4">한 장 요약과 서술형<small></small></h2>
+<div class="tw"><table><tr><th>상황</th><th>시간</th></tr><tr><td>패킷 1개, 링크 N개</td><td><span class="eq">N·<span class="f"><i>L</i><i>R</i></span></span></td></tr><tr><td>패킷 P개, 링크 N개</td><td><span class="eq">(N+P−1)·<span class="f"><i>L</i><i>R</i></span></span></td></tr><tr><td>+ 전파</td><td><span class="eq">+N·d<sub>prop</sub></span></td></tr><tr><td>평균 대기 (M/M/1)</td><td><span class="eq"><span class="f"><i>ρ</i><i>1−ρ</i></span>·<span class="f"><i>L</i><i>R</i></span></span></td></tr><tr><td>대기 + 전송</td><td><span class="eq"><span class="f"><i>1</i><i>1−ρ</i></span>·<span class="f"><i>L</i><i>R</i></span></span></td></tr><tr><td>수율</td><td>경로에서 가장 느린 링크</td></tr></table></div>
+<details class="q"><summary>패킷 교환과 회선 교환의 차이?</summary><div>회선 교환은 길을 미리 잡아 두고 혼자 쓴다(지연 일정, 놀면 낭비). 패킷 교환은 필요할 때만 나눠 쓴다(효율적, 몰리면 대기와 손실).</div></details>
+<details class="q"><summary>전송 지연과 전파 지연의 차이?</summary><div>L/R은 패킷을 링크에 밀어 넣는 시간(크기와 속도), d/s는 신호가 링크를 지나가는 시간(거리).</div></details>
+<details class="q"><summary>계층화의 장점과 단점?</summary><div>한 층을 바꿔도 다른 층에 영향이 없고 이해하기 쉽다. 대신 기능이 겹치고 헤더가 늘어 비효율이 생긴다.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 1 강의자료 52쪽(교재 Kurose & Ross의 슬라이드를 줄여 옮김, 이어지는 그림은 묶음), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 일부 작은 글씨는 뜻만 적었다. 기출은 2019·2022·2023·2024 중간이고, 답은 배포된 모범답안과 대조해 다시 계산했다(2019는 답안이 없어 직접 풀었다).</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
