@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차네트워킹 Ch.4 — 네트워크 계층 — 데이터 평면 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자동차네트워킹 Ch.4 — 네트워크 계층 — 데이터 평면 · 통합 해설</h1>
+<div class="intro">라우터 <b>한 대 안에서</b> 무슨 일이 일어나는가. 패킷이 들어오면 표를 보고 나갈 문을 고르고(forwarding), 줄을 세우고(scheduling), 내보낸다. 여기에 IP 주소를 나누는 법(서브넷), 주소가 모자랄 때의 세 가지 방법(DHCP, NAT, IPv6), 그리고 이 모든 걸 하나로 묶는 OpenFlow가 붙는다.</div><div class="key"><b>시간이 없으면</b> 0-1(이진수) → 17쪽(longest prefix) → 27~30쪽(스케줄링) → 37~40쪽(서브넷) → 53~57쪽(NAT) → 73~74쪽(OpenFlow) → 부록 기출.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 IP 주소와 /숫자 · 이 장의 산수</a><b class="pt">4.1 개요</b><a href="#s1">1~4쪽 · Network layer, two key functions</a><a href="#s5">5~7쪽 · Data plane, control plane</a><a href="#s8">8~11쪽 · Network service model</a><b class="pt">4.2 라우터 안</b><a href="#s13">12~15쪽 · Router architecture, input port</a><a href="#s16">16~18쪽 · Longest prefix matching</a><a href="#s19">19~22쪽 · Switching fabrics</a><a href="#s23">23쪽 · Input port queuing — HOL blocking</a><a href="#s24">24~26쪽 · Output ports, buffering</a><a href="#s27">27쪽 · Scheduling: FIFO</a><a href="#s28">28~30쪽 · Priority, Round Robin, WFQ</a><b class="pt">4.3 IP</b><a href="#s31">31~33쪽 · IP datagram format</a><a href="#s35">34~36쪽 · IP addressing: introduction</a><a href="#s37">37~39쪽 · Subnets</a><a href="#s40">40쪽 · CIDR</a><a href="#s41">41~48쪽 · DHCP</a><a href="#s49">49~50쪽 · Hierarchical addressing: route aggregation</a><a href="#s51">51쪽 · More specific routes</a><a href="#s52">52쪽 · IP addressing: the last word</a><a href="#s53">53~56쪽 · NAT: network address translation</a><a href="#s57">57쪽 · NAT is controversial</a><a href="#s59">58~61쪽 · IPv6</a><a href="#s62">62~65쪽 · Tunneling, adoption</a><b class="pt">4.4 일반화된 포워딩</b><a href="#s67">66~69쪽 · Generalized Forwarding and SDN</a><a href="#s70">70~72쪽 · Flow Table Entries, Examples</a><a href="#s73">73쪽 · OpenFlow abstraction — 네 장비가 하나로</a><a href="#s74">74쪽 · OpenFlow example</a><a href="#s75">75쪽 · Chapter 4: done!</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — 스케줄링 · 2022 기말 1번, 20점</a><a href="#e2" class=apx>기출 — OpenFlow 규칙</a><a href="#e4" class=apx>기출 — 주소 나누기</a><a href="#e5" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 IP 주소와 /숫자<small>이 장의 산수</small></h2>
+<div class="tw"><table><tr><th>표기</th><th>앞자리(고정)</th><th>뒷자리(자유)</th><th>주소 개수</th></tr><tr><td>/24</td><td>24비트</td><td>8비트</td><td>256</td></tr><tr><td>/25</td><td>25</td><td>7</td><td>128</td></tr><tr><td>/26</td><td>26</td><td>6</td><td><b>64</b></td></tr><tr><td>/27</td><td>27</td><td>5</td><td>32</td></tr><tr><td>/30</td><td>30</td><td>2</td><td>4</td></tr><tr><td>/31</td><td>31</td><td>1</td><td>2</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> IP는 32비트. <b>/숫자는 "앞에서 몇 비트까지가 동네 이름인가"</b>다. 남은 비트가 집 번호. 숫자가 1 커지면 동네 크기가 절반이 된다.</div>
+<div class="sol"><div class="solh">경계 찾기</div>마지막 칸이 /26이면 64씩 끊는다: 0, 64, 128, 192. 그래서 164.125.61.150은 .128/26 동네(128~191)에 산다.</div>
+<h2 id="s1">1~4쪽<small>Network layer, two key functions</small></h2>
+<div class="row"><div class="orig">transport segment from sending to receiving host. network layer protocols in every host, router. router examines header fields in all IP datagrams passing through it. forwarding: move packets from router’s input to appropriate router output. routing: determine route taken by packets from source to destination. analogy: taking a trip: forwarding: process of getting through single interchange; routing: process of planning trip from source to destination</div><div class="exp"><b>forwarding = 교차로 하나를 빠져나가기, routing = 여행 전체 계획.</b></div></div>
+<h2 id="s5">5~7쪽<small>Data plane, control plane</small></h2>
+<div class="row"><div class="orig">Data plane: local, per-router function, determines how datagram arriving on router input port is forwarded to router output port. Control plane: network-wide logic, determines how datagram is routed among routers along end-end path. two control-plane approaches: traditional routing algorithms: implemented in routers; software-defined networking (SDN): implemented in (remote) servers</div><div class="exp">일하는 층을 둘로 나눈다.</div></div>
+<div class="tw"><table><tr><th></th><th>데이터 평면</th><th>제어 평면</th></tr><tr><td>하는 일</td><td>표를 보고 <b>넘긴다</b></td><td>그 <b>표를 만든다</b></td></tr><tr><td>범위</td><td>라우터 하나</td><td>네트워크 전체</td></tr><tr><td>속도</td><td>나노초 (하드웨어)</td><td>밀리초 (소프트웨어)</td></tr><tr><td>배우는 곳</td><td>Ch.4</td><td>Ch.5</td></tr></table></div>
+<div class="note"><b>필기</b> 전통 방식에는 <span class="hand">모든 라우터에 routing 알고리즘</span>, SDN에는 <span class="hand">중앙집중</span>. 맞다.</div>
+<h2 id="s8">8~11쪽<small>Network service model</small></h2>
+<div class="row"><div class="orig">What service model for “channel” transporting datagrams from sender to receiver? Internet “best effort” service model: No guarantees on: successful datagram delivery to destination, timing or order of delivery, bandwidth available to end-end flow. ATM: CBR, VBR, ABR, UBR. simplicity of mechanism has allowed Internet to be widely deployed adopted</div><div class="exp">인터넷은 <b>아무것도 약속하지 않는다</b>(best effort = 최선은 다할게). 단순해서 이겼다. ATM은 많은 걸 보장했지만 복잡해서 밀려났다.</div></div>
+<h2 id="s13">12~15쪽<small>Router architecture, input port</small></h2>
+<div class="row"><div class="orig">routing processor / high-speed switching fabric / router input ports / router output ports. input port: line termination (physical) → link layer protocol (receive) → lookup, forwarding, queueing. goal: complete input port processing at ‘line speed’. destination-based forwarding: forward based only on destination IP address (traditional). generalized forwarding: forward based on any set of header field values</div><div class="exp"><b>들어오는 문에서 바로 표를 찾는다</b>("match plus action"). 표의 복사본이 문마다 있어 빠르다.</div></div>
+<div class="note"><b>필기</b> 목적지 IP만 보면 destination-based, 여러 헤더를 보면 generalized. 맞다. 뒤의 것이 67쪽 OpenFlow다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 13쪽 그림의 "high-<b>seed</b> switching fabric"은 high-<b>speed</b>, "opertes"는 operates의 오타다.</div>
+<h2 id="s16">16~18쪽<small>Longest prefix matching</small></h2>
+<div class="row"><div class="orig">longest prefix matching: when looking for forwarding table entry for given destination address, use longest address prefix that matches destination address. DA: 11001000 00010111 00010110 10100001 which interface? DA: 11001000 00010111 00011000 10101010 which interface? often performed using ternary content addressable memories (TCAMs)</div><div class="exp">규칙이 여러 개 맞으면 <b>가장 길게(자세히) 맞는 것</b>을 쓴다.</div></div>
+<div class="sol"><div class="solh">슬라이드 문제 풀기</div>표: 00010*** → 0, <b>00011000</b> → 1, 00011*** → 2, 나머지 → 3 (셋째 칸 기준)<br>첫째 00010110: 00010***에 맞음 → <b>0번</b><br>둘째 00011000: 1번(24비트)과 2번(21비트) <b>둘 다</b> 맞음 → 더 긴 <b>1번</b></div>
+<div class="note"><b>필기</b> <span class="hand">1, 2 둘 다지만 longest prefix인 1번</span>. 맞다.</div>
+<div class="fig"><b>쉽게 말하면</b> "부산 → 창고 A", "부산 금정구 → 창고 B"가 둘 다 있으면 금정구 택배는 B로 간다. <b>더 자세한 규칙이 이긴다.</b></div>
+<h2 id="s19">19~22쪽<small>Switching fabrics</small></h2>
+<div class="row"><div class="orig">transfer packet from input buffer to appropriate output buffer. three types: memory: packet copied to system’s memory, speed limited by memory bandwidth (2 bus crossings per datagram). bus: bus contention: switching speed limited by bus bandwidth. crossbar (interconnection network): overcome bus bandwidth limitations; fragmenting datagram into fixed length cells</div><div class="exp">들어온 문에서 나갈 문으로 옮기는 방법 셋.</div></div>
+<div class="tw"><table><tr><th>방식</th><th>비유</th><th>한계</th></tr><tr><td>메모리</td><td>물건을 창고에 넣었다 뺌</td><td>버스를 <b>두 번</b> 지남</td></tr><tr><td>버스</td><td>외길 하나</td><td>한 번에 하나만</td></tr><tr><td>크로스바</td><td>바둑판 도로</td><td><b>동시에 여러 개</b> (같은 출구만 아니면)</td></tr></table></div>
+<div class="note"><b>필기</b> 메모리 방식: <span class="hand">버스 2번 점유 → 버스가 10Gbps여도 throughput 5Gbps</span>. 맞는 계산이다.</div>
+<h2 id="s23">23쪽<small>Input port queuing — HOL blocking</small></h2>
+<div class="row"><div class="orig">fabric slower than input ports combined -&gt; queueing may occur at input queues. queueing delay and loss due to input buffer overflow! Head-of-the-Line (HOL) blocking: queued datagram at front of queue prevents others in queue from moving forward</div><div class="exp"><b>1차선 좌회전 차 때문에 뒤의 직진 차가 못 가는 상황.</b> 내가 갈 출구는 비었는데 앞사람 때문에 막힌다.</div></div>
+<div class="note"><b>필기</b> 앞 패킷이 막히면 뒤 패킷도 못 간다는 뜻의 설명. 맞다.</div>
+<h2 id="s24">24~26쪽<small>Output ports, buffering</small></h2>
+<div class="row"><div class="orig">buffering required when datagrams arrive from fabric faster than the transmission rate: Datagram (packets) can be lost due to congestion, lack of buffers. scheduling discipline chooses among queued datagrams for transmission: Priority scheduling – who gets best performance, network neutrality. How much buffering? RFC 3439 rule of thumb: “typical” RTT (say 250 msec) times link capacity C: C = 10 Gbps link: 2.5 Gbit buffer. recent recommendation: with N flows, buffering equal to RTT·C/√N</div><div class="exp">출구에서도 줄이 생긴다. <b>누구부터 내보낼까</b>가 스케줄링이다.</div></div>
+<div class="note"><b>필기</b> 빨간 상자에 가려진 글자(when datagrams arrive, than the transmission, discipline chooses among queued)를 직접 채워 넣었다. 맞다.</div>
+<h2 id="s27">27쪽<small>Scheduling: FIFO</small></h2>
+<div class="row"><div class="orig">FIFO (first in first out) scheduling: send in order of arrival to queue. discard policy: if packet arrives to full queue: who to discard? tail drop: drop arriving packet; priority: drop/remove on priority basis; random: drop/remove randomly</div><div class="exp">온 순서대로. 줄이 꽉 찼을 때 누구를 버릴지가 discard policy다.</div></div>
+<h2 id="s28">28~30쪽<small>Priority, Round Robin, WFQ</small></h2>
+<div class="row"><div class="orig">priority scheduling: send highest priority queued packet; multiple classes, with different priorities. Round Robin (RR): cyclically scan class queues, sending one complete packet from each class (if available). Weighted Fair Queuing (WFQ): generalized Round Robin; each class gets weighted amount of service in each cycle</div><div class="exp">시험에 그대로 나오는 세 방식.</div></div>
+<div class="tw"><table><tr><th>방식</th><th>규칙</th><th>비유</th><th>단점</th></tr><tr><td>Priority</td><td>높은 쪽이 있으면 항상 먼저</td><td>응급실</td><td>낮은 쪽이 <b>굶는다</b>(starvation)</td></tr><tr><td>RR</td><td>번갈아 하나씩</td><td>합류 차선 지퍼</td><td>급한 것도 차례를 기다림</td></tr><tr><td>WFQ</td><td>가중치만큼 (2:1이면 둘, 하나)</td><td>요금제별 창구</td><td>–</td></tr></table></div>
+<div class="note"><b>필기</b> priority 옆에 <span class="hand">starvation 문제</span>. 맞다. 28쪽 그림에서 "1번이 도는 중에는 3번이 와도 끼어들지 않는다"는 메모도 맞다(비선점).</div>
+<div class="key"><b>정리</b> 네 방식 모두 <b>쉬지 않고</b> 일하면(work-conserving) 전체 지연의 합은 같다. 순서만 바뀌니 <b>누구에게 몰아주느냐</b>의 차이다. 검산에 쓴다.</div>
+<h2 id="s31">31~33쪽<small>IP datagram format</small></h2>
+<div class="row"><div class="orig">routing protocols (RIP, OSPF, BGP) / IP protocol / ICMP protocol (error reporting, router “signaling”). ver, head. len, type of service, length, 16-bit identifier, flgs, fragment offset, time to live (max number remaining hops, decremented at each router), upper layer, header checksum, 32 bit source IP address, 32 bit destination IP address, options, data. how much overhead? 20 bytes of TCP + 20 bytes of IP = 40 bytes + app layer overhead</div><div class="exp">패킷 겉봉에 적힌 것들.</div></div>
+<div class="tw"><table><tr><th>칸</th><th>뜻</th></tr><tr><td><b>TTL</b></td><td>라우터를 지날 때마다 1 감소, 0이면 버림 → 길을 잃고 <b>영원히 도는 것 방지</b></td></tr><tr><td>upper layer</td><td>속에 든 게 TCP(6)인지 UDP(17)인지</td></tr><tr><td>checksum</td><td><b>헤더만</b> 검사. TTL이 바뀌니 라우터마다 다시 계산</td></tr><tr><td>fragment</td><td>큰 패킷을 잘랐을 때 다시 붙이는 정보</td></tr></table></div>
+<h2 id="s35">34~36쪽<small>IP addressing: introduction</small></h2>
+<div class="row"><div class="orig">IP address: 32-bit identifier for host, router interface. interface: connection between host/router and physical link. router’s typically have multiple interfaces. IP addresses associated with each interface. 223.1.1.1 = 11011111 00000001 00000001 00000001</div><div class="exp">주소는 기기가 아니라 <b>문(interface)마다</b> 하나씩이다. 라우터는 문이 여러 개라 주소도 여러 개다.</div></div>
+<h2 id="s37">37~39쪽<small>Subnets</small></h2>
+<div class="row"><div class="orig">subnet part - high order bits, host part - low order bits. what’s a subnet? device interfaces with same subnet part of IP address; can physically reach each other without intervening router. recipe: to determine the subnets, detach each interface from its host or router, creating islands of isolated networks; each isolated network is called a subnet. how many?</div><div class="exp"><b>라우터를 다 떼어 내고 남는 섬의 개수.</b></div></div>
+<div class="sol"><div class="solh">39쪽 "how many?"의 답</div>라우터 3개를 떼면 호스트가 있는 섬 3개 + 라우터끼리 이은 선 3개 = <b>6개</b>. 라우터 사이의 선도 서브넷이라는 걸 빠뜨리기 쉽다.</div>
+<h2 id="s40">40쪽<small>CIDR</small></h2>
+<div class="row"><div class="orig">CIDR: Classless InterDomain Routing. subnet portion of address of arbitrary length. address format: a.b.c.d/x, where x is # bits in subnet portion of address. 200.23.16.0/23</div><div class="exp">예전에는 /8, /16, /24만 됐다. 이제는 <b>필요한 만큼</b> 자른다.</div></div>
+<h2 id="s41">41~48쪽<small>DHCP</small></h2>
+<div class="row"><div class="orig">How does a host get IP address? hard-coded by system admin in a file / DHCP: dynamically get address from as server, “plug-and-play”. host broadcasts “DHCP discover” → server responds with “DHCP offer” → host requests IP address: “DHCP request” → server sends address: “DHCP ack”. DHCP can return more than just allocated IP address: address of first-hop router, name and IP address of DNS server, network mask</div><div class="exp"><b>호텔 체크인.</b> "방 있어요?"(Discover) "301호 어때요?"(Offer) "그걸로요"(Request) "열쇠요"(ACK). 앞 글자를 따서 <b>DORA</b>.</div></div>
+<div class="exam"><b>왜 전부 broadcast인가</b> 아직 <b>내 주소가 없어서</b> 상대가 나를 콕 집어 부를 수 없다. 서버가 어디 있는지도 모른다. 받는 것도 주소만이 아니라 <b>주소, 마스크, 게이트웨이, DNS</b> 네 가지다.</div>
+<div class="note"><b>필기</b> discover 옆에 <span class="hand">IP가 없으니 Broadcast 사용</span>. 맞다.</div>
+<h2 id="s49">49~50쪽<small>Hierarchical addressing: route aggregation</small></h2>
+<div class="row"><div class="orig">how does network get subnet part of IP addr? gets allocated portion of its provider ISP’s address space. ISP’s block 200.23.16.0/20 → Organization 0 200.23.16.0/23, 1 200.23.18.0/23, 2 200.23.20.0/23 … 7 200.23.30.0/23. hierarchical addressing allows efficient advertisement of routing information: “Send me anything with addresses beginning 200.23.16.0/20”</div><div class="exp">/20 하나를 /23 여덟 개로 나눠 줬다(3비트 = 8). 바깥에는 여덟 줄이 아니라 <b>한 줄로 묶어</b> 알린다.</div></div>
+<h2 id="s51">51쪽<small>More specific routes</small></h2>
+<div class="row"><div class="orig">ISPs-R-Us has a more specific route to Organization 1: “Send me anything with addresses beginning 199.31.0.0/16 or 200.23.18.0/23”</div><div class="exp">기관 하나가 통신사를 옮겼는데 주소는 그대로 쓰고 싶을 때.</div></div>
+<div class="note"><b>필기</b> /20은 16.0 ~ 31.255, /23은 18.0 ~ 19.255. 200.23.18.x는 둘 다 맞지만 prefix가 더 긴 아래쪽을 선택. 정확하다.</div>
+<div class="exam"><b>시험</b> <b>2023 중간 5번</b>이 이 쪽이다. 원래 ISP는 고칠 게 없고, 새 ISP만 한 줄을 추가한다.</div>
+<h2 id="s52">52쪽<small>IP addressing: the last word</small></h2>
+<div class="row"><div class="orig">how does an ISP get block of addresses? ICANN: Internet Corporation for Assigned Names and Numbers: allocates addresses, manages DNS, assigns domain names, resolves disputes</div><div class="exp">주소의 총본산.</div></div>
+<h2 id="s53">53~56쪽<small>NAT: network address translation</small></h2>
+<div class="row"><div class="orig">all datagrams leaving local network have same single source NAT IP address: 138.76.29.7, different source port numbers. motivation: just one IP address for all devices; can change addresses of devices in local network without notifying outside world; can change ISP without changing addresses; devices inside local net not explicitly addressable (a security plus). outgoing datagrams: replace (source IP address, port #) to (NAT IP address, new port #). remember (in NAT translation table). incoming datagrams: replace (NAT IP address, new port #) with corresponding (source IP address, port #)</div><div class="exp">집 안 기기 여러 대가 <b>공인 IP 하나</b>를 나눠 쓴다.</div></div>
+<div class="tw"><table><tr><th>단계</th><th>출발</th><th>도착</th></tr><tr><td>① 집 안에서 나감</td><td>10.0.0.1 : 3345</td><td>128.119.40.186 : 80</td></tr><tr><td>② 공유기가 바꿈</td><td><b>138.76.29.7 : 5001</b></td><td>128.119.40.186 : 80</td></tr><tr><td>③ 답장이 옴</td><td>128.119.40.186 : 80</td><td>138.76.29.7 : 5001</td></tr><tr><td>④ 공유기가 되돌림</td><td>128.119.40.186 : 80</td><td><b>10.0.0.1 : 3345</b></td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> 회사 대표번호 하나에 내선 번호 여러 개. 바깥에서는 대표번호만 보이고, 교환원(공유기)이 <b>내선 번호(포트)</b>를 보고 연결한다.</div>
+<h2 id="s57">57쪽<small>NAT is controversial</small></h2>
+<div class="row"><div class="orig">16-bit port-number field: 60,000 simultaneous connections with a single LAN-side address! NAT is controversial: routers should only process up to layer 3; address shortage should be solved by IPv6; violates end-to-end argument; NAT traversal: what if client wants to connect to server behind NAT?</div><div class="exp">포트는 4층 정보인데 3층 장비인 라우터가 고친다. 그래서 <b>계층 원칙 위반</b>이라는 비판을 받는다.</div></div>
+<div class="note"><b>필기</b> 바깥에서 먼저 연결하기 어렵다는 메모. 맞다. 안에 서버를 두려면 포트 포워딩을 따로 설정해야 한다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> "60,000 connections with a single <b>LAN-side</b> address"는 <b>WAN 쪽(공인) 주소 하나로</b>라고 읽어야 뜻이 맞다. 포트 16비트 = 65,536개를 나눠 쓰는 것은 공인 주소다.</div>
+<h2 id="s59">58~61쪽<small>IPv6</small></h2>
+<div class="row"><div class="orig">initial motivation: 32-bit address space soon to be completely allocated. header format helps speed processing/forwarding; header changes to facilitate QoS. fixed-length 40 byte header, no fragmentation allowed. priority, flow Label, next header, hop limit, source/destination address (128 bits). checksum: removed entirely to reduce processing time at each hop. options: allowed, but outside of header</div><div class="exp">주소를 늘리면서 군더더기도 뺐다.</div></div>
+<div class="tw"><table><tr><th></th><th>IPv4</th><th>IPv6</th></tr><tr><td>주소</td><td>32비트 (약 43억)</td><td><b>128비트</b></td></tr><tr><td>헤더</td><td>20바이트~, 가변</td><td>40바이트 <b>고정</b></td></tr><tr><td>checksum</td><td>있음 (홉마다 재계산)</td><td><b>없앰</b></td></tr><tr><td>fragment</td><td>라우터가 자름</td><td>안 함 (보낸 쪽이 크기를 맞춤)</td></tr></table></div>
+<h2 id="s62">62~65쪽<small>Tunneling, adoption</small></h2>
+<div class="row"><div class="orig">not all routers can be upgraded simultaneously, no “flag days”. tunneling: IPv6 datagram carried as payload in IPv4 datagram among IPv4 routers. Google: 8% of clients access services via IPv6. Long (long!) time for deployment, use</div><div class="exp">옛 도로(IPv4)만 있는 구간에서는 <b>IPv6 차를 IPv4 트럭에 실어</b> 나른다. A-B-(C-D)-E-F에서 B가 싣고 E가 내린다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 64쪽 그림의 두 번째 "B-to-C: IPv6 inside IPv4"는 <b>D-to-E</b>다. 8%는 자료를 만들 때의 수치로 지금은 훨씬 높다.</div>
+<h2 id="s67">66~69쪽<small>Generalized Forwarding and SDN</small></h2>
+<div class="row"><div class="orig">Each router contains a flow table that is computed and distributed by a logically centralized routing controller. flow: defined by header fields. Pattern: match values in packet header fields. Actions: drop, forward, modify, or send matched packet to controller. Priority: disambiguate overlapping patterns. Counters: #bytes and #packets. 1. src=1.2.*.*, dest=3.4.5.* → drop 2. src = *.*.*.*, dest=3.4.*.* → forward(2) 3. src=10.1.2.3, dest=*.*.*.* → send to controller</div><div class="exp"><b>"이런 패킷이 오면(match) 이렇게 해라(action)"</b>의 목록. 목적지뿐 아니라 출발지, 포트, MAC까지 조건에 쓸 수 있다.</div></div>
+<div class="note"><b>필기</b> SDN의 data plane은 중앙 controller가 내려 준 표대로 처리. 두 평면 사이가 OpenFlow. 맞다.</div>
+<h2 id="s70">70~72쪽<small>Flow Table Entries, Examples</small></h2>
+<div class="row"><div class="orig">Rule / Action / Stats. 1. Forward packet to port(s) 2. Encapsulate and forward to controller 3. Drop packet 4. Send to normal processing pipeline 5. Modify Fields. Switch Port, VLAN ID, MAC src, MAC dst, Eth type, IP Src, IP Dst, IP Prot, TCP sport, TCP dport. Destination-based forwarding: IP Dst 51.6.0.8 → port6. Firewall: TCP dport 22 → drop; IP Src 128.119.1.1 → drop. Destination-based layer 2 (switch) forwarding</div><div class="exp">조건에 쓸 수 있는 칸이 <b>링크, 네트워크, 전송</b> 세 층에 걸쳐 있다. * 는 "아무거나".</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 72쪽은 제목이 "Destination-based"인데 표는 <b>MAC src</b> 칸을 쓰고 설명도 "from MAC address"다. 목적지 기준이면 MAC <b>dst</b> 칸에 적어야 한다.</div>
+<h2 id="s73">73쪽<small>OpenFlow abstraction — 네 장비가 하나로</small></h2>
+<div class="row"><div class="orig">match+action: unifies different kinds of devices. Router: match: longest destination IP prefix, action: forward out a link. Firewall: match: IP addresses and TCP/UDP port numbers, action: permit or deny. Switch: match: destination MAC address, action: forward or flood. NAT: match: IP address and port, action: rewrite address and port</div><div class="exp">이름이 다른 네 장비가 사실 같은 일을 한다.</div></div>
+<div class="tw"><table><tr><th>장비</th><th>무엇을 보나 (match)</th><th>어떻게 하나 (action)</th></tr><tr><td>라우터</td><td>목적지 IP prefix</td><td>forward</td></tr><tr><td>스위치</td><td>목적지 MAC</td><td>forward / flood</td></tr><tr><td>방화벽</td><td>IP + TCP/UDP 포트</td><td>permit / deny</td></tr><tr><td>NAT</td><td>IP + 포트</td><td><b>rewrite</b></td></tr></table></div>
+<div class="exam"><b>시험</b> <b>2024 중간 5번 (a)</b>: "OpenFlow로 라우터, 스위치, 방화벽의 기능이 어떻게 바뀌었나" → 각자 다른 장비였던 것이 <b>같은 match-action 장비</b>가 되고, 무슨 역할을 할지는 controller가 내려 주는 규칙이 정한다.</div>
+<h2 id="s74">74쪽<small>OpenFlow example</small></h2>
+<div class="row"><div class="orig">Example: datagrams from hosts h5 and h6 should be sent to h3 or h4, via s1 and from there to s2. s3: IP Src = 10.3.*.*, IP Dst = 10.2.*.* → forward(3). s1: ingress port = 1, IP Src = 10.3.*.*, IP Dst = 10.2.*.* → forward(4). s2: ingress port = 2, IP Dst = 10.2.0.3 → forward(3); ingress port = 2, IP Dst = 10.2.0.4 → forward(4)</div><div class="exp">s3에서 s2로 <b>직접 가는 선이 있는데도</b> 일부러 s1을 거치게 했다. 전통 라우팅으로는 못 하는 일이다.</div></div>
+<h2 id="s75">75쪽<small>Chapter 4: done!</small></h2>
+<div class="row"><div class="orig">Question: how do forwarding tables (destination-based forwarding) or flow tables (generalized forwarding) computed? Answer: by the control plane (next chapter)</div><div class="exp">표는 누가 만드나? 다음 장에서.</div></div>
+<div class="note"><b>필기</b> ① 라우터끼리 알고리즘으로 ② SDN 중앙 controller가. 다음 장의 두 갈래를 미리 적었다. 맞다.</div>
+<h2 id="e1">기출 — 스케줄링<small>2022 기말 1번, 20점</small></h2>
+<div class="sol"><div class="solh">문제</div>Flow 1 = 패킷 1, 2, 3, 6, 11, 12 / Flow 2 = 4, 5, 7, 8, 9, 10. 도착: t=0에 1·2, t=1에 3·4, t=2에 6, t=3에 5·7, t=5에 8·9, t=7에 10, t=8에 11·12. 패킷 하나 = 1슬롯. 각 방식의 전송 완료 순서와 flow별 평균 지연은?</div>
+<div class="tw"><table><tr><th>완료 t</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr><tr><td>FIFO</td><td>1</td><td>2</td><td>3</td><td>4</td><td>6</td><td>5</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>Priority (F1 &gt; F2)</td><td>1</td><td>2</td><td>3</td><td>6</td><td>4</td><td>5</td><td>7</td><td>8</td><td>11</td><td>12</td><td>9</td><td>10</td></tr><tr><td>RR</td><td>1</td><td>4</td><td>2</td><td>5</td><td>3</td><td>7</td><td>6</td><td>8</td><td>11</td><td>9</td><td>12</td><td>10</td></tr><tr><td>WFQ (2:1)</td><td>1</td><td>2</td><td>4</td><td>3</td><td>6</td><td>5</td><td>7</td><td>8</td><td>11</td><td>12</td><td>9</td><td>10</td></tr></table></div>
+<div class="tw"><table><tr><th>평균 지연 (슬롯)</th><th>Flow 1</th><th>Flow 2</th></tr><tr><td>FIFO</td><td>2.50</td><td>3.33</td></tr><tr><td>Priority</td><td><b>1.67</b></td><td>4.17</td></tr><tr><td>RR</td><td>2.83</td><td>3.00</td></tr><tr><td>WFQ</td><td>2.00</td><td>3.83</td></tr></table></div>
+<div class="sol"><div class="solh">검산</div>지연 = 완료 t − 도착 t. 네 방식 모두 <b>합계 35슬롯</b>으로 같다. WFQ에서 t=6~8에 Flow 1이 비면 Flow 2가 계속 쓴다.</div>
+<h2 id="e2">기출 — OpenFlow 규칙<small></small></h2>
+<h3>2022 기말 2번</h3>
+<div class="sol"><div class="solh">문제</div>74쪽 그림의 s1(포트 1: s3, 2: h1, 3: h2, 4: s2). ① h5 → h1·h2가 포트 1로 오면 전달 ② h1·h2가 만든 TCP는 포트 4, UDP는 포트 1 ③ h3 → h1·h2가 포트 4로 오면 전달, 포트 1로 오면 버림</div>
+<div class="tw"><table><tr><th>match</th><th>action</th></tr><tr><td>in port 1, Src 10.3.0.5, Dst 10.1.0.1</td><td>forward(2)</td></tr><tr><td>in port 1, Src 10.3.0.5, Dst 10.1.0.2</td><td>forward(3)</td></tr><tr><td>Src 10.1.*.*, Prot = TCP</td><td>forward(4)</td></tr><tr><td>Src 10.1.*.*, Prot = UDP</td><td>forward(1)</td></tr><tr><td>in port 4, Src 10.2.0.3, Dst 10.1.0.1</td><td>forward(2)</td></tr><tr><td>in port 4, Src 10.2.0.3, Dst 10.1.0.2</td><td>forward(3)</td></tr><tr><td>in port 1, Src 10.2.0.3, Dst 10.1.*.*</td><td>drop</td></tr></table></div>
+<h3>2026 중간 3번</h3>
+<div class="sol"><div class="solh">문제</div>147.46.72.0/24와 164.125.36.0/24의 호스트가 같은 웹 서버 27.45.92.5로 간다. 앞의 것은 u-v-w-z, 뒤의 것은 x-w-y-z로 보내고 싶다. (a) 기존 IP 라우팅과 SDN으로 각각 가능한가 (b) w, y, z의 규칙</div>
+<div class="sol"><div class="solh">(a)</div>기존 라우팅은 <b>목적지만</b> 본다. 두 트래픽의 목적지가 같으니 w에서 같은 문으로 나간다 → <b>불가능</b>. SDN은 출발지 서브넷도 match에 쓸 수 있다 → <b>가능</b>.</div>
+<div class="tw"><table><tr><th>노드</th><th>match</th><th>action</th></tr><tr><td>w</td><td>Src 147.46.72.0/24, Dst 27.45.92.5</td><td>output 2 (→ z)</td></tr><tr><td>w</td><td>Src 164.125.36.0/24, Dst 27.45.92.5</td><td>output 3 (→ y)</td></tr><tr><td>y</td><td>Src 164.125.36.0/24, Dst 27.45.92.5</td><td>output 2 (→ z)</td></tr><tr><td>z</td><td>Dst 27.45.92.5</td><td>output 2 (→ 서버)</td></tr></table></div>
+<h2 id="e4">기출 — 주소 나누기<small></small></h2>
+<h3>2023 중간 5번</h3>
+<div class="sol"><div class="solh">문제</div>ISP 1이 164.125.61.0/24를 기관 1(57개), 2(95개), 3(45개)에 나눠 준다. 이후 기관 3이 주소를 유지한 채 ISP 2(147.46.0.0/16)로 옮기면 광고가 어떻게 바뀌나?</div>
+<div class="tw"><table><tr><th>기관</th><th>필요</th><th>블록</th><th>주소</th></tr><tr><td>2</td><td>95 → 128</td><td>/25</td><td>164.125.61.<b>0</b>/25</td></tr><tr><td>1</td><td>57 → 64</td><td>/26</td><td>164.125.61.<b>128</b>/26</td></tr><tr><td>3</td><td>45 → 64</td><td>/26</td><td>164.125.61.<b>192</b>/26</td></tr></table></div>
+<div class="sol"><div class="solh">이전 후</div>ISP 1: <b>그대로</b> 164.125.61.0/24. ISP 2: 147.46.0.0/16에 <b>164.125.61.192/26을 추가</b>. 인터넷 라우터는 longest prefix matching으로 기관 3 트래픽만 ISP 2로 보낸다(/26이 /24보다 길다).</div>
+<div class="exam"><b>큰 것부터</b> <b>큰 블록부터 배치</b>해야 경계가 맞는다. 57개짜리를 0번부터 놓으면 95개용 /25를 64에서 시작할 수 없다(/25는 0이나 128에서만 시작).</div>
+<h3>2024 중간 4번</h3>
+<div class="sol"><div class="solh">문제</div>10.125.61.0/24로 라우터 A(호스트 119), B(63), C(31), D(31)와 라우터 사이 링크 A-B, B-D, D-C, C-A를 모두 할당하라.</div>
+<div class="sol"><div class="solh">개수 세기</div>라우터마다 문 3개 × 4 = 12, 호스트 119+63+31+31 = 244 → <b>합 256 = /24 전체</b>. 하나도 안 남긴다.</div>
+<div class="tw"><table><tr><th>서브넷</th><th>블록</th><th>라우터 문</th></tr><tr><td>B쪽 (63+1)</td><td>10.125.61.128/26</td><td>.128</td></tr><tr><td>C쪽 (31+1)</td><td>.192/27</td><td>.192</td></tr><tr><td>D쪽 (31+1)</td><td>.224/27</td><td>.224</td></tr><tr><td>A쪽 (119+1)</td><td>.0/25 중 .0~.119</td><td>.0</td></tr><tr><td>A–B</td><td>.120/31</td><td>A .120, B .121</td></tr><tr><td>B–D</td><td>.122/31</td><td>B .122, D .123</td></tr><tr><td>D–C</td><td>.124/31</td><td>D .124, C .125</td></tr><tr><td>C–A</td><td>.126/31</td><td>C .126, A .127</td></tr></table></div>
+<div class="exam"><b>읽는 법</b> /31 네 개는 /25 안에 겹쳐 있지만 longest prefix matching 덕분에 문제없다. 그리고 보통은 서브넷마다 맨 앞(네트워크 주소)과 맨 뒤(broadcast)를 비우는데, 이 문제는 <b>숫자가 딱 256이라 비울 수 없다</b>. 모범답안도 .0을 라우터에 줬다.</div>
+<h3>2023 중간 6번, 2024 중간 5번 (b) — IPv4 고갈의 세 해법</h3>
+<div class="tw"><table><tr><th>방법</th><th>원리</th><th>장점</th><th>한계</th></tr><tr><td><b>DHCP</b></td><td>접속할 때만 빌려줌</td><td>동시에 쓰는 만큼만 있으면 됨</td><td>동시 접속자 수보다 적으면 부족</td></tr><tr><td><b>NAT</b></td><td>공인 IP 하나 + 포트로 구분</td><td>사설망 전체가 IP 하나</td><td>안에 서버를 두기 어렵고 계층 원칙 위반</td></tr><tr><td><b>IPv6</b></td><td>주소를 128비트로</td><td><b>근본 해결</b></td><td>장비를 다 바꿔야 해서 보급이 느림</td></tr></table></div>
+<h2 id="e5">한 장 요약<small></small></h2>
+<div class="tw"><table><tr><th></th><th>기억할 것</th></tr><tr><td>forwarding / routing</td><td>넘기기 / 길 정하기</td></tr><tr><td>표에서 여러 개가 맞으면</td><td>가장 긴 prefix</td></tr><tr><td>n개가 필요하면</td><td>2<sup>k</sup> ≥ n인 k → /(32−k)</td></tr><tr><td>DHCP</td><td>Discover, Offer, Request, ACK</td></tr><tr><td>NAT 표</td><td>(공인 IP, 새 포트) ↔ (사설 IP, 원래 포트)</td></tr><tr><td>OpenFlow</td><td>match + action</td></tr></table></div>
+<details class="q"><summary>TTL은 왜 필요한가?</summary><div>라우팅이 꼬여 고리가 생겼을 때 패킷이 영원히 도는 것을 막는다.</div></details>
+<details class="q"><summary>HOL blocking이란?</summary><div>입력 큐 맨 앞 패킷의 출구가 막혀서, 출구가 비어 있는 뒤의 패킷까지 못 나가는 현상.</div></details>
+<details class="q"><summary>IPv6에서 checksum을 뺀 이유?</summary><div>TTL(hop limit)이 바뀔 때마다 다시 계산하는 부담을 없애기 위해. 오류 검사는 링크와 전송 계층에서 이미 한다.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 4 강의자료 75쪽(교재 Kurose & Ross 슬라이드를 줄여 옮김), 손글씨는 같은 자료의 수강생 필기에서 옮겼고 작은 글씨는 뜻만 적었다. 기출은 2023·2024·2026 중간과 2022 기말이며 배포 답안과 대조해 다시 계산했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 13쪽 seed → speed, 57쪽 LAN-side → WAN-side, 64쪽 두 번째 B-to-C → D-to-E, 72쪽 MAC src/dst. 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
