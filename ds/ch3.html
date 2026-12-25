@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자료구조 Ch.3 — 리스트, 스택, 큐 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자료구조 Ch.3 — 리스트, 스택, 큐 · 통합 해설</h1>
+<div class="intro">데이터를 <b>한 줄로</b> 늘어놓는 세 가지 방법. 아무 데나 넣고 빼는 <b>리스트</b>, 한쪽 끝에서만 넣고 빼는 <b>스택</b>, 뒤로 넣고 앞으로 빼는 <b>큐</b>. 1차 퀴즈에서 <b>ADT</b>가 나왔다는 후기가 있다.</div><div class="key"><b>시간이 없으면</b> 3쪽(ADT) → 7쪽(배열의 빠르기) → <b>9~10쪽(insert, remove 코드)</b> → 13쪽(스택 코드) → 17~18쪽(후위 표기) → 35~36쪽(원형 큐).</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 세 구조를 생활로</a><b class="pt">ADT</b><a href="#s1">1~4쪽 · Abstract Data Types (ADTs)</a><b class="pt">리스트</b><a href="#s5">5~6쪽 · List ADT</a><a href="#s7">7쪽 · Simple Array Implementation</a><a href="#s8">8쪽 · Linked Lists</a><a href="#s9">9쪽 · insert and insertkth</a><a href="#s10">10쪽 · remove</a><a href="#s11">11쪽 · Doubly Linked Lists</a><b class="pt">스택</b><a href="#s12">12~14쪽 · Stack ADT</a><a href="#s15">15~16쪽 · Postfix Expression</a><a href="#s17">17~18쪽 · Infix to Postfix</a><a href="#s19">19~33쪽 · Parsing HTML</a><b class="pt">큐</b><a href="#s34">34~35쪽 · Queue</a><a href="#s36">36~38쪽 · Pseudocode of Queue ADT</a><b class="pt">부록</b><a href="#e1" class=apx>모의고사 · 실제 1차 문제는 복원되지 않아 후기를 바탕으로 만든 것</a><a href="#e2" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 세 구조를 생활로<small></small></h2>
+<div class="tw"><table><tr><th>구조</th><th>생활</th><th>넣고 빼는 곳</th></tr><tr><td>List</td><td>노래 재생 목록</td><td>아무 데나</td></tr><tr><td>Stack</td><td>쌓아 둔 접시</td><td><b>맨 위만</b> (나중에 온 게 먼저, LIFO)</td></tr><tr><td>Queue</td><td>매표소 줄</td><td>뒤로 서고 앞에서 나감 (<b>먼저 온 게 먼저</b>, FIFO)</td></tr></table></div>
+<h2 id="s1">1~4쪽<small>Abstract Data Types (ADTs)</small></h2>
+<div class="row"><div class="orig">Abstract Data Types: A logical view of the data objects together with specifications of the operations required to create and manipulate them. ADT for describing a data structure. Pseudocode for describing an algorithm. Example – ADT Integer: Create, Assign, isEqual, LessThan, Negative, Sum</div><div class="exp"><b>"무엇을 할 수 있나"만 정하고 "어떻게 만드나"는 숨긴 것.</b></div></div>
+<div class="fig"><b>쉽게 말하면</b> 자동차의 ADT는 "핸들, 가속, 브레이크". 엔진이 휘발유든 전기든 운전법은 같다. List가 ADT이고, <b>배열과 연결 리스트는 엔진 두 종류</b>다.</div>
+<div class="note"><b>필기</b> 데이터와 그 데이터로 할 수 있는 연산을 묶어 논리적으로 정의한 것. ADT는 자료구조의 기능 설명, pseudocode는 알고리즘의 절차 설명. 정확하다. <b>서술형 답으로 그대로 쓸 수 있다.</b></div>
+<h2 id="s5">5~6쪽<small>List ADT</small></h2>
+<div class="row"><div class="orig">A List ADT is linearly ordered data where the programmer explicitly defines the ordering. Data objects: A₀, A₁, A₂, …, A<sub>N−1</sub> (size: N). Empty list: a special list of size zero. Operations: find, insert, insertkth, remove, replace, previous, next. usually either an array or linked list</div><div class="exp">순서가 있는 자료. 번호는 <b>0부터</b> 센다.</div></div>
+<h2 id="s7">7쪽<small>Simple Array Implementation</small></h2>
+<div class="row"><div class="orig">Array implementation of list ADT: find operation takes constant time O(1) while insert and remove are potentially expensive, i.e., O(N). Accessing the kth entry Θ(1). Insert or erase at the Front Θ(N), kth entry O(N), Back Θ(1)</div><div class="exp">번호로 찾으면 즉시, 끼워 넣기는 느리다.</div></div>
+<div class="fig"><b>쉽게 말하면</b> 배열은 <b>번호 붙은 사물함</b>. 5번은 바로 연다. 하지만 맨 앞에 끼우려면 모두 한 칸씩 옮겨야 한다.</div>
+<div class="tw"><table><tr><th></th><th>k번째 읽기</th><th>맨 앞에 넣기</th><th>중간에</th><th>맨 뒤에</th></tr><tr><td>배열</td><td><b>Θ(1)</b></td><td>Θ(N)</td><td>O(N)</td><td>Θ(1)</td></tr><tr><td>연결 리스트</td><td>O(N)</td><td><b>Θ(1)</b></td><td>O(N) (찾아가는 시간)</td><td>Θ(N) (head만 있을 때)</td></tr></table></div>
+<div class="only"><b>필기·자료 바로잡기</b> "find가 O(1)"은 <b>k번째 칸을 읽을 때</b>만 맞다. 특정한 <b>값</b>을 찾는 것은 정렬돼 있지 않으면 하나씩 봐야 해서 O(N)이다. 필기에도 "같은 값이 둘이면 find는 어떻게?"라는 의문이 적혀 있는데, 값으로 찾는 find는 보통 처음 만나는 것을 돌려준다.</div>
+<h2 id="s8">8쪽<small>Linked Lists</small></h2>
+<div class="row"><div class="orig">A (single) linked list consists of a series of nodes, which are not necessarily adjacent in memory. LinkedList { int key; LinkedList* next; }; LinkedList *head;</div><div class="exp">흩어져 있는 노드를 화살표로 잇는다.</div></div>
+<figure><svg viewBox="0 0 540 72" style="max-width:540px" role="img"><rect x="70" y="22" width="66" height="32" rx="4" fill="#2563b8" fill-opacity=".07" stroke="#2563b8"/><line x1="112" y1="22" x2="112" y2="54" stroke="#2563b8" stroke-width="1.2" stroke-dasharray=""/><text x="91" y="43" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="400">A₀</text><circle cx="124" cy="38" r="3.4" fill="#2563b8"/><line x1="126" y1="38" x2="164.0" y2="38.0" stroke="#2563b8" stroke-width="1.8" stroke-dasharray=""/><polygon points="173.0,38.0 164.0,42.5 164.0,33.5" fill="#2563b8"/><rect x="175" y="22" width="66" height="32" rx="4" fill="#2563b8" fill-opacity=".07" stroke="#2563b8"/><line x1="217" y1="22" x2="217" y2="54" stroke="#2563b8" stroke-width="1.2" stroke-dasharray=""/><text x="196" y="43" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="400">A₁</text><circle cx="229" cy="38" r="3.4" fill="#2563b8"/><line x1="231" y1="38" x2="269.0" y2="38.0" stroke="#2563b8" stroke-width="1.8" stroke-dasharray=""/><polygon points="278.0,38.0 269.0,42.5 269.0,33.5" fill="#2563b8"/><rect x="280" y="22" width="66" height="32" rx="4" fill="#2563b8" fill-opacity=".07" stroke="#2563b8"/><line x1="322" y1="22" x2="322" y2="54" stroke="#2563b8" stroke-width="1.2" stroke-dasharray=""/><text x="301" y="43" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="400">A₂</text><circle cx="334" cy="38" r="3.4" fill="#2563b8"/><line x1="336" y1="38" x2="374.0" y2="38.0" stroke="#2563b8" stroke-width="1.8" stroke-dasharray=""/><polygon points="383.0,38.0 374.0,42.5 374.0,33.5" fill="#2563b8"/><rect x="385" y="22" width="66" height="32" rx="4" fill="#2563b8" fill-opacity=".07" stroke="#2563b8"/><line x1="427" y1="22" x2="427" y2="54" stroke="#2563b8" stroke-width="1.2" stroke-dasharray=""/><text x="406" y="43" fill="#1a1a1a" font-size="13.5" text-anchor="middle" font-weight="400">A₃</text><circle cx="439" cy="38" r="3.4" fill="#2563b8"/><line x1="441" y1="38" x2="479.0" y2="38.0" stroke="#2563b8" stroke-width="1.8" stroke-dasharray=""/><polygon points="488.0,38.0 479.0,42.5 479.0,33.5" fill="#2563b8"/><text x="24" y="43" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">head</text><line x1="42" y1="38" x2="59.0" y2="38.0" stroke="#c0392b" stroke-width="1.8" stroke-dasharray=""/><polygon points="68.0,38.0 59.0,42.5 59.0,33.5" fill="#c0392b"/><text x="498" y="43" fill="#5b6472" font-size="12.5" text-anchor="start" font-weight="400">NULL</text></svg><figcaption>각 노드는 값과 다음 노드의 주소를 갖는다</figcaption></figure>
+<div class="fig"><b>쉽게 말하면</b> <b>보물찾기 쪽지.</b> 각 장소에 "다음은 어디"가 적혀 있다. 다섯 번째 장소는 앞의 네 곳을 거쳐야만 알 수 있다.</div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">LinkedList* find(int keyVal) {
+    LinkedList* cur ← head;
+    while (cur != NULL)
+        if (cur-&gt;key == keyVal) return cur;
+        cur ← cur-&gt;next;               // 다음 쪽지로
+    end while
+    return NULL;                       // 끝까지 없음
+}</pre>
+<h2 id="s9">9쪽<small>insert and insertkth</small></h2>
+<div class="row"><div class="orig">int insert(int keyVal): 이미 있으면 FAILURE, 없으면 head ← new LinkedList(keyVal, head). int insertkth(int pos, int keyVal)</div><div class="exp">원하는 자리에 끼워 넣기.</div></div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">int insertkth(int pos, int keyVal) {
+    if (pos == 0)
+        head ← new LinkedList(keyVal, head);          // 맨 앞: 옛 head가 다음이 됨
+        return SUCCESS;
+    else
+        LinkedList *temp1 ← head, *temp2 ← head;
+        int i ← 0;
+        for (; i &lt; pos &amp;&amp; temp1 != NULL; ++i)
+            temp2 ← temp1;                            // temp2는 항상 한 칸 뒤에서 따라감
+            temp1 ← temp1-&gt;next;
+        end for
+        if (i != pos) return FAILURE;                 // 리스트가 pos보다 짧다
+        else temp2-&gt;next ← new LinkedList(keyVal, temp1);
+        return SUCCESS;
+}</pre>
+<div class="sol"><div class="solh">A₀→A₁→A₂에서 insertkth(2, X)</div>반복 뒤 temp1 = A₂, temp2 = A₁. 새 노드의 다음을 A₂로, A₁의 다음을 새 노드로 → A₀→A₁→<b>X</b>→A₂</div>
+<div class="key"><b>경계 확인</b> 노드가 A₀뿐인데 pos=1이면 temp1은 NULL이 되고 i=1=pos라서 맨 뒤에 붙는다. <b>길이와 같은 pos까지는 성공</b>, 그보다 크면 실패다.</div>
+<div class="sol"><div class="solh">insert가 O(N)인 이유</div>맨 앞에 붙이는 것 자체는 O(1)이지만, 이 코드는 <b>중복 검사</b>를 하느라 끝까지 훑는다.</div>
+<div class="note"><b>필기</b> temp1, temp2가 옮겨 가는 과정을 한 줄씩 따라가 적었다. O(N) 표시도 맞다.</div>
+<h2 id="s10">10쪽<small>remove</small></h2>
+<div class="row"><div class="orig">while(temp1!=NULL && temp1-&gt;key!=keyVal) temp2 ← temp1; temp1 ← temp1-&gt;next; … if(temp1 == NULL) FAILURE; else if(temp1 == head) head ← temp1-&gt;next; delete temp2; else temp2-&gt;next ← temp1-&gt;next; delete temp1;</div><div class="exp">지울 노드를 건너뛰도록 앞 노드의 화살표를 바꾼다.</div></div>
+<figure><svg viewBox="0 0 420 102" style="max-width:420px" role="img"><rect x="40" y="42" width="66" height="32" rx="4" fill="#2563b8" fill-opacity=".08" stroke="#2563b8" /><text x="73" y="63" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="400">A₁</text><rect x="180" y="42" width="66" height="32" rx="4" fill="#c0392b" fill-opacity=".08" stroke="#c0392b" stroke-dasharray='5 4'/><text x="213" y="63" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="400">A₂</text><rect x="320" y="42" width="66" height="32" rx="4" fill="#2563b8" fill-opacity=".08" stroke="#2563b8" /><text x="353" y="63" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="400">A₃</text><line x1="106" y1="58" x2="169.0" y2="58.0" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><polygon points="178.0,58.0 169.0,62.5 169.0,53.5" fill="#9aa6b4"/><line x1="246" y1="58" x2="309.0" y2="58.0" stroke="#9aa6b4" stroke-width="1.6" stroke-dasharray=""/><polygon points="318.0,58.0 309.0,62.5 309.0,53.5" fill="#9aa6b4"/><path d="M100,42 C160,2 270,2 340,40" fill="none" stroke="#2f7d4a" stroke-width="2.4"/><line x1="334" y1="35" x2="334.16669057871235" y2="35.14287763889628" stroke="#2f7d4a" stroke-width="2.4" stroke-dasharray=""/><polygon points="341.0,41.0 331.2,38.6 337.1,31.7" fill="#2f7d4a"/><text x="73" y="94" fill="#5b6472" font-size="13" text-anchor="middle" font-weight="400">temp2</text><text x="213" y="94" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">temp1 (지울 것)</text></svg><figcaption>앞 노드가 다음다음을 가리키게 한 뒤 지운다</figcaption></figure>
+<div class="sol"><div class="solh">순서가 중요하다</div><b>먼저 잇고 나중에 지운다.</b> 먼저 delete하면 temp1-&gt;next를 읽을 수 없다.</div>
+<div class="sol"><div class="solh">조건의 순서도 중요하다</div><b>temp1 != NULL</b>을 앞에 둬야 한다. 찾는 값이 없으면 temp1이 NULL이 되는데, 그때 NULL-&gt;key를 읽으면 프로그램이 죽는다. &amp;&amp;는 앞이 거짓이면 뒤를 안 본다.</div>
+<div class="fig"><b>head를 지울 때 delete temp2?</b> head에서 바로 찾으면 반복문이 한 번도 안 돌아 temp1과 temp2가 <b>같은 노드</b>다. 그래서 temp2를 지워도 맞지만, delete temp1로 쓰는 편이 읽기 쉽다.</div>
+<div class="note"><b>필기</b> 장점: 원소들을 옮길 필요가 없다. 단점: 순서대로 따라가야 해서 한 번에 못 간다. 맞다.</div>
+<h2 id="s11">11쪽<small>Doubly Linked Lists</small></h2>
+<div class="row"><div class="orig">A doubly linked list has a two pointers, one for predecessor and the other for the successor: DLL { int key; DLL* prev; DLL* next; };</div><div class="exp"><b>양쪽 주소를 다 가진다.</b> temp2 없이도 앞 노드를 알 수 있어 삭제가 쉽다. 대신 메모리가 더 든다.</div></div>
+<div class="sol"><div class="solh">B 지우기 (필기)</div>B-&gt;prev-&gt;next = B-&gt;next; &nbsp; B-&gt;next-&gt;prev = B-&gt;prev; &nbsp; delete B;<br>양 끝일 때는 prev나 next가 NULL인지 먼저 확인한다.</div>
+<h2 id="s12">12~14쪽<small>Stack ADT</small></h2>
+<div class="row"><div class="orig">A stack is a list with restriction that insertions and deletions can be performed in only one position, called top. Last-In-First-Out (LIFO). push = insert, pop = remove, top, isEmpty and isFull. Linked-list implementation: push by inserting at the front of list, pop by deleting the element at the front. Array implementation: Last index in the array is the top</div><div class="exp">한쪽 끝에서만 넣고 빼는 리스트.</div></div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">#define NIL -1
+int isEmpty() { return cur == NIL; }            int isFull() { return cur == MAX_SIZE-1; }
+
+void push(int keyVal) {                         int pop() {
+    if (isFull())  print &quot;Stack is full&quot;            if (isEmpty()) return MAX_VALUE+1;
+    else           s[++cur] ← keyVal;               else           return s[cur--];
+}                                               }</pre>
+<div class="key"><b>헷갈리는 곳</b> <b>push는 ++cur</b>(먼저 올리고 넣기), <b>pop은 cur--</b>(먼저 읽고 내리기). cur은 "맨 위 물건의 위치"라서 비었을 때 −1이다.</div>
+<div class="note"><b>필기</b> 연결 리스트로는 앞쪽(head)을 top으로 쓰고, 배열은 꽉 찼는지 확인해야 한다. 맞다. isFull의 몸체는 슬라이드에 없어 위에 채워 넣었다.</div>
+<h2 id="s15">15~16쪽<small>Postfix Expression</small></h2>
+<div class="row"><div class="orig">The postfix or reverse Polish notation is a mathematical notation in which every operator follows all of its operands. Example: ((2+3)*8+5+3)*6 → 6 5 2 3 + 8 * + 3 + *</div><div class="exp">괄호가 필요 없는 표기. <b>숫자면 push, 연산자면 둘을 꺼내 계산해서 다시 push.</b></div></div>
+<figure><svg viewBox="0 0 554 188" style="max-width:554px" role="img"><text x="6" y="26" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">읽은 것</text><rect x="62" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="84.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="106" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="128.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="150" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="172.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">2</text><rect x="194" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="216.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">3</text><rect x="238" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="260.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">+</text><rect x="282" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="304.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">8</text><rect x="326" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="348.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">*</text><rect x="370" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="392.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">+</text><rect x="414" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="436.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">3</text><rect x="458" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="480.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">+</text><rect x="502" y="6" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="524.0" y="26" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">*</text><text x="6" y="62" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">위</text><rect x="62" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="84.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="106" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="128.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="150" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="172.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="194" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="216.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">3</text><rect x="238" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="260.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="282" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="304.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">8</text><rect x="326" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="348.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="370" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="392.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="414" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="436.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="458" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="480.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="502" y="42" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="524.0" y="62" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><text x="6" y="98" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400"></text><rect x="62" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="84.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="106" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="128.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="150" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="172.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">2</text><rect x="194" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="216.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">2</text><rect x="238" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="260.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="282" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="304.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="326" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="348.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">40</text><rect x="370" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="392.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="414" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="436.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">3</text><rect x="458" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="480.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="502" y="78" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="524.0" y="98" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><text x="6" y="134" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400"></text><rect x="62" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="84.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><rect x="106" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="128.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="150" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="172.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="194" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="216.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="238" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="260.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="282" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="304.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="326" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="348.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">5</text><rect x="370" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="392.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">45</text><rect x="414" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="436.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">45</text><rect x="458" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="480.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">48</text><rect x="502" y="114" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="524.0" y="134" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400"></text><text x="6" y="170" fill="#1a1a1a" font-size="13" text-anchor="start" font-weight="400">바닥</text><rect x="62" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="84.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="106" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="128.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="150" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="172.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="194" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="216.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="238" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="260.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="282" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="304.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="326" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="348.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="370" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="392.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="414" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="436.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="458" y="150" width="44" height="30" fill="#2563b8" fill-opacity="0.05" stroke="#9aa6b4"/><text x="480.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">6</text><rect x="502" y="150" width="44" height="30" fill="#c0392b" fill-opacity="0.16" stroke="#c0392b"/><text x="524.0" y="170" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">288</text></svg><figcaption>스택의 변화 (아래가 바닥)</figcaption></figure>
+<div class="key"><b>조심</b> 빼기와 나누기는 순서가 있다. 먼저 꺼낸 것이 <b>오른쪽</b>: 8 2 − 는 8 − 2.</div>
+<div class="note"><b>필기</b> 16쪽에 2 3 + 8 *과 전체 예제를 한 단계씩 따라 그렸다. 288까지 맞다.</div>
+<h2 id="s17">17~18쪽<small>Infix to Postfix</small></h2>
+<div class="row"><div class="orig">When an operand is read, immediately place onto the output. When an operator is read, place it onto the stack. When left parenthesis is read, put it stack as well. If we see right parenthesis, pop the stack until we encounter the corresponding left parenthesis. If we see any other symbol (+, *, ( ) pop entries from the stack until we find an entry of lower priority (Priority order: ( &gt; * &gt; +). If we read the end of output, pop the stack until it is empty. Example – a + b * c + (d * e + f) * g</div><div class="exp">사람이 쓰는 식(중위)을 기계가 계산하기 쉬운 식(후위)으로.</div></div>
+<div class="tw"><table><tr><th>읽은 것</th><th>할 일</th></tr><tr><td>a, b, 숫자</td><td>바로 출력</td></tr><tr><td>(</td><td>push</td></tr><tr><td>)</td><td>( 가 나올 때까지 꺼내 출력, 괄호는 버림</td></tr><tr><td>+ , *</td><td><b>위에 있는 것이 나와 같거나 높으면 꺼내고</b>, 그다음 나를 push. ( 를 만나면 멈춤</td></tr><tr><td>끝</td><td>남은 것 모두 꺼내기</td></tr></table></div>
+<div class="tw"><table><tr><th>읽음</th><th>a</th><th>+</th><th>b</th><th>*</th><th>c</th><th><b>+</b></th><th>(</th><th>d</th><th>*</th><th>e</th><th><b>+</b></th><th>f</th><th>)</th><th>*</th><th>g</th><th>끝</th></tr><tr><td>스택</td><td></td><td>+</td><td>+</td><td>+*</td><td>+*</td><td>+</td><td>+(</td><td>+(</td><td>+(*</td><td>+(*</td><td>+(+</td><td>+(+</td><td>+</td><td>+*</td><td>+*</td><td></td></tr><tr><td>출력</td><td>a</td><td>a</td><td>ab</td><td>ab</td><td>abc</td><td>abc*+</td><td></td><td>d</td><td></td><td>de</td><td>de*</td><td>f</td><td>+</td><td></td><td>g</td><td>*+</td></tr></table></div>
+<div class="sol"><div class="solh">답</div><b>a b c * + d e * f + g * +</b></div>
+<div class="only"><b>필기·자료 바로잡기</b> 슬라이드의 "If we read the end of <b>output</b>"은 end of <b>input</b>이 맞다. 또 우선순위 "( &gt; * &gt; +"는 <b>읽을 때</b>의 순서다. 스택 안에 들어간 ( 는 +나 *가 와도 꺼내지지 않는다. 필기도 "(는 )가 나올 때만 pop"이라고 표시했다.</div>
+<h2 id="s19">19~33쪽<small>Parsing HTML</small></h2>
+<div class="row"><div class="orig">Nesting indicates that any closing tag must match the most recent opening tag. Read the HTML linearly. Place the opening tags in a stack. When a closing tag is encountered, pop the element at the top of the stack if its tag matches with the closing tag</div><div class="exp"><b>가장 최근에 연 것을 가장 먼저 닫는다.</b> 괄호 짝 맞추기와 같다. 열면 push, 닫으면 top과 비교하고 pop.</div></div>
+<div class="sol"><div class="solh">예제의 스택 변화</div>html → html head → html head title → (닫음) html head → html → html body → html body p → html body p i → … → 비었음 = <b>올바른 문서</b><br>중간에 짝이 다르거나, 끝났는데 스택이 안 비었으면 오류.</div>
+<h2 id="s34">34~35쪽<small>Queue</small></h2>
+<div class="row"><div class="orig">A queue stores a set of elements in a particular order. First-In-First-Out (FIFO). front, back, and currentSize. enqueue() inserts an element at the end of list; dequeue() deletes the element at the start of the list. Both the linked list and array implementation give fast O(1) running times for every operation. Circular array implementation: Whenever front or back gets to the end of the array, it is wrapped around to the beginning</div><div class="exp">배열로 줄을 만들면 앞사람이 나갈 때마다 빈칸이 생긴다. 앞으로 당기지 말고 <b>끝에 닿으면 처음으로 돌아오게</b>(원형) 하면 O(1)이다.</div></div>
+<h2 id="s36">36~38쪽<small>Pseudocode of Queue ADT</small></h2>
+<div class="row"><div class="orig">void enqueue(int keyVal) { … q[back] ← keyVal; back ← (++back)%MAX_SIZE; ++currentSize; } int dequeue() { … rvalue ← q[front]; front ← (++front)%MAX_SIZE; return rvalue; }</div><div class="exp">코드 문제로 나오기 좋은 쪽이다.</div></div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">void enqueue(int keyVal) {                     int dequeue() {
+    if (isFull()) print &quot;Queue is full&quot;            if (isEmpty()) return MAX_VALUE+1;
+    else                                           else
+        q[back] ← keyVal;                              rvalue ← q[front];
+        back ← (back+1) % MAX_SIZE;                    front ← (front+1) % MAX_SIZE;
+        ++currentSize;                                 --currentSize;      // 슬라이드에 빠짐!
+}                                                      return rvalue;
+                                               }</pre>
+<div class="only"><b>필기·자료 바로잡기</b> 슬라이드의 dequeue에는 <b>--currentSize가 없다.</b> 그대로 쓰면 다 꺼내도 isEmpty가 거짓이고, 결국 비어 있는데도 "Queue is full"이 된다. 모의고사 2회 3번 (b)가 이 문제다.</div>
+<div class="fig"><b>back의 뜻이 두 가지</b> 33(34)쪽 그림의 back은 <b>마지막 사람</b>, 코드의 back은 <b>다음에 설 빈자리</b>다. 필기의 "back: 다음에 enqueue할 원소의 위치"가 코드 쪽 정의다. 코드 문제는 이걸로 푼다.</div>
+<div class="sol"><div class="solh">왜 currentSize가 필요한가</div>꽉 찼을 때도 비었을 때도 <b>front == back</b>이라 둘을 구분할 수 없다. 그래서 개수를 따로 센다.</div>
+<h2 id="e1">모의고사<small>실제 1차 문제는 복원되지 않아 후기를 바탕으로 만든 것</small></h2>
+<div class="sol"><div class="solh">1회 2번 (a)</div>ADT는 데이터와 연산의 명세를 묶은 논리적 관점으로, 구현 방법은 정하지 않는다. List ADT를 실제로 만드는 두 방법이 배열과 연결 리스트다.</div>
+<div class="sol"><div class="solh">1회 3번</div>① NULL ② keyVal ③ temp1 ④ temp1-&gt;next ⑤ temp1-&gt;next ⑥ temp1-&gt;next</div>
+<div class="sol"><div class="solh">2회 2번</div>① NIL ② MAX_SIZE−1 ③ ++cur ④ cur--. push 3, 7, pop, push 5, 9, pop, pop → 반환 <b>7, 9, 5</b>, 마지막 cur = <b>0</b></div>
+<div class="tw"><table><tr><th>크기 5인 원형 큐</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>front</th><th>back</th><th>size</th><th>반환</th></tr><tr><td>enq 10, 20, 30</td><td>10</td><td>20</td><td>30</td><td></td><td></td><td>0</td><td>3</td><td>3</td><td></td></tr><tr><td>deq, deq</td><td></td><td></td><td>30</td><td></td><td></td><td>2</td><td>3</td><td>1</td><td>10, 20</td></tr><tr><td>enq 40, 50</td><td></td><td></td><td>30</td><td>40</td><td>50</td><td>2</td><td><b>0</b></td><td>3</td><td></td></tr><tr><td>enq 60</td><td><b>60</b></td><td></td><td>30</td><td>40</td><td>50</td><td>2</td><td>1</td><td>4</td><td></td></tr><tr><td>deq</td><td>60</td><td></td><td></td><td>40</td><td>50</td><td>3</td><td>1</td><td>3</td><td>30</td></tr></table></div>
+<div class="sol"><div class="solh">2회 5번 (a)</div>(a + b) * c − d / (e + f) → <b>a b + c * d e f + / −</b></div>
+<h2 id="e2">한 장 요약<small></small></h2>
+<details class="q"><summary>배열과 연결 리스트, 언제 무엇을?</summary><div>번호로 자주 읽으면 배열, 앞이나 중간에서 자주 넣고 빼면 연결 리스트.</div></details>
+<details class="q"><summary>스택을 쓰는 예 셋?</summary><div>후위식 계산, 괄호·태그 짝 맞추기, 함수 호출(재귀).</div></details>
+<details class="q"><summary>원형 큐에서 %를 쓰는 이유?</summary><div>마지막 칸 다음을 0번 칸으로 돌려보내기 위해.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 3 강의자료 38쪽(2026, 영어 원문을 줄여 옮김). 16쪽은 필기만 있는 쪽이라 그 뒤 인쇄 번호는 1 작다. 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 스택과 큐의 변화는 코드로 돌려 확인했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 7쪽 find O(1)의 조건, 17쪽 end of output → input, 36쪽 dequeue의 빠진 --currentSize. 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>

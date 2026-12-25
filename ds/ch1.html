@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자료구조 Ch.1 — 프로그래밍 기초와 재귀 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자료구조 Ch.1 — 프로그래밍 기초와 재귀 · 통합 해설</h1>
+<div class="intro">앞으로 쓸 도구를 갖추는 장. <b>증명하는 법(귀납법), 자기 자신을 부르는 함수(재귀), C++ 문법(포인터, 클래스)</b>. 1차 퀴즈에서 <b>하노이탑</b>이 나왔다는 후기가 있으니 21~22쪽이 가장 중요하다.</div><div class="key"><b>시간이 없으면</b> 11~12쪽(재귀) → 14~15쪽(값 전달, 포인터) → <b>21~22쪽(하노이탑)</b> → 부록 모의고사.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 이 과목의 코드 읽는 법 · 슬라이드의 약속</a><b class="pt">수학 복습</b><a href="#s1">1~3쪽 · Introduction</a><a href="#s4">4쪽 · Properties of a log Function</a><a href="#s5">5쪽 · Mathematical Foundation</a><a href="#s6">6~8쪽 · Proof by Induction</a><a href="#s9">9~10쪽 · Counterexample, Contradiction</a><b class="pt">재귀</b><a href="#s11">11쪽 · Example of Recursive Functions</a><a href="#s12">12쪽 · Four Basic Rules of Recursion</a><b class="pt">C/C++ 문법</b><a href="#s13">13쪽 · C Preprocessor</a><a href="#s14">14쪽 · Call by Value</a><a href="#s15">15쪽 · C Pointers</a><a href="#s16">16쪽 · C Structure</a><a href="#s17">17~18쪽 · OOP, Object and Class</a><a href="#s19">19~20쪽 · Constructor, Destructor</a><b class="pt">하노이탑</b><a href="#s21">21~22쪽 · Hanoi Tower — 시험에 나온 문제</a><b class="pt">부록</b><a href="#e1" class=apx>모의고사 — 하노이탑 · 실제 1차 문제는 복원되지 않아, 후기를 바탕으로 만든 모의고사</a><a href="#e2" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 이 과목의 코드 읽는 법<small>슬라이드의 약속</small></h2>
+<div class="tw"><table><tr><th>기호</th><th>뜻</th></tr><tr><td>← 또는 =</td><td>오른쪽 값을 왼쪽에 넣는다</td></tr><tr><td>==</td><td>같은지 묻는다</td></tr><tr><td>p->x</td><td>포인터 p가 가리키는 물건의 x</td></tr><tr><td>this</td><td>지금 이 함수를 실행 중인 물건 자신</td></tr><tr><td>NULL</td><td>아무것도 안 가리킴</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> <b>포인터 = 주소가 적힌 쪽지.</b> 쪽지를 복사해도 집은 하나다. 쪽지를 따라가면(<b>*</b> 또는 <b>-&gt;</b>) 집에 도착한다. 이 과목의 리스트, 트리, 그래프는 전부 "쪽지로 이어진 집들"이다.</div>
+<h2 id="s1">1~3쪽<small>Introduction</small></h2>
+<div class="row"><div class="orig">Selection Problem: To determine the kth largest number out of N numbers. Word Search Puzzle: Find a word consisting of letters organized in horizontal, vertical, or diagonal direction. In many problems, writing a working program is not good enough!</div><div class="exp"><b>돌아가기만 하는 프로그램으로는 부족하다.</b> 데이터가 100만 개일 때도 빨리 끝나야 한다. 이 과목 전체의 주제다.</div></div>
+<h2 id="s4">4쪽<small>Properties of a log Function</small></h2>
+<div class="row"><div class="orig">log<sub>x</sub> a = b if x<sup>b</sup> = a (We will use base 2 mostly). log n bits needed to encode n different messages. log(ab) = log a + log b, log(a/b) = log a − log b, log a<sup>b</sup> = b log a, log<sub>b</sub> a = log<sub>c</sub> a / log<sub>c</sub> b, a<sup>log n</sup> = n<sup>log a</sup></div><div class="exp">지수를 거꾸로 묻는 것.</div></div>
+<div class="fig"><b>쉽게 말하면</b> log₂N = <b>"N을 몇 번 반으로 나누면 1이 되나"</b>. 100만은 20번이면 끝난다. 그래서 log N이 붙은 알고리즘은 빠르다.</div>
+<div class="note"><b>필기</b> <span class="hand">x를 b번 곱하면 a가 된다</span>. n개의 서로 다른 메시지를 표현하는 데 필요한 최소 비트 수가 log n. 맞다.</div>
+<h2 id="s5">5쪽<small>Mathematical Foundation</small></h2>
+<div class="row"><div class="orig">Arithmetic series: 1 + 2 + 3 + … + N = N(N+1)/2. Geometric series: 1 + r + r² + … + r<sup>N−1</sup> = (1−r<sup>N</sup>)/(1−r) ≅ 1/(1−r), r &lt; 1, large N. Sum of squares: 1 + 2² + 3² + … + N² = N(N+1)(2N+1)/6</div><div class="exp">반복문이 몇 번 도는지 셀 때 쓴다. r = 2면 1+2+4+…+2<sup>N−1</sup> = 2<sup>N</sup> − 1. <b>하노이탑의 답</b>이 이 식이다.</div></div>
+<h2 id="s6">6~8쪽<small>Proof by Induction</small></h2>
+<div class="row"><div class="orig">Prove that a property holds for input size 1 (base case). Assume that the property holds for input size 1,…,N. Show that the property also holds for input size N+1. Then, the property holds for all input sizes, N. Example: 1+2+…+N = N(N+1)/2. Fibonacci Numbers - F₀ = 1, F₁ = 1, F<sub>i</sub> = F<sub>i−1</sub> + F<sub>i−2</sub>: Prove that F<sub>N+1</sub> &lt; (5/3)<sup>N+1</sup></div><div class="exp"><b>도미노.</b> 첫 개가 넘어지고(base), 하나가 넘어지면 다음도 넘어진다는 것(귀납)만 보이면 전부 넘어진다.</div></div>
+<div class="sol"><div class="solh">피보나치 증명</div>base: F₁ = 1 &lt; 5/3, F₂ = 2 &lt; 25/9<br>F<sub>k</sub>와 F<sub>k+1</sub>에서 성립한다고 하면<br><span class="eq">F<sub>k+2</sub> = F<sub>k+1</sub>+F<sub>k</sub> &lt; (5/3)<sup>k+1</sup>+(5/3)<sup>k</sup> = (5/3)<sup>k</sup>(5/3+1) = (5/3)<sup>k</sup>·<span class="f"><i>24</i><i>9</i></span> &lt; (5/3)<sup>k</sup>·<span class="f"><i>25</i><i>9</i></span> = (5/3)<sup>k+2</sup></span> ✓</div>
+<div class="note"><b>필기</b> 두 증명을 처음부터 다시 풀었고 8/3 &lt; (5/3)²까지 확인했다. 맞다.</div>
+<h2 id="s9">9~10쪽<small>Counterexample, Contradiction</small></h2>
+<div class="row"><div class="orig">Proof by counterexample: Want to prove something is not true! Give an example to show that it does not hold! Is F<sub>N</sub> &lt; N²? No, F₁₁ = 144. Proof by contradiction: Assume that what you want to prove does not hold. Then show that you arrive at an impossibility. Example - The number of prime numbers is not finite!</div><div class="exp"><b>반례</b>: 틀렸다는 건 예 하나면 된다(144 &gt; 121). <b>귀류법</b>: 반대라고 치고 가다가 막히면, 반대가 틀린 것이다.</div></div>
+<div class="sol"><div class="solh">소수는 끝이 없다</div>소수가 P₁~P<sub>k</sub>뿐이라고 치자. N = 1 + P₁P₂…P<sub>k</sub>는 어떤 소수로 나눠도 <b>나머지가 1</b>이다. N은 소수도 아니고 소수의 곱도 아니니 모순.</div>
+<h2 id="s11">11쪽<small>Example of Recursive Functions</small></h2>
+<div class="row"><div class="orig">A function that is defined in terms of itself is called recursive. f(x) = 2 * f(x−1) + x²</div><div class="exp">자기 자신을 부르는 함수.</div></div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">int f( int x )                        int bad( int n )
+{                                     {
+    if( x == 0 )                          if( n == 0 )
+        return 0;      // base case           return 0;
+    else                                  else
+        return 2*f(x-1) + x*x;                return bad(n/3 + 1) + n - 1;
+}                                     }</pre>
+<div class="sol"><div class="solh">f(4)를 따라가기</div>f(0)=0 → f(1)=2·0+1=1 → f(2)=2·1+4=6 → f(3)=2·6+9=21 → f(4)=2·21+16=<b>58</b></div>
+<div class="sol"><div class="solh">bad가 나쁜 이유</div>bad(1)을 부르면 1/3+1 = 0+1 = <b>1</b>, 또 bad(1)을 부른다. <b>영원히 0에 못 간다.</b> bad(3), bad(4)도 결국 1이나 2로 와서 갇힌다(bad(2)는 bad(1)을 부른다).</div>
+<div class="note"><b>필기</b> 재귀함수가 정상적으로 종료되려면 반복될수록 입력값이 기본 조건을 향해 나아가야 한다(making progress). 정확하다.</div>
+<h2 id="s12">12쪽<small>Four Basic Rules of Recursion</small></h2>
+<div class="row"><div class="orig">1. Base cases: Must have some base cases, which can be solved without recursion. 2. Making progress: The recursive call must always be to a case that makes progress toward a base case. 3. Design rule: Assume that all the recursive calls work in the system side. 4. Compound interest rule: Never duplicate work by solving the same instance of a problem in separate recursive calls</div><div class="exp"><b>① 끝나는 곳이 있고 ② 그쪽으로 가고 ③ 작은 문제는 이미 풀렸다고 믿고 ④ 같은 것을 두 번 풀지 않는다.</b></div></div>
+<div class="fig"><b>③번이 제일 중요하다</b> 재귀를 머리로 끝까지 따라가면 길을 잃는다. "n−1개짜리는 누가 해 준다"고 <b>믿고</b> 마지막 한 걸음만 쓴다. 하노이탑이 그렇다.</div>
+<h2 id="s13">13쪽<small>C Preprocessor</small></h2>
+<div class="row"><div class="orig">C preprocessor is a micro processor that is used by compiler to transform your code before compilation. All preprocessor directives starts with hash # symbol: #include, #define, #ifdef, #ifndef, #endif, …</div><div class="exp">컴파일하기 <b>전에</b> 글자를 바꿔 주는 단계. 예제는 INPUT이 정의돼 있어 <b>#else 쪽</b>(직접 입력받기)만 남고 a=2는 아예 지워진다.</div></div>
+<div class="note"><b>필기</b> INPUT이 정의되지 않았다면 a=2 실행, 아니면 사용자로부터 입력. 맞다.</div>
+<h2 id="s14">14쪽<small>Call by Value</small></h2>
+<div class="row"><div class="orig">In call by value, if you change the value of function parameter, it will not change the value of variable inside the caller method. Q: What is the printed outputs?</div><div class="exp">함수에 값을 넘기면 원본은 안 바뀐다.</div></div>
+<div class="sol"><div class="solh">답</div>Before function call x=100 / Original value: num=100 / After adding: num=200 / <b>After function call x=100</b><br>함수에는 <b>복사본</b>이 간다. 복사본에 100을 더해도 원본은 그대로.</div>
+<div class="note"><b>필기</b> 원본을 바꾸고 싶으면 반환해서 받거나(x = change(x)) 포인터를 쓴다는 메모. 맞다. <b>트리의 remove에서 root = root-&gt;remove(…)로 받는 이유</b>가 이것이다(Ch.4).</div>
+<h2 id="s15">15쪽<small>C Pointers</small></h2>
+<div class="row"><div class="orig">The pointer in C language is a variable pointing to an address of a value. int a=10,b=20,*p1=&a,*p2=&b; *p1=*p1+*p2; *p2=*p1-*p2; *p1=*p1-*p2; Q: *p1, *p2 values before/after swap?</div><div class="exp">주소로 값을 바꿔 치기.</div></div>
+<div class="tw"><table><tr><th>줄</th><th>*p1 (a)</th><th>*p2 (b)</th></tr><tr><td>처음</td><td>10</td><td>20</td></tr><tr><td>*p1 = *p1 + *p2</td><td><b>30</b></td><td>20</td></tr><tr><td>*p2 = *p1 − *p2</td><td>30</td><td><b>10</b></td></tr><tr><td>*p1 = *p1 − *p2</td><td><b>20</b></td><td>10</td></tr></table></div>
+<div class="note"><b>필기</b> <span class="hand">p1: 주소 / *p1: 그 주소 안의 값</span>. 이 구분이 전부다.</div>
+<h2 id="s16">16쪽<small>C Structure</small></h2>
+<div class="row"><div class="orig">Structure in C language is a user defined datatype that allows you to hold different type of elements. typedef struct employee { int id; char name[50]; } Employee; Employee e1, *e2 = &e1; e1.id=101; strcpy(e2-&gt;name, "Sonoo Jaiswal");</div><div class="exp">여러 값을 한 상자에 묶는다. <b>상자 자체면 점(.)</b>, <b>상자의 주소(포인터)면 화살표(-&gt;)</b>.</div></div>
+<h2 id="s17">17~18쪽<small>OOP, Object and Class</small></h2>
+<div class="row"><div class="orig">Object-Oriented Programming (OOP) is a methodology or paradigm to design a program using classes and objects: inheritance, polymorphism, abstraction, and encapsulation. Object is an instance of a class. Class is a template from which objects are created. All the members of the class can be accessed through object</div><div class="exp"><b>class = 붕어빵 틀, object = 붕어빵.</b> 구조체와 달리 함수도 안에 넣는다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 슬라이드의 "Object means a real <b>word</b> entity"는 real <b>world</b>의 오타다.</div>
+<h2 id="s19">19~20쪽<small>Constructor, Destructor</small></h2>
+<div class="row"><div class="orig">constructor is a special method which is invoked automatically at the time of object creation. Used to initialize the data members of new object. Has the same name as class. A destructor works opposite to constructor; it destructs the objects of classes. Have the same name as class prefixed with tilde sign(~). Employee *e1 = new Employee(); delete e1;</div><div class="exp"><b>new로 태어날 때 자동 실행 = 생성자, delete로 사라질 때 = 소멸자.</b> new로 만든 것은 delete할 때까지 메모리에 남는다.</div></div>
+<h2 id="s21">21~22쪽<small>Hanoi Tower — 시험에 나온 문제</small></h2>
+<div class="row"><div class="orig">Example - Hanoi Tower. Type the number of disks: 3. [STEP 0] Left: 3 - 2 - 1 → … → [STEP 7] Right: 3 - 2 - 1</div><div class="exp">원판을 한 번에 하나씩, <b>작은 것 위에 큰 것을 못 놓게</b> 하며 왼쪽에서 오른쪽으로 옮긴다.</div></div>
+<div class="fig"><b>쉽게 말하면</b> n개를 옮기려면: ① <b>위의 n−1개를 가운데로</b> 치운다(누가 해 준다고 믿는다) ② 제일 큰 것을 오른쪽으로 ③ <b>n−1개를 그 위로</b> 옮긴다.</div>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace">void moveDisks(int n, Stack *left, Stack *middle, Stack *right) {
+    if (n == 0) return;                        // base case
+    moveDisks(n-1, left, right, middle);       // ① n-1개를 middle로
+    disk = left-&gt;pop();                        // ② 가장 큰 것을
+    right-&gt;push(disk);                         //    right로
+    moveDisks(n-1, middle, left, right);       // ③ n-1개를 right로
+}</pre>
+<div class="key"><b>빈칸 문제의 핵심</b> 인자의 자리는 <b>(출발, 경유, 도착)</b>이다. ①은 도착이 middle이니 right와 middle을 바꾸고, ③은 출발이 middle이니 left와 middle을 바꾼다.</div>
+<figure><svg viewBox="0 0 604 186" style="max-width:604px" role="img"><text x="74" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">처음</text><line x1="8" y1="82" x2="140" y2="82" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="30" y1="38" x2="30" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="11.5" y="70" width="37" height="11" rx="3" fill="#2563b8" fill-opacity=".55"/><rect x="16.0" y="57" width="28" height="11" rx="3" fill="#2f7d4a" fill-opacity=".55"/><rect x="20.5" y="44" width="19" height="11" rx="3" fill="#c0392b" fill-opacity=".55"/><line x1="74" y1="38" x2="74" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><line x1="118" y1="38" x2="118" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><text x="224" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">1번</text><line x1="158" y1="82" x2="290" y2="82" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="180" y1="38" x2="180" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="161.5" y="70" width="37" height="11" rx="3" fill="#2563b8" fill-opacity=".55"/><rect x="166.0" y="57" width="28" height="11" rx="3" fill="#2f7d4a" fill-opacity=".55"/><line x1="224" y1="38" x2="224" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><line x1="268" y1="38" x2="268" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="258.5" y="70" width="19" height="11" rx="3" fill="#c0392b" fill-opacity=".55"/><text x="374" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">2번</text><line x1="308" y1="82" x2="440" y2="82" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="330" y1="38" x2="330" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="311.5" y="70" width="37" height="11" rx="3" fill="#2563b8" fill-opacity=".55"/><line x1="374" y1="38" x2="374" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="360.0" y="70" width="28" height="11" rx="3" fill="#2f7d4a" fill-opacity=".55"/><line x1="418" y1="38" x2="418" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="408.5" y="70" width="19" height="11" rx="3" fill="#c0392b" fill-opacity=".55"/><text x="524" y="14" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">3번</text><line x1="458" y1="82" x2="590" y2="82" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="480" y1="38" x2="480" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="461.5" y="70" width="37" height="11" rx="3" fill="#2563b8" fill-opacity=".55"/><line x1="524" y1="38" x2="524" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="510.0" y="70" width="28" height="11" rx="3" fill="#2f7d4a" fill-opacity=".55"/><rect x="514.5" y="57" width="19" height="11" rx="3" fill="#c0392b" fill-opacity=".55"/><line x1="568" y1="38" x2="568" y2="82" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><text x="74" y="106" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">4번</text><line x1="8" y1="174" x2="140" y2="174" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="30" y1="130" x2="30" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><line x1="74" y1="130" x2="74" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="60.0" y="162" width="28" height="11" rx="3" fill="#2f7d4a" fill-opacity=".55"/><rect x="64.5" y="149" width="19" height="11" rx="3" fill="#c0392b" fill-opacity=".55"/><line x1="118" y1="130" x2="118" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="99.5" y="162" width="37" height="11" rx="3" fill="#2563b8" fill-opacity=".55"/><text x="224" y="106" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">5번</text><line x1="158" y1="174" x2="290" y2="174" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="180" y1="130" x2="180" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="170.5" y="162" width="19" height="11" rx="3" fill="#c0392b" fill-opacity=".55"/><line x1="224" y1="130" x2="224" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="210.0" y="162" width="28" height="11" rx="3" fill="#2f7d4a" fill-opacity=".55"/><line x1="268" y1="130" x2="268" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="249.5" y="162" width="37" height="11" rx="3" fill="#2563b8" fill-opacity=".55"/><text x="374" y="106" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">6번</text><line x1="308" y1="174" x2="440" y2="174" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="330" y1="130" x2="330" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="320.5" y="162" width="19" height="11" rx="3" fill="#c0392b" fill-opacity=".55"/><line x1="374" y1="130" x2="374" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><line x1="418" y1="130" x2="418" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="399.5" y="162" width="37" height="11" rx="3" fill="#2563b8" fill-opacity=".55"/><rect x="404.0" y="149" width="28" height="11" rx="3" fill="#2f7d4a" fill-opacity=".55"/><text x="524" y="106" fill="#5b6472" font-size="12.5" text-anchor="middle" font-weight="400">7번</text><line x1="458" y1="174" x2="590" y2="174" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="480" y1="130" x2="480" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><line x1="524" y1="130" x2="524" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><line x1="568" y1="130" x2="568" y2="174" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><rect x="549.5" y="162" width="37" height="11" rx="3" fill="#2563b8" fill-opacity=".55"/><rect x="554.0" y="149" width="28" height="11" rx="3" fill="#2f7d4a" fill-opacity=".55"/><rect x="558.5" y="136" width="19" height="11" rx="3" fill="#c0392b" fill-opacity=".55"/></svg><figcaption>3개면 7번. 가장 큰 것은 딱 한 번, 정가운데(4번째)에 움직인다</figcaption></figure>
+<div class="sol"><div class="solh">몇 번 움직이나</div><span class="eq">T(n) = 2T(n−1)+1</span>, T(0) = 0 → <b><span class="eq">T(n) = 2<sup>n</sup>−1</span></b>. 3개 7번, 10개 1023번, 64개면 1초에 하나씩 5,800억 년.</div>
+<div class="note"><b>필기</b> 22쪽에 재귀 함수 전체를 손으로 다시 썼다(n==0이면 return, 세 단계). 슬라이드에는 코드가 없으니 <b>이 필기가 시험 답</b>이다. 맞다. "2^N − 1번의 이동 필요"도 맞다.</div>
+<h2 id="e1">모의고사 — 하노이탑<small>실제 1차 문제는 복원되지 않아, 후기를 바탕으로 만든 모의고사</small></h2>
+<div class="sol"><div class="solh">1회 1번 (a) 빈칸</div>n == <b>0</b> / moveDisks(<b>n−1, left, right, middle</b>) / left-&gt;<b>pop</b>() / right-&gt;<b>push</b>(disk) / moveDisks(<b>n−1, middle, left, right</b>)</div>
+<div class="tw"><table><tr><th>단계</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>원판</td><td>1</td><td>2</td><td>1</td><td><b>3</b></td><td>1</td><td>2</td><td>1</td></tr><tr><td>이동</td><td>L→R</td><td>L→M</td><td>R→M</td><td><b>L→R</b></td><td>M→L</td><td>M→R</td><td>L→R</td></tr></table></div>
+<div class="sol"><div class="solh">2회 1번 — 원판 4개</div>(a) 2⁴−1 = <b>15번</b>. 원판 4는 위의 3개를 치운 다음(7번)이니 <b>8번째</b>.<br>(b) 그 직후: left 비어 있음, middle에 3-2-1, right에 4.<br>(c) 귀납법: n=1이면 1번. n=k에서 2<sup>k</sup>−1이라 하면 n=k+1은 2(2<sup>k</sup>−1)+1 = 2<sup>k+1</sup>−1 ✓</div>
+<div class="exam"><b>규칙 하나</b> 홀수 번째에는 항상 <b>가장 작은 원판</b>이 움직인다. n = 3에서도 1, 3, 5, 7번째가 원판 1이다. 순서를 쓴 뒤 검산에 쓴다.</div>
+<h2 id="e2">한 장 요약<small></small></h2>
+<details class="q"><summary>재귀의 네 규칙?</summary><div>base case가 있을 것, 그쪽으로 진행할 것, 재귀 호출은 동작한다고 믿을 것, 같은 일을 두 번 하지 않을 것.</div></details>
+<details class="q"><summary>p1과 *p1의 차이?</summary><div>p1은 주소, *p1은 그 주소에 있는 값.</div></details>
+<details class="q"><summary>class와 object?</summary><div>설계도와 그것으로 만든 실제 물건.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 1 강의자료 23쪽(2026, 영어 원문을 줄여 옮김), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 시험은 퀴즈 3번이고 1차가 1장과 3장이었다는 후기가 있다. 1차 원문은 남아 있지 않다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 18쪽 real word → real world. 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
