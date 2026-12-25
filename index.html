@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>4학년 과목 — 학습 자료</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#fff; --ink:#1b1b19; --dim:#63635c; --line:#e2e1dc;
+  --accent:#1b4d8f; --accent-soft:#e8f0fa;
+  --a:#1d6b45; --a-soft:#e6f3ec;
+  --b:#8a6100; --b-soft:#fdf4e0;
+  --c:#a8320f; --c-soft:#fdeee9;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#151619; --card:#1e2024; --ink:#e9e9e5; --dim:#a5a59e; --line:#31343a;
+  --accent:#7fb0ea; --accent-soft:#1c2a3d;
+  --a:#7fd0a4; --a-soft:#172f23;
+  --b:#e0b458; --b-soft:#332a15;
+  --c:#f0866a; --c-soft:#3a2019;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:17px;line-height:1.65;letter-spacing:-.01em;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:760px;margin:0 auto;padding:34px 18px 80px}
+header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:6px}
+.kicker{font-size:.72rem;letter-spacing:.15em;color:var(--accent);font-weight:800;margin-bottom:7px}
+h1{font-size:1.75rem;margin:0 0 6px;letter-spacing:-.025em;line-height:1.25}
+.sub{color:var(--dim);font-size:.9rem;margin:0}
+h2{font-size:1.02rem;margin:34px 0 10px;letter-spacing:-.015em;
+   display:flex;align-items:center;gap:9px}
+h2 span{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:20px}
+.t1 span{background:var(--a-soft);color:var(--a)}
+.t2 span{background:var(--b-soft);color:var(--b)}
+.t3 span{background:var(--c-soft);color:var(--c)}
+.lead{color:var(--dim);font-size:.87rem;margin:-4px 0 12px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:9px;
+  transition:border-color .15s, transform .08s}
+a.card:active{transform:scale(.985)}
+a.card:hover{border-color:var(--accent)}
+.ttl{font-weight:700;font-size:1.03rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ttl .n{color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.02em}
+.ttl .sz{margin-left:auto;color:var(--dim);font-size:.74rem;font-weight:500;white-space:nowrap}
+.d{color:var(--dim);font-size:.85rem;margin-top:3px;line-height:1.5}
+.note{background:var(--accent-soft);border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0;padding:13px 16px;margin:22px 0;font-size:.88rem}
+.note b{color:var(--accent)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--dim);font-size:.79rem;line-height:1.6}
+@media(max-width:430px){.wrap{padding:26px 14px 60px}h1{font-size:1.45rem}.ttl .sz{display:none}}
+.wr{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 28px}.wr td,.wr th{border:1px solid #d5dce5;padding:8px 10px;text-align:left;vertical-align:top}.wr th{background:#f3f7fc}</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="kicker">4-1 · 4-2</div><h1>4학년 과목 해설본</h1><p class="sub">강의자료를 쪽마다 원문 → 해설 → 필기 → 바로잡기 순서로 풀었다. 그 과목을 처음 보는 사람 기준.</p></header>
+<h2 class="t1">전력공학2 <span>4-1</span></h2>
+<a class="card" href="power2/ch7.html"><div class="ttl"><span class="n">Ch.7</span>대칭 고장해석</div><div class="d">p.u.·테브난 복습부터. 고장전류의 모양, Zbus로 푸는 3상 단락, 차단기와 퓨즈. 중간 기출 3문제, 서술형 답 7개</div></a>
+<a class="card" href="power2/ch8.html"><div class="ttl"><span class="n">Ch.8</span>대칭성분</div><div class="d">a 연산자, abc ↔ 012 변환, 3Zn인 이유, 변압기 영상 회로 5종. 중간 기출·모의·과제 풀이, 서술형 답 5개</div></a>
+<a class="card" href="power2/ch9.html"><div class="ttl"><span class="n">Ch.9</span>비대칭 고장해석</div><div class="d">1선 지락·선간 단락·2선 지락의 회로 연결법, 추가 예제(시험 원형) 전체 풀이. 중간 기출·모의 3문제, 서술형 답 3개</div></a>
+<footer>강의자료의 저작권은 담당 교수님께 있다. 시험 문제는 학생 복원본이라 실제와 다를 수 있다.</footer>
+</div>
+</body>
+</html>
