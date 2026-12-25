@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지능형로봇공학 Ch.4-2 — 정기구학 계산과 6축 로봇 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>지능형로봇공학 Ch.4-2 — 정기구학 계산과 6축 로봇 · 통합 해설</h1>
+<div class="intro">DH 표의 <b>한 줄이 행렬 하나</b>가 되고, 다 곱하면 정기구학이 끝난다. 이 장은 그 공식과, 진짜 6축 로봇(PUMA 560)에 적용한 결과다. 뒤쪽 Yaskawa 로봇의 구동기 계산은 수업에서 넘어간 부분이다.</div><div class="key"><b>시간이 없으면</b> 7~8쪽(한 줄 → 행렬) → 9~10쪽 → 13~14쪽(PUMA 표) → 25쪽(표준 이름) → 부록.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 표에서 행렬로 · 이 장의 한 줄 요약</a><b class="pt">변환 행렬 만들기</b><a href="#s1">1~4쪽 · Review, Overview</a><a href="#s5">5~6쪽 · DH parameters 복습</a><a href="#s7">7쪽 · 중간 좌표계 {R}, {Q}, {P}</a><a href="#s8">8쪽 · 한 줄 = 행렬 하나</a><a href="#s9">9쪽 · Example 3.6 — RPR의 행렬</a><a href="#s10">10쪽 · 전체 정기구학</a><b class="pt">6축 로봇</b><a href="#s11">11~12쪽 · PUMA 560 — 좌표계</a><a href="#s13">13쪽 · PUMA 560 — DH 표</a><a href="#s14">14쪽 · PUMA 560 — 행렬 여섯 개</a><a href="#s15">15쪽 · PUMA 560 — 2와 3을 먼저 합친다</a><a href="#s16">16쪽 · PUMA 560 — 최종 결과</a><a href="#s17">17~18쪽 · UR 시리즈</a><b class="pt">세 공간과 표준 이름</b><a href="#s19">19쪽 · Actuator, Joint and Cartesian Spaces</a><a href="#s20">20쪽 · Yaskawa Motoman L-3 — DH 표</a><a href="#s21">21쪽 · Yaskawa Motoman L-3 — 결과</a><a href="#s22">22~24쪽 · Yaskawa Motoman L-3 — 구동기 공간</a><a href="#s25">25~26쪽 · Frames with standard names</a><a href="#s27">27쪽 · Review</a><b class="pt">부록</b><a href="#e0" class=apx>한 장 요약 · 시험과 TP1에서 쓰는 것</a><a href="#e1" class=apx>TP1에 그대로 쓰는 코드 · MATLAB, 8쪽 공식</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 표에서 행렬로<small>이 장의 한 줄 요약</small></h2>
+<div class="fig"><b>쉽게 말하면</b> DH 표의 한 줄 (α, a, d, θ)를 <b>R<sub>x</sub>(α) D<sub>x</sub>(a) R<sub>z</sub>(θ) D<sub>z</sub>(d)</b>로 바꿔 쓴다. 0인 것은 지운다. 그게 전부다.</div>
+<h2 id="s1">1~4쪽<small>Review, Overview</small></h2>
+<div class="row"><div class="orig">Review: Kinematics and Dynamics / Link, Joints and Frames / Link and Frame Attachment / DH parameter. Overview: Finding forward transform for each link / Finding full forward kinematics of the robot / Actuator, Joint and Cartesian Spaces / Frames with Standard Names. Kinematics Example (6축 로봇의 DH 표)</div><div class="exp">앞 자료의 표를 들고 와서 행렬로 바꾼다.</div></div>
+<h2 id="s5">5~6쪽<small>DH parameters 복습</small></h2>
+<div class="row"><div class="orig">Link length a<sub>i−1</sub>, Link twist α<sub>i−1</sub> (along X̂<sub>i−1</sub>), Link offset d<sub>i</sub>, Joint angle θ<sub>i</sub> (along Z<sub>i</sub>). Start with frame {i−1} → Rotate around X̂ by α<sub>i−1</sub> → Translate along X̂ by a<sub>i−1</sub> → Translate along Ẑ by d<sub>i</sub> → Rotate around Ẑ by θ<sub>i</sub> → frame {i}</div><div class="exp">Ch.4-1의 19~20쪽과 같다.</div></div>
+<div class="note"><b>필기</b> 링크 길이 아래에 <span class="hand">z축 방향</span>으로 보이는 메모가 있다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 링크 길이 a와 비틀림 α는 <b>X<sub>i−1</sub> 방향</b>으로 잰다. a는 "두 z축 <b>사이의</b> 거리"이지 z축 방향의 거리가 아니다. z축 방향으로 재는 것은 d다.</div>
+<h2 id="s7">7쪽<small>중간 좌표계 {R}, {Q}, {P}</small></h2>
+<div class="row"><div class="orig">Start with frame {i−1}. Rotate the frame around X̂ by α<sub>i−1</sub>: frame {R}. Translate along X̂ by a<sub>i−1</sub>: frame {Q}. Rotate around Ẑ by θ<sub>i</sub>: frame {P}. Translate along Ẑ by d<sub>i</sub>: frame {i}. T(i−1→i) = R<sub>X</sub>(α<sub>i−1</sub>)D<sub>X</sub>(a<sub>i−1</sub>)R<sub>Z</sub>(θ<sub>i</sub>)D<sub>Z</sub>(d<sub>i</sub>)</div><div class="exp">네 번 다 <b>자기 축 기준</b>으로 움직이니 오른쪽에 차례로 곱한다(Ch.3-2 33쪽 규칙).</div></div>
+<h2 id="s8">8쪽<small>한 줄 = 행렬 하나</small></h2>
+<div class="row"><div class="orig">T = R<sub>X</sub>(α<sub>i−1</sub>)D<sub>X</sub>(a<sub>i−1</sub>) · R<sub>Z</sub>(θ<sub>i</sub>)D<sub>Z</sub>(d<sub>i</sub>) = Screw<sub>X</sub>(a<sub>i−1</sub>, α<sub>i−1</sub>) · Screw<sub>Z</sub>(d<sub>i</sub>, θ<sub>i</sub>)</div><div class="exp">곱해서 정리하면 아래 한 장. 오픈북이면 이 행렬을 들고 간다.</div></div>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;overflow-x:auto"><span class="eq"><sup>i−1</sup><sub>i</sub>T =</span><table style="width:auto;margin:0;border:0;border-left:2px solid #1a1a1a;border-right:2px solid #1a1a1a;border-radius:5px;background:none"><tr><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">cθ<sub>i</sub></span></td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">−sθ<sub>i</sub></span></td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">a<sub>i−1</sub></span></td></tr><tr><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">sθ<sub>i</sub>cα<sub>i−1</sub></span></td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">cθ<sub>i</sub>cα<sub>i−1</sub></span></td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">−sα<sub>i−1</sub></span></td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">−sα<sub>i−1</sub>d<sub>i</sub></span></td></tr><tr><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">sθ<sub>i</sub>sα<sub>i−1</sub></span></td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">cθ<sub>i</sub>sα<sub>i−1</sub></span></td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">cα<sub>i−1</sub></span></td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">cα<sub>i−1</sub>d<sub>i</sub></span></td></tr><tr><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">1</td></tr></table></div>
+<div class="fig"><b>외우는 요령</b> 첫 줄은 <b>c −s 0 a</b>. 둘째 줄은 (s, c)에 cα를, 셋째 줄은 (s, c)에 sα를 곱한다. α는 거의 0이나 ±90°라서 실제로는 0과 1만 남는다.</div>
+<h2 id="s9">9쪽<small>Example 3.6 — RPR의 행렬</small></h2>
+<div class="row"><div class="orig">DH 표: 1 (0, 0, 0, θ₁) / 2 (90°, 0, d₂, 0) / 3 (0, 0, L₂, θ₃). ⁰₁T = R<sub>Z</sub>(θ₁), ¹₂T = R<sub>X</sub>(90°)D<sub>Z</sub>(d₂), ²₃T = R<sub>Z</sub>(θ₃)D<sub>Z</sub>(L₂)</div><div class="exp">표의 칸 이름을 행렬 이름으로 바꿔 읽는다.</div></div>
+<div class="note"><b>필기</b> 표 머리에 <span class="hand">R<sub>x</sub>, D<sub>x</sub>, D<sub>z</sub>, R<sub>z</sub></span>. 칸마다 어떤 행렬이 되는지 적었다. 아주 좋은 메모다.</div>
+<div class="fig"><b>앞 자료와 부호가 다르다</b> Ch.4-1 24쪽은 −90°, 여기는 90°. <b>여기가 맞다.</b></div>
+<h2 id="s10">10쪽<small>전체 정기구학</small></h2>
+<div class="row"><div class="orig">Finding FK of a robot: calculate ⁰<sub>N</sub>T as a function of robot's joint values. Once we find every T(i−1→i), we can simply multiply them to get ⁰<sub>N</sub>T. We can directly find T without using DH parameters! ⁰₃T = R<sub>Z</sub>(θ₁)R<sub>X</sub>(90°)D<sub>Z</sub>(d₂)R<sub>Z</sub>(θ₃)D<sub>Z</sub>(L₂)</div><div class="exp"><b>중간고사 5번 (2)의 답이 이 줄이다.</b> "행렬의 곱으로 표현"이면 여기까지만 써도 된다.</div></div>
+<div class="sol"><div class="solh">곱해 보면</div>⁰₃T = [c₁c₃, −c₁s₃, s₁, (d₂+L₂)s₁; s₁c₃, −s₁s₃, −c₁, −(d₂+L₂)c₁; s₃, c₃, 0, 0; 0, 0, 0, 1]</div>
+<h2 id="s11">11~12쪽<small>PUMA 560 — 좌표계</small></h2>
+<div class="row"><div class="orig">Ultimate PUMA 560 robot. 좌표계 {1}~{4}의 배치와 손목 {4}, {5}, {6}</div><div class="exp">팔 3축(허리, 어깨, 팔꿈치) + 손목 3축. <b>손목 세 축이 한 점에서 만난다.</b> 이 특징이 Ch.5에서 문제를 풀 수 있게 해 준다.</div></div>
+<div class="note"><b>필기</b> 관절 위치에 ①②③④ 번호. 맞다.</div>
+<h2 id="s13">13쪽<small>PUMA 560 — DH 표</small></h2>
+<div class="row"><div class="orig">1 (0, 0, 0, θ₁) / 2 (−90°, 0, 0, θ₂) / 3 (0, a₂, d₃, θ₃) / 4 (−90°, a₃, d₄, θ₄) / 5 (90°, 0, 0, θ₅) / 6 (−90°, 0, 0, θ₆)</div><div class="exp">6축 로봇의 교과서.</div></div>
+<div class="tw"><table><tr><th>i</th><th>α<sub>i−1</sub></th><th>a<sub>i−1</sub></th><th>d<sub>i</sub></th><th>θ<sub>i</sub></th><th>무엇</th></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>θ₁</td><td>허리</td></tr><tr><td>2</td><td>−90°</td><td>0</td><td>0</td><td>θ₂</td><td>어깨</td></tr><tr><td>3</td><td>0</td><td><b>a₂</b></td><td><b>d₃</b></td><td>θ₃</td><td>팔꿈치 (위팔 길이 a₂, 옆으로 d₃)</td></tr><tr><td>4</td><td>−90°</td><td><b>a₃</b></td><td><b>d₄</b></td><td>θ₄</td><td>손목 돌리기 (아래팔 길이 d₄)</td></tr><tr><td>5</td><td>90°</td><td>0</td><td>0</td><td>θ₅</td><td>손목 꺾기</td></tr><tr><td>6</td><td>−90°</td><td>0</td><td>0</td><td>θ₆</td><td>손 돌리기</td></tr></table></div>
+<div class="fig"><b>아래팔 길이가 왜 a가 아니라 d인가</b> 4번 축이 아래팔 <b>방향</b>을 따라 누워 있다. 축을 따라 잰 길이니까 d다.</div>
+<div class="note"><b>필기</b> 2행의 a에 빨간 별. a₁ = 0, 즉 축 1과 축 2가 만난다는 표시로 보인다. 맞다.</div>
+<h2 id="s14">14쪽<small>PUMA 560 — 행렬 여섯 개</small></h2>
+<div class="row"><div class="orig">⁰₁T = R<sub>Z</sub>(θ₁), ¹₂T = R<sub>X</sub>(−90°)R<sub>Z</sub>(θ₂), ²₃T = D<sub>X</sub>(a₂)R<sub>Z</sub>(θ₃)D<sub>Z</sub>(d₃), ³₄T = R<sub>X</sub>(−90°)D<sub>X</sub>(a₃)R<sub>Z</sub>(θ₄)D<sub>Z</sub>(d₄), ⁴₅T = R<sub>X</sub>(90°)R<sub>Z</sub>(θ₅), ⁵₆T = R<sub>X</sub>(−90°)R<sub>Z</sub>(θ₆)</div><div class="exp">표 한 줄 = 행렬 하나. 0은 다 지웠다.</div></div>
+<h2 id="s15">15쪽<small>PUMA 560 — 2와 3을 먼저 합친다</small></h2>
+<div class="row"><div class="orig">¹₃T = ¹₂T ²₃T = [c₂₃ −s₂₃ 0 a₂c₂; 0 0 1 d₃; −s₂₃ −c₂₃ 0 −a₂s₂; 0 0 0 1]</div><div class="exp">축 2와 3이 <b>평행</b>해서 각도가 그냥 더해진다(θ₂+θ₃). 평행한 축끼리 먼저 묶는 게 요령이다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">c₂c₃ − s₂s₃ = cos(θ₂+θ₃)</span>. 맞다.</div>
+<h2 id="s16">16쪽<small>PUMA 560 — 최종 결과</small></h2>
+<div class="row"><div class="orig">⁰₆T = ⁰₁T ¹₆T. p<sub>x</sub> = c₁[a₂c₂+a₃c₂₃−d₄s₂₃]−d₃s₁, p<sub>y</sub> = s₁[a₂c₂+a₃c₂₃−d₄s₂₃]+d₃c₁, p<sub>z</sub> = −a₃s₂₃−a₂s₂−d₄c₂₃. r₁₁~r₃₃도 θ₁~θ₆의 식으로 표현</div><div class="exp">손으로 외울 식이 아니다. 봐야 할 건 하나: <b>위치 p에는 θ₁, θ₂, θ₃만 있고 θ₄, θ₅, θ₆이 없다.</b> 손목을 아무리 돌려도 손목 중심은 안 움직인다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> r₁₁ 식에 인쇄 오류가 둘 있다: <span class="eq">c<sub>1</sub>[c<sub>23</sub>(c<sub>4</sub>c<sub>5</sub>c<sub>6</sub>−s<sub>4</sub>s<sub>5</sub>)−s<sub>23</sub>s<sub>5</sub>c<sub>5</sub>]…</span>에서 <b>s₄s₅ → s₄s₆, s₂₃s₅c₅ → s₂₃s₅c₆</b>이 맞다.<br><span class="eq">r<sub>11</sub> = c<sub>1</sub>[c<sub>23</sub>(c<sub>4</sub>c<sub>5</sub>c<sub>6</sub>−s<sub>4</sub>s<sub>6</sub>)−s<sub>23</sub>s<sub>5</sub>c<sub>6</sub>]+s<sub>1</sub>(s<sub>4</sub>c<sub>5</sub>c<sub>6</sub>+c<sub>4</sub>s<sub>6</sub>)</span><br>r₂₁은 대괄호 닫는 자리가 빠졌다: <span class="eq">s<sub>1</sub>[…−s<sub>23</sub>s<sub>5</sub>c<sub>6</sub>]−c<sub>1</sub>(…)</span>. 임의의 각도로 여섯 행렬을 직접 곱해 비교했고, 나머지 식은 모두 맞았다.</div>
+<h2 id="s17">17~18쪽<small>UR 시리즈</small></h2>
+<div class="row"><div class="orig">Universal Robots UR5e: Joint 1 (d 0.1625, α π/2), 2 (a −0.425), 3 (a −0.3922), 4 (d 0.1333, α π/2), 5 (d 0.0997, α −π/2), 6 (d 0.0996)</div><div class="exp">요즘 많이 쓰는 협동로봇. 제조사가 DH 표를 공개한다.</div></div>
+<div class="exam"><b>이 표를 8쪽 공식에 넣으면 틀린다</b> UR 표는 줄 i에 <b>α<sub>i</sub>, a<sub>i</sub></b>를 적는 "표준(standard) DH" 방식이다. 이 강의(Craig, "수정(modified) DH")는 줄 i에 α<sub>i−1</sub>, a<sub>i−1</sub>을 적는다. 표준 방식의 행렬은 <span class="eq">R<sub>z</sub>(θ<sub>i</sub>)D<sub>z</sub>(d<sub>i</sub>)D<sub>x</sub>(a<sub>i</sub>)R<sub>x</sub>(α<sub>i</sub>)</span>로 순서가 반대다. 텀프로젝트에서 자료를 가져올 때 꼭 확인한다. Ch.4-1 5쪽의 표도 표준 방식이다.</div>
+<h2 id="s19">19쪽<small>Actuator, Joint and Cartesian Spaces</small></h2>
+<div class="row"><div class="orig">N-DOF robot: has n×1 joint vector (n-dim joint space). End effector: 6-DOF transform (6-dim Cartesian space). Forward Kinematics: mapping from joint space to cartesian space. Sometimes we need mapping between Actuator space and Joint space as well</div><div class="exp">같은 로봇을 세 가지 숫자로 부른다.</div></div>
+<div class="tw"><table><tr><th>공간</th><th>숫자</th><th>예</th></tr><tr><td>Actuator</td><td>모터·실린더의 값</td><td>실린더 길이 x₁, x₂</td></tr><tr><td>Joint</td><td>관절 각도</td><td>θ₁, θ₂</td></tr><tr><td>Cartesian</td><td>손의 위치·방향</td><td>x, y, z, 방향 3개</td></tr></table></div>
+<div class="fig"><b>굴착기를 떠올린다</b> 운전자가 조절하는 건 유압 실린더 길이(actuator), 그래서 붐이 꺾이고(joint), 버킷이 움직인다(Cartesian). 모터가 관절에 바로 붙은 로봇은 앞의 둘이 같다.</div>
+<h2 id="s20">20쪽<small>Yaskawa Motoman L-3 — DH 표</small></h2>
+<div class="row"><div class="orig">1 (0, 0, 0, θ₁) / 2 (−90°, 0, 0, θ₂) / 3 (0, L₂, 0, θ₃) / 4 (0, L₃, 0, θ₄) / 5 (90°, 0, 0, θ₅)</div><div class="exp"><b>5축</b>이다. 축 2, 3, 4가 모두 평행하다.</div></div>
+<div class="note"><b>필기</b> 행렬 옆에 R<sub>z</sub>(θ₁), R<sub>x</sub>(−90°)R<sub>z</sub>(θ₂), D<sub>x</sub>(l₂), D<sub>x</sub>(l₃)R<sub>z</sub>(θ₄), <span class="hand">D<sub>x</sub>(90°)R<sub>z</sub>(θ₅)</span>.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 두 군데 고친다. ²₃T는 <b>D<sub>x</sub>(l₂)R<sub>z</sub>(θ₃)</b>로 R<sub>z</sub>(θ₃)가 빠졌고, ⁴₅T의 90°는 이동이 아니라 회전이라 <b>R<sub>x</sub>(90°)</b>R<sub>z</sub>(θ₅)다.</div>
+<h2 id="s21">21쪽<small>Yaskawa Motoman L-3 — 결과</small></h2>
+<div class="row"><div class="orig">r₁₁ = c₁c₂₃₄c₅−s₁s₅, r₂₁ = s₁c₂₃₄c₅+c₁s₅, r₃₁ = −s₂₃₄c₅, r₁₃ = c₁s₂₃₄, r₂₃ = s₁s₂₃₄, r₃₃ = c₂₃₄, p<sub>x</sub> = c₁(l₂c₂+l₃c₂₃), p<sub>y</sub> = s₁(l₂c₂+l₃c₂₃), p<sub>z</sub> = −l₂s₂−l₃s₂₃ …</div><div class="exp">평행한 축 셋이 <b>c₂₃₄</b>로 뭉쳐서 PUMA보다 훨씬 짧다. 12개 식을 코드로 확인했고 모두 맞다.</div></div>
+<div class="fig"><b>읽는 법</b> 괄호 안 <span class="eq">l<sub>2</sub>c<sub>2</sub>+l<sub>3</sub>c<sub>23</sub></span>은 팔이 <b>앞으로 뻗은 거리</b>, 거기에 c₁, s₁을 곱하면 x, y로 나뉜다. z가 −인 것은 Z₂ 방향 때문에 θ₂를 <b>음수로 돌려야 팔이 올라가기</b> 때문이다.</div>
+<h2 id="s22">22~24쪽<small>Yaskawa Motoman L-3 — 구동기 공간</small></h2>
+<div class="row"><div class="orig">Actuator space is different from joint space! Joint 2 and Joint 3 are coupled with a 4-bar linkage mechanism actuated by two linear actuators. Joint 4 and Joint 5 are actuated by a chain drive. θ₂ = cos⁻¹(((k₂A₂+λ₂)²−α₂²−β₂²)/(−2α₂β₂)) + tan⁻¹(φ₂/γ₂) + Ω₂ − 270°. θ₂+θ₃ = cos⁻¹(((k₃A₃+λ₃)²−α₃²−β₃²)/(−2α₃β₃)) + tan⁻¹(φ₃/γ₃) − 90°</div><div class="exp">실린더 길이로 각도를 구하는 식. 삼각형 두 변(α, β)을 알고 맞은편 변(실린더 길이 kA+λ)을 재면 <b>코사인 법칙</b>으로 끼인각이 나온다. 나머지는 각도 기준을 맞추는 상수.</div></div>
+<div class="note"><b>필기</b> <span class="hand">넘어가~</span>, <span class="hand">고려 X</span>. 시험 범위에서 뺀 부분으로 보인다.</div>
+<h2 id="s25">25~26쪽<small>Frames with standard names</small></h2>
+<div class="row"><div class="orig">{B}: base frame, {S}: station frame, {W}: wrist frame, {T}: tool frame, {G}: goal frame. ˢ<sub>T</sub>T = ᴮ<sub>S</sub>T⁻¹ ᴮ<sub>W</sub>T ᵂ<sub>T</sub>T</div><div class="exp">어느 로봇이든 통하는 이름을 정해 두었다.</div></div>
+<div class="tw"><table><tr><th>이름</th><th>어디</th></tr><tr><td>{B} base</td><td>로봇 바닥 = {0}</td></tr><tr><td>{S} station</td><td>작업대 (작업의 기준)</td></tr><tr><td>{W} wrist</td><td>손목 = 마지막 링크 {N}</td></tr><tr><td>{T} tool</td><td>도구 끝</td></tr><tr><td>{G} goal</td><td>도구가 가야 할 곳</td></tr></table></div>
+<div class="note"><b>필기</b> ˢ<sub>T</sub>T에 동그라미와 <span class="hand">목표</span>. {T}가 {G}에 겹치면 작업 성공이다.</div>
+<div class="exam"><b>시험</b> 이 이름들은 시험 문제에 설명 없이 쓰인다. 2026 중간 4번의 {B}, {T}, {S}, {G}가 이것이다.</div>
+<h2 id="s27">27쪽<small>Review</small></h2>
+<div class="row"><div class="orig">Finding forward transform for each link / Finding full forward kinematics of the robot / Actuator, Joint and Cartesian Spaces / Frames with Standard Names</div><div class="exp">다음은 거꾸로 가는 길(역기구학)이다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">matrix의 곱</span></div>
+<h2 id="e0">한 장 요약<small>시험과 TP1에서 쓰는 것</small></h2>
+<div class="sol"><div class="solh">정기구학 4단계</div>① DH 표 ② 줄마다 <span class="eq">R<sub>x</sub>(α)D<sub>x</sub>(a)R<sub>z</sub>(θ)D<sub>z</sub>(d)</span> ③ <b>평행한 축끼리 먼저</b> 곱해 c₂₃처럼 합친다 ④ 왼쪽에서 오른쪽으로 모두 곱한다. 위치는 마지막 열.</div>
+<div class="sol"><div class="solh">검산 두 가지</div>θ를 모두 0으로 넣었을 때 그림의 기준 자세가 나오나 / 회전 부분의 열 길이가 1인가</div>
+<h2 id="e1">TP1에 그대로 쓰는 코드<small>MATLAB, 8쪽 공식</small></h2>
+<pre style="background:#f6f8fa;border:1px solid #d9e1ea;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.55">function T = dh_craig(alpha, a, d, theta)   % 각도는 rad
+  ca = cos(alpha); sa = sin(alpha); c = cos(theta); s = sin(theta);
+  T = [ c,    -s,    0,   a;
+        s*ca,  c*ca, -sa, -sa*d;
+        s*sa,  c*sa,  ca,  ca*d;
+        0,     0,     0,   1 ];
+end</pre>
+<div class="fig"><b>주의</b> 로봇 설명서나 시뮬레이터의 DH 표가 표준 방식인지 Craig 방식인지 먼저 본다(18쪽).</div>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.4-2 강의자료 27쪽(영어 원문을 조금 줄임), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 중간고사 5번과 모의고사 5번 풀이는 Ch.4-1 부록에 있다. 결과 식은 행렬을 직접 곱한 값과 코드로 비교했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: <b>16쪽 r₁₁의 s₄s₅ → s₄s₆, s₅c₅ → s₅c₆, r₂₁ 괄호</b>. 필기: 5쪽 a의 방향, 20쪽 D<sub>x</sub>(90°) → R<sub>x</sub>(90°)와 빠진 R<sub>z</sub>(θ₃).</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
