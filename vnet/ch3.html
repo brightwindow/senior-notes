@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차네트워킹 Ch.3 — 전송 계층 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자동차네트워킹 Ch.3 — 전송 계층 · 통합 해설</h1>
+<div class="intro">IP는 "보내는 봤는데 도착했는지는 몰라요"다. 그 위에서 <b>잃어버리면 다시 보내고, 순서를 맞추고, 막히면 속도를 줄이는</b> 일을 TCP가 한다. 시험은 <b>cwnd 톱니 그래프로 평균 수율 구하기</b>가 매년 나온다(25~30점).</div><div class="key"><b>시간이 없으면</b> 21~22쪽(seq/ACK) → 32~34쪽(재전송) → <b>59~64쪽(혼잡 제어)</b> → 부록 A(GBN과 SR, 슬라이드엔 없지만 시험에 나옴) → 기출.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 전송 계층이 푸는 문제</a><b class="pt">3.1 전송 계층 서비스</b><a href="#s1">1~5쪽 · Transport services and protocols</a><b class="pt">3.2 다중화와 역다중화</b><a href="#s6">6~8쪽 · Multiplexing / demultiplexing</a><a href="#s9">9~12쪽 · UDP demux와 TCP demux</a><b class="pt">3.3 UDP</b><a href="#s14">13~15쪽 · UDP: User Datagram Protocol</a><a href="#s17">16~17쪽 · UDP checksum</a><b class="pt">3.5 TCP</b><a href="#s20">18~19쪽 · TCP: Overview</a><a href="#s21">20쪽 · TCP segment structure</a><a href="#s22">21~22쪽 · TCP seq. numbers, ACKs</a><a href="#s24">23~25쪽 · TCP round trip time, timeout</a><a href="#s28">26~29쪽 · TCP reliable data transfer</a><a href="#s31">30~31쪽 · TCP: retransmission scenarios</a><a href="#s33">32쪽 · TCP ACK generation</a><a href="#s34">33~34쪽 · TCP fast retransmit</a><a href="#s37">35~37쪽 · TCP flow control</a><a href="#s40">38~42쪽 · TCP 3-way handshake</a><a href="#s44">43~44쪽 · TCP: closing a connection</a><b class="pt">3.6 혼잡 제어의 원리</b><a href="#s47">45~46쪽 · Principles of congestion control</a><a href="#s48">47~55쪽 · Causes/costs of congestion</a><a href="#s57">56~57쪽 · Approaches towards congestion control</a><b class="pt">3.7 TCP 혼잡 제어</b><a href="#s61">58~60쪽 · AIMD, cwnd</a><a href="#s63">61쪽 · TCP Slow Start</a><a href="#s64">62쪽 · 손실에 반응하기 — Tahoe와 Reno</a><a href="#s65">63쪽 · Slow start에서 CA로</a><a href="#s66">64쪽 · Summary: FSM</a><a href="#s67">65~66쪽 · TCP Fairness</a><a href="#s69">67쪽 · Fairness (more)</a><a href="#s70">68쪽 · Chapter 3: summary</a><b class="pt">부록</b><a href="#eA" class=apx>부록 A — GBN과 Selective Repeat · 강의자료에는 3.4절이 빠져 있지만 2019·2022에 출제</a><a href="#e1" class=apx>기출 — TCP 수율 계산</a><a href="#e2" class=apx>기출 — AIMD와 공평성 (2026 중간 2번) · 30점</a><a href="#e4" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 전송 계층이 푸는 문제<small></small></h2>
+<div class="tw"><table><tr><th>문제</th><th>해결</th><th>어디서</th></tr><tr><td>같은 컴퓨터의 어느 앱에게?</td><td>포트 번호 (demux)</td><td>7~12쪽</td></tr><tr><td>비트가 깨짐</td><td>checksum</td><td>16~17쪽</td></tr><tr><td>패킷이 사라짐</td><td>ACK, 타이머, 재전송</td><td>27~34쪽</td></tr><tr><td>받는 쪽이 벅참</td><td><b>흐름</b> 제어 (rwnd)</td><td>36~37쪽</td></tr><tr><td>중간 길이 막힘</td><td><b>혼잡</b> 제어 (cwnd)</td><td>59~64쪽</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> window는 <b>"답장(ACK) 없이 미리 보내도 되는 양"</b>이다. 한 RTT에 window만큼 보내니 <b>속도 = window / RTT</b>. 이 장의 계산은 이 식 하나로 한다.</div>
+<h2 id="s1">1~5쪽<small>Transport services and protocols</small></h2>
+<div class="row"><div class="orig">provide logical communication between app processes running on different hosts. transport protocols run in end systems: send side: breaks app messages into segments, passes to network layer; rcv side: reassembles segments into messages, passes to app layer. network layer: logical communication between hosts; transport layer: logical communication between processes. TCP: reliable, in-order delivery, congestion control, flow control, connection setup. UDP: unreliable, unordered delivery, no-frills extension of “best-effort” IP. services not available: delay guarantees, bandwidth guarantees</div><div class="exp"><b>네트워크 계층은 집까지, 전송 계층은 방까지.</b> 슬라이드의 비유: 앤의 집 아이 12명이 빌의 집 아이 12명에게 편지를 쓴다. 우체국 = IP, 편지를 걷고 나눠 주는 앤과 빌 = TCP/UDP.</div></div>
+<div class="note"><b>필기</b> transport 프로토콜은 <span class="hand">라우터는 내용을 안 봄</span>, UDP는 port 구분과 checksum만. 맞다.</div>
+<h2 id="s6">6~8쪽<small>Multiplexing / demultiplexing</small></h2>
+<div class="row"><div class="orig">multiplexing at sender: handle data from multiple sockets, add transport header. demultiplexing at receiver: use header info to deliver received segments to correct socket. host uses IP addresses & port numbers to direct segment to appropriate socket</div><div class="exp"><b>mux</b> = 여러 앱의 편지를 모아 한 가방에, <b>demux</b> = 가방을 열어 주인에게.</div></div>
+<div class="note"><b>필기</b> <span class="hand">UDP – 목적지 IP, port / TCP – 출발지 IP, port, 목적지 IP, port</span>. <b>이 한 줄이 2023 중간 3번의 답이다.</b></div>
+<h2 id="s9">9~12쪽<small>UDP demux와 TCP demux</small></h2>
+<div class="row"><div class="orig">UDP: IP datagrams with same dest. port #, but different source IP addresses and/or source port numbers will be directed to same socket at dest. TCP socket identified by 4-tuple: source IP address, source port number, dest IP address, dest port number. web servers have different sockets for each connecting client; non-persistent HTTP will have different socket for each request</div><div class="exp">소켓을 무엇으로 고르나.</div></div>
+<div class="tw"><table><tr><th></th><th>UDP</th><th>TCP</th></tr><tr><td>소켓을 고르는 기준</td><td>도착 포트 하나</td><td><b>4개 모두</b> (4-tuple)</td></tr><tr><td>손님 100명이면</td><td>소켓 1개</td><td>연결 소켓 100개 (+ 대기용 1개)</td></tr></table></div>
+<div class="note"><b>필기</b> 포트가 같아도 IP가 다르면 다른 소켓이라고 적었다. 맞다(A의 9157과 C의 9157은 서로 다른 연결).</div>
+<h2 id="s14">13~15쪽<small>UDP: User Datagram Protocol</small></h2>
+<div class="row"><div class="orig">“no frills,” “bare bones” Internet transport protocol. “best effort” service, UDP segments may be: lost, delivered out-of-order to app. connectionless. UDP use: streaming multimedia apps, DNS, SNMP. header: source port, dest port, length, checksum. why is there a UDP? no connection establishment, simple: no connection state, small header size, no congestion control: UDP can blast away as fast as desired</div><div class="exp">머리말이 <b>8바이트</b>뿐이다(TCP는 20). 포트와 오류 검사만 있고 나머지는 없다.</div></div>
+<div class="note"><b>필기</b> UDP 헤더 8byte. 맞다.</div>
+<h2 id="s17">16~17쪽<small>UDP checksum</small></h2>
+<div class="row"><div class="orig">sender: treat segment contents, including header fields, as sequence of 16-bit integers; checksum: addition (one’s complement sum) of segment contents; sender puts checksum value into UDP checksum field. receiver: compute checksum of received segment, check if computed checksum equals checksum field value: NO - error detected; YES - no error detected. But maybe errors nonetheless? Note: when adding numbers, a carryout from the most significant bit needs to be added to the result</div><div class="exp"><b>더하고 → 넘친 1은 맨 뒤에 다시 더하고 → 0과 1을 뒤집는다.</b> 받는 쪽은 checksum까지 다 더해서 <b>전부 1</b>이면 정상.</div></div>
+<div class="sol"><div class="solh">2019 중간 4번</div>10010110 + 10100101 = 1 00111011 → 넘친 1을 더해 00111100<br>+ 01100111 = <b>10100011</b> (one’s complement sum) → 뒤집어서 checksum = <b>01011100</b><br>수신: 셋과 checksum을 같은 방법으로 더해 <b>11111111이면 오류 없음</b>, 하나라도 0이면 오류. (8비트 단위로 끊는다고 본 풀이)</div>
+<div class="exam"><b>완벽하지는 않다</b> 두 비트가 같은 자리에서 서로 반대로 바뀌면 합이 같아 못 잡는다. "maybe errors nonetheless?"가 이 뜻이다.</div>
+<h2 id="s20">18~19쪽<small>TCP: Overview</small></h2>
+<div class="row"><div class="orig">point-to-point: one sender, one receiver. reliable, in-order byte stream: no “message boundaries”. pipelined: TCP congestion and flow control set window size. full duplex data: bi-directional data flow in same connection; MSS: maximum segment size. connection-oriented: handshaking. flow controlled: sender will not overwhelm receiver</div><div class="exp">1:1, 순서대로, 양방향, 먼저 연결.</div></div>
+<div class="note"><b>필기</b> 송신자는 ACK가 오지 않아도 정해진 범위에서 여러 개를 연달아 보낼 수 있다(pipelined). 맞다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 슬라이드의 "byte <b>steam</b>"은 byte <b>stream</b>의 오타다.</div>
+<h2 id="s21">20쪽<small>TCP segment structure</small></h2>
+<div class="row"><div class="orig">source port #, dest port #, sequence number, acknowledgement number, head len, U A P R S F, receive window, checksum, Urg data pointer, options, application data. counting by bytes of data (not segments!)</div><div class="exp"><b>S</b>YN = 연결 시작, <b>A</b>CK = 번호 유효, <b>F</b>IN = 끊기, <b>R</b>ST = 강제 종료. receive window = 받을 수 있는 남은 공간.</div></div>
+<h2 id="s22">21~22쪽<small>TCP seq. numbers, ACKs</small></h2>
+<div class="row"><div class="orig">sequence numbers: byte stream “number” of first byte in segment’s data. acknowledgements: seq # of next byte expected from other side; cumulative ACK. simple telnet scenario: Seq=42, ACK=79, data = ‘C’ → Seq=79, ACK=43, data = ‘C’ → Seq=43, ACK=80</div><div class="exp">번호는 조각 순서가 아니라 <b>바이트</b> 번호다.</div></div>
+<div class="key"><b>핵심</b> <b>Seq = 이 조각의 첫 바이트 번호. ACK = 다음에 받고 싶은 바이트 번호.</b> ACK 100은 "99번까지 다 받았다"는 뜻이다.</div>
+<div class="note"><b>필기</b> 별표를 쳐 놓았다. 아래에 <span class="hand">∴ 수신 ACK = 송신 Seq + 데이터 길이</span>. 정확하고 가장 쓸모 있는 한 줄이다. Seq=92에 8바이트면 ACK=100.</div>
+<h2 id="s24">23~25쪽<small>TCP round trip time, timeout</small></h2>
+<div class="row"><div class="orig">how to set TCP timeout value? longer than RTT, but RTT varies. too short: premature timeout, unnecessary retransmissions. too long: slow reaction to segment loss. EstimatedRTT = (1-α)*EstimatedRTT + α*SampleRTT, typical value: α = 0.125. DevRTT = (1-β)*DevRTT + β*|SampleRTT-EstimatedRTT| (β = 0.25). TimeoutInterval = EstimatedRTT + 4*DevRTT</div><div class="exp"><b>평균 + 여유.</b> 새로 잰 값을 1/8만 섞어 천천히 따라가고, 들쭉날쭉할수록(DevRTT) 여유를 크게 준다.</div></div>
+<div class="note"><b>필기</b> 너무 짧으면 쓸데없는 재전송, 너무 길면 손실에 늦게 반응. RTT 변동이 클수록 안전 여유를 키운다. 맞다.</div>
+<div class="sol"><div class="solh">숫자 예</div>EstimatedRTT 100 ms, DevRTT 10 ms, 새 측정 140 ms → Estimated = 87.5+17.5 = <b>105 ms</b>, Dev = 7.5+0.25×35 = <b>16.25 ms</b>, Timeout = 105+65 = <b>170 ms</b> (편차에 새 Estimated를 쓴 경우)</div>
+<h2 id="s28">26~29쪽<small>TCP reliable data transfer</small></h2>
+<div class="row"><div class="orig">TCP creates rdt service on top of IP’s unreliable service: pipelined segments, cumulative acks, single retransmission timer. retransmissions triggered by: timeout events, duplicate acks. sender events: data rcvd from app: create segment with seq #, start timer if not already running. timeout: retransmit segment that caused timeout, restart timer. ack rcvd: update what is known to be ACKed, start timer if there are still unacked segments</div><div class="exp">타이머는 <b>하나</b>, 가장 오래된 미확인 조각에 걸린다. 울리면 <b>그 조각 하나만</b> 다시 보낸다.</div></div>
+<h2 id="s31">30~31쪽<small>TCP: retransmission scenarios</small></h2>
+<div class="row"><div class="orig">lost ACK scenario / premature timeout / cumulative ACK</div><div class="exp">세 가지 상황을 그림으로 보여 준다.</div></div>
+<div class="tw"><table><tr><th>상황</th><th>무슨 일</th><th>결과</th></tr><tr><td>ACK 손실</td><td>타이머가 울려 재전송, 상대는 중복을 버리고 ACK 다시</td><td>한 번 낭비</td></tr><tr><td>성급한 타임아웃</td><td>ACK가 늦게 왔을 뿐인데 재전송</td><td>낭비, 하지만 문제없음</td></tr><tr><td><b>누적 ACK</b></td><td>ACK 100은 사라졌지만 ACK 120이 도착</td><td><b>재전송 안 함</b>: 120이 100을 포함</td></tr></table></div>
+<h2 id="s33">32쪽<small>TCP ACK generation</small></h2>
+<div class="row"><div class="orig">in-order segment, all data already ACKed → delayed ACK. Wait up to 500ms for next segment. in-order segment, one other segment has ACK pending → immediately send single cumulative ACK. out-of-order segment, gap detected → immediately send duplicate ACK, indicating seq. # of next expected byte. segment that fills gap → immediate send ACK</div><div class="exp">순서대로 오면 느긋하게(둘에 한 번), <b>구멍이 생기면 바로 "나 아직 100번 기다려"</b>를 되풀이한다. 이 되풀이가 duplicate ACK.</div></div>
+<h2 id="s34">33~34쪽<small>TCP fast retransmit</small></h2>
+<div class="row"><div class="orig">time-out period often relatively long. detect lost segments via duplicate ACKs. if sender receives 3 ACKs for same data (“triple duplicate ACKs”), resend unacked segment with smallest seq #; likely that unacked segment lost, so don’t wait for timeout</div><div class="exp">같은 ACK가 <b>세 번 더</b> 오면 타이머를 기다리지 않고 바로 다시 보낸다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">세 번의 중복된 ACK를 받으면 timeout 전에 Seq=100을 보냄</span>. 맞다. 원래 ACK 1번 + 중복 3번 = 같은 ACK가 모두 4번이다(34쪽 그림에도 ACK=100이 네 번).</div>
+<h2 id="s37">35~37쪽<small>TCP flow control</small></h2>
+<div class="row"><div class="orig">receiver controls sender, so sender won’t overflow receiver’s buffer by transmitting too much, too fast. receiver “advertises” free buffer space by including rwnd value in TCP header of receiver-to-sender segments. sender limits amount of unacked (“in-flight”) data to receiver’s rwnd value</div><div class="exp">받는 쪽이 <b>"내 책상에 이만큼 남았어"(rwnd)</b>를 매번 적어 보낸다. 보내는 쪽은 그만큼만 보낸다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">rwnd = 0이면 ① 전송 중단 ② 주기적으로 1byte 데이터를 보냄 → 버퍼에 공간이 생기면 rwnd를 보내옴</span>. 맞다. 안 그러면 자리가 났다는 소식을 못 들어 영원히 멈춘다(zero-window probe).</div>
+<h2 id="s40">38~42쪽<small>TCP 3-way handshake</small></h2>
+<div class="row"><div class="orig">before exchanging data, sender/receiver “handshake”: agree to establish connection, agree on connection parameters. will 2-way handshake always work in network? variable delays, retransmitted messages, message reordering, can’t “see” other side. SYNbit=1, Seq=x → SYNbit=1, Seq=y, ACKbit=1, ACKnum=x+1 → ACKbit=1, ACKnum=y+1 (this segment may contain client-to-server data)</div><div class="exp">서로 시작 번호(x, y)를 알려 주고 확인한다.</div></div>
+<figure><svg viewBox="0 0 420 180" style="max-width:420px" role="img"><line x1="110" y1="24" x2="110" y2="147" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray=""/><line x1="300" y1="24" x2="300" y2="147" stroke="#1a1a1a" stroke-width="1.6" stroke-dasharray=""/><text x="110" y="16" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">클라이언트</text><text x="300" y="16" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">서버</text><line x1="110" y1="34" x2="291.0961649923164" y2="60.68785589360453" stroke="#2563b8" stroke-width="2.2" stroke-dasharray=""/><polygon points="300.0,62.0 290.4,65.1 291.8,56.2" fill="#2563b8"/><text x="200" y="33" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="400">SYN, seq=x</text><line x1="300" y1="72" x2="118.90383500768358" y2="98.68785589360452" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="110.0,100.0 118.2,94.2 119.6,103.1" fill="#c0392b"/><text x="196" y="72" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="400">SYN+ACK, seq=y, ack=x+1</text><line x1="110" y1="110" x2="291.0961649923164" y2="136.68785589360454" stroke="#2563b8" stroke-width="2.2" stroke-dasharray=""/><polygon points="300.0,138.0 290.4,141.1 291.8,132.2" fill="#2563b8"/><text x="200" y="109" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="400">ACK, ack=y+1</text><text x="20" y="40" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">①</text><text x="330" y="78" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">②</text><text x="20" y="116" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">③</text><text x="205" y="162" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">데이터는 ③부터 실을 수 있다 → 1 RTT 소요</text></svg><figcaption>"들려요?" "들려요, 제 말도 들려요?" "들려요"</figcaption></figure>
+<div class="sol"><div class="solh">왜 두 번으로는 안 되나</div>늦게 도착한 옛날 연결 요청에 서버가 "OK" 하고 혼자 기다리는 사고가 난다. 세 번째 ACK가 있어야 서버도 <b>상대가 지금 살아 있는지</b> 안다.</div>
+<h2 id="s44">43~44쪽<small>TCP: closing a connection</small></h2>
+<div class="row"><div class="orig">client, server each close their side of connection: send TCP segment with FIN bit = 1; respond to received FIN with ACK. FIN_WAIT_1 → FIN_WAIT_2 → TIMED_WAIT (timed wait for 2*max segment lifetime) → CLOSED / CLOSE_WAIT → LAST_ACK → CLOSED</div><div class="exp">양쪽이 <b>각자</b> 끊는다. FIN–ACK, FIN–ACK 네 번. 한쪽이 끊어도 다른 쪽은 남은 데이터를 보낼 수 있다.</div></div>
+<div class="note"><b>필기</b> TIMED_WAIT의 이유 ① 마지막 ACK가 없어지면 상대가 FIN을 다시 보낼 수 있어서 ② 옛 패킷이 늦게 도착하는 경우를 막으려고. 둘 다 맞다.</div>
+<h2 id="s47">45~46쪽<small>Principles of congestion control</small></h2>
+<div class="row"><div class="orig">congestion: “too many sources sending too much data too fast for network to handle”. different from flow control! manifestations: lost packets (buffer overflow at routers), long delays (queueing in router buffers)</div><div class="exp">길이 막히는 것. 증상은 손실과 지연 둘이다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">flow control은 수신자의 용량 고려(rwnd), congestion control은 네트워크의 용량 고려(cwnd) → 송신자는 둘 중 작은 쪽 만큼 보냄</span>. 완벽한 정리다: <b>보낼 수 있는 양 = min(rwnd, cwnd)</b>.</div>
+<h2 id="s48">47~55쪽<small>Causes/costs of congestion</small></h2>
+<div class="row"><div class="orig">scenario 1: one router, infinite buffers, no retransmission: maximum per-connection throughput: R/2, large delays as arrival rate approaches capacity. scenario 2: finite buffers, retransmission: perfect knowledge / known loss / duplicates. “costs”: more work (retrans) for given “goodput”; unneeded retransmissions: link carries multiple copies of pkt. scenario 3: four senders, multihop paths: when packet dropped, any upstream transmission capacity used for that packet was wasted! insights: throughput can never exceed capacity; delay increases as capacity approached; loss/retransmission decreases effective throughput; …</div><div class="exp">아홉 쪽의 그래프가 말하는 것을 순서대로 모으면 이렇다.</div></div>
+<div class="tw"><table><tr><th>상황</th><th>새로 생기는 손해</th></tr><tr><td>버퍼 무한</td><td><b>지연</b>이 한없이 커진다</td></tr><tr><td>버퍼 유한, 손실을 정확히 앎</td><td><b>재전송</b>만큼 용량을 먹는다</td></tr><tr><td>성급한 타임아웃</td><td><b>같은 것을 두 번</b> 나른다</td></tr><tr><td>여러 라우터를 거침</td><td>마지막에 버려지면 <b>앞에서 나른 것이 전부 헛수고</b>. 심하면 수율이 0으로 (congestion collapse)</td></tr></table></div>
+<div class="fig"><b>λ<sub>in</sub>, λ′<sub>in</sub>, λ<sub>out</sub></b> λ<sub>in</sub> = 앱이 새로 만든 데이터, <b>λ′<sub>in</sub> = 재전송까지 합쳐 실제로 밀어 넣은 양</b>, λ<sub>out</sub> = 상대 앱이 제대로 받은 양(goodput).</div>
+<h2 id="s57">56~57쪽<small>Approaches towards congestion control</small></h2>
+<div class="row"><div class="orig">End-end congestion control: no explicit feedback from network, congestion inferred from observed loss, delay, approach taken by TCP. Network-assisted congestion control: routers provide direct feedback to sending/receiving hosts; TCP ECN, ATM, DECbit protocols</div><div class="exp">TCP는 <b>눈치로</b> 안다(손실이 나면 막힌 것). ECN은 라우터가 <b>직접 알려</b> 준다.</div></div>
+<h2 id="s61">58~60쪽<small>AIMD, cwnd</small></h2>
+<div class="row"><div class="orig">approach: sender increases transmission rate (window size), probing for usable bandwidth, until loss occurs. additive increase: increase cwnd by 1 MSS every RTT until loss detected. multiplicative decrease: cut cwnd in half after loss. LastByteSent - LastByteAcked ≤ cwnd. rate ≈ cwnd / RTT bytes/sec</div><div class="exp"><b>조금씩 올리다가(+1) 막히면 확 줄인다(÷2).</b> 그래서 톱니 모양이 된다.</div></div>
+<div class="eqb">전송률 ≈ <span class="f"><i>cwnd</i><i>RTT</i></span></div>
+<div class="key"><b>매년 쓰는 공식</b> 톱니가 W/2와 W 사이를 왕복하면 평균은 <b><span class="eq"><span class="f"><i>3</i><i>4</i></span>W</span></b>. 평균 수율 = <span class="eq"><span class="f"><i>3</i><i>4</i></span>·<span class="f"><i>W·MSS</i><i>RTT</i></span></span>. 버퍼가 없고 병목이 R이면 <span class="eq"><span class="f"><i>W·MSS</i><i>RTT</i></span> = R</span>이므로 <b>평균 수율 = 0.75R</b>.</div>
+<h2 id="s63">61쪽<small>TCP Slow Start</small></h2>
+<div class="row"><div class="orig">when connection begins, increase rate exponentially until first loss event: initially cwnd = 1 MSS, double cwnd every RTT, done by incrementing cwnd for every ACK received. summary: initial rate is slow but ramps up exponentially fast</div><div class="exp">이름은 slow지만 <b>1, 2, 4, 8, 16</b>으로 가장 빠르게 큰다. 시작이 작다는 뜻이다.</div></div>
+<h2 id="s64">62쪽<small>손실에 반응하기 — Tahoe와 Reno</small></h2>
+<div class="row"><div class="orig">loss indicated by timeout: cwnd set to 1 MSS; window then grows exponentially (as in slow start) to threshold, then grows linearly. loss indicated by 3 duplicate ACKs: TCP RENO: dup ACKs indicate network capable of delivering some segments; cwnd is cut in half window then grows linearly. TCP Tahoe always sets cwnd to 1 (timeout or 3 duplicate acks)</div><div class="exp"><b>이 표가 시험의 절반이다.</b></div></div>
+<div class="tw"><table><tr><th></th><th>3 dup ACK (가벼운 막힘)</th><th>Timeout (심한 막힘)</th></tr><tr><td>ssthresh</td><td>cwnd / 2</td><td>cwnd / 2</td></tr><tr><td><b>Reno</b></td><td>cwnd → <b>절반</b>, 바로 +1씩</td><td>cwnd → 1, slow start</td></tr><tr><td><b>Tahoe</b></td><td>cwnd → <b>1</b>, slow start</td><td>cwnd → 1, slow start</td></tr></table></div>
+<div class="note"><b>필기</b> timeout은 Tahoe, Reno 둘 다 1로, 3 dup ACK는 Tahoe: 1 / Reno: 빠른 회복(cwnd 절반, 선형 증가). 정확하다.</div>
+<h2 id="s65">63쪽<small>Slow start에서 CA로</small></h2>
+<div class="row"><div class="orig">when should the exponential increase switch to linear? when cwnd gets to 1/2 of its value before timeout. variable ssthresh; on loss event, ssthresh is set to 1/2 of cwnd just before loss event</div><div class="exp">ssthresh는 <b>"지난번에 막혔던 곳의 절반"</b>. 거기까지는 두 배씩, 그 뒤로는 조심스럽게 +1씩.</div></div>
+<div class="note"><b>필기</b> 그래프에 Reno는 cwnd 절반(12 → 6), Tahoe는 cwnd = 1로 표시. 맞다.</div>
+<h2 id="s66">64쪽<small>Summary: FSM</small></h2>
+<div class="row"><div class="orig">slow start / congestion avoidance / fast recovery. dupACKcount == 3: ssthresh = cwnd/2, cwnd = ssthresh + 3. timeout: ssthresh = cwnd/2, cwnd = 1. fast recovery: duplicate ACK → cwnd = cwnd + MSS; New ACK → cwnd = ssthresh</div><div class="exp">세 상태를 오가는 전체 그림.</div></div>
+<div class="exam"><b>절반인가, 절반 + 3인가</b> 63쪽 그래프는 <b>절반(6)</b>으로, 64쪽 FSM은 <b>절반 + 3</b>으로 그린다. +3은 이미 도착한 dup ACK 3개 몫을 잠깐 더하는 것이고, 새 ACK가 오면 절반으로 돌아간다. 2023 모범답안은 <b>+3 (24 → 15)</b>을 썼다. 둘 중 무엇을 쓰는지 한 줄 적어 두는 게 안전하다.</div>
+<h2 id="s67">65~66쪽<small>TCP Fairness</small></h2>
+<div class="row"><div class="orig">fairness goal: if K TCP sessions share same bottleneck link of bandwidth R, each should have average rate of R/K. Why is TCP fair? two competing sessions: additive increase gives slope of 1; multiplicative decrease decreases throughput proportionally</div><div class="exp"><b>더할 때는 똑같이 +1</b>(차이 그대로), <b>줄일 때는 절반씩</b>(차이도 절반). 되풀이하면 차이가 0으로 간다.</div></div>
+<figure><svg viewBox="0 0 340 200" style="max-width:340px" role="img"><line x1="50" y1="180" x2="250" y2="180" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray=""/><line x1="50" y1="180" x2="50" y2="15" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray=""/><line x1="50" y1="30" x2="200" y2="180" stroke="#2563b8" stroke-width="1.8" stroke-dasharray=""/><line x1="50" y1="180" x2="190" y2="40" stroke="#9aa6b4" stroke-width="1.3" stroke-dasharray="5 4"/><text x="262" y="185" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">연결 1</text><text x="62" y="14" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">연결 2</text><text x="198" y="40" fill="#9aa6b4" font-size="12.5" text-anchor="start" font-weight="400">똑같이 나눔</text><line x1="181.5" y1="153.5" x2="124.57263617696645" y2="164.97205430654287" stroke="#c0392b" stroke-width="1.7" stroke-dasharray=""/><polygon points="115.8,166.8 123.7,160.6 125.5,169.4" fill="#c0392b"/><line x1="115.75" y1="166.75" x2="148.88603896932108" y2="133.61396103067892" stroke="#c0392b" stroke-width="1.7" stroke-dasharray=""/><polygon points="155.2,127.2 152.1,136.8 145.7,130.4" fill="#c0392b"/><line x1="155.25" y1="127.25" x2="110.67101875235123" y2="149.59243478207574" stroke="#c0392b" stroke-width="1.7" stroke-dasharray=""/><polygon points="102.6,153.6 108.7,145.6 112.7,153.6" fill="#c0392b"/><line x1="102.625" y1="153.625" x2="135.76103896932108" y2="120.48896103067892" stroke="#c0392b" stroke-width="1.7" stroke-dasharray=""/><polygon points="142.1,114.1 138.9,123.7 132.6,117.3" fill="#c0392b"/><line x1="142.125" y1="114.125" x2="103.38341557375963" y2="141.82759836177567" stroke="#c0392b" stroke-width="1.7" stroke-dasharray=""/><polygon points="96.1,147.1 100.8,138.2 106.0,145.5" fill="#c0392b"/><line x1="96.0625" y1="147.0625" x2="129.19853896932108" y2="113.92646103067892" stroke="#c0392b" stroke-width="1.7" stroke-dasharray=""/><polygon points="135.6,107.6 132.4,117.1 126.0,110.7" fill="#c0392b"/><line x1="135.5625" y1="107.5625" x2="99.6502037817934" y2="137.9659706478462" stroke="#c0392b" stroke-width="1.7" stroke-dasharray=""/><polygon points="92.8,143.8 96.7,134.5 102.6,141.4" fill="#c0392b"/><text x="205" y="172" fill="#2563b8" font-size="13" text-anchor="start" font-weight="400">R</text></svg><figcaption>한쪽으로 치우쳐 시작해도 점점 대각선(공평)으로 간다</figcaption></figure>
+<div class="exam"><b>시험</b> 2026 중간 2번이 이 그림을 식으로 증명하는 문제다(부록).</div>
+<h2 id="s69">67쪽<small>Fairness (more)</small></h2>
+<div class="row"><div class="orig">Fairness and UDP: multimedia apps often do not use TCP: do not want rate throttled by congestion control. Fairness, parallel TCP connections: application can open multiple parallel connections between two hosts. link of rate R with 9 existing connections: new app asks for 1 TCP, gets rate R/10; new app asks for 11 TCPs, gets R/2</div><div class="exp">공평한 건 <b>연결 기준</b>이지 사람 기준이 아니다. 연결을 11개 열면 11/20, 절반 넘게 가져간다.</div></div>
+<div class="note"><b>필기</b> RTT가 짧거나 병렬 TCP를 쓰면 불공평해진다는 메모. 맞다. RTT가 짧으면 +1이 더 자주 일어난다.</div>
+<h2 id="s70">68쪽<small>Chapter 3: summary</small></h2>
+<div class="row"><div class="orig">multiplexing, demultiplexing / reliable data transfer / flow control / congestion control. next: data plane, control plane</div><div class="exp">다음 장부터 라우터 안으로 들어간다.</div></div>
+<h2 id="eA">부록 A — GBN과 Selective Repeat<small>강의자료에는 3.4절이 빠져 있지만 2019·2022에 출제</small></h2>
+<div class="tw"><table><tr><th></th><th>Go-Back-N</th><th>Selective Repeat</th><th>TCP</th></tr><tr><td>ACK</td><td><b>누적</b>: "n까지 다 받음"</td><td><b>개별</b>: "n 받음"</td><td>누적: "다음은 n"</td></tr><tr><td>순서 어긋난 패킷</td><td>버린다</td><td>보관한다</td><td>보관(대부분)</td></tr><tr><td>타이머</td><td>하나</td><td>패킷마다</td><td>하나</td></tr><tr><td>타임아웃 때</td><td><b>n부터 전부</b> 재전송</td><td><b>그것만</b> 재전송</td><td>가장 앞의 하나만</td></tr><tr><td>빠른 재전송</td><td>없음</td><td>없음</td><td>3 dup ACK</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> 선생님이 숙제를 걷는데 5번이 빠졌다. <b>GBN</b>: "5번부터 다 다시 내." <b>SR</b>: "5번만 내."</div>
+<h3>2022 중간 4번 — ACK 하나가 사라지면</h3>
+<div class="sol"><div class="solh">문제</div>6개 세그먼트, 3번의 ACK만 손실. 타임아웃은 6 RTT보다 충분히 길다. 각 방식에서 보낸 세그먼트와 ACK 수는? 어느 쪽이 빠른가?</div>
+<div class="tw"><table><tr><th></th><th>A가 보낸 것</th><th>B가 보낸 ACK</th><th>왜</th></tr><tr><td>GBN</td><td>1~6 (6개)</td><td>1~6 (6개)</td><td>ACK 4가 "4까지 다 받음"이라 3을 덮는다</td></tr><tr><td>TCP</td><td>1~6 (6개)</td><td>6개 (다음 번호 2~7)</td><td>누적 ACK라 같다</td></tr><tr><td>SR</td><td>1~6 + <b>3 재전송 (7개)</b></td><td>1~6 + <b>3 (7개)</b></td><td>개별 ACK라 3번은 확인이 안 된다</td></tr></table></div>
+<div class="exam"><b>배포 답안과 다른 점</b> 배포된 손풀이는 "세 방식 모두 큰 차이가 없다"고 끝낸다. B가 데이터를 다 받는 시각은 실제로 셋이 같다. 하지만 SR의 송신자는 3번 ACK를 못 받았으니 <b>타임아웃 뒤 3번을 한 번 더 보내야</b> 끝난다. 송신자 기준으로는 GBN과 TCP가 먼저 끝난다. "개수를 쓰라"는 문제였으니 이 차이를 적는 게 정확하다.</div>
+<h3>2019 중간 5번 — ACK도 데이터도 사라지면</h3>
+<div class="sol"><div class="solh">문제</div>패킷 0~7. 3번째 ACK(2번)와 6번째 데이터(5번)가 손실. RTT = T, 타임아웃 4T, 창은 충분히 크고 전송 시간은 무시. 각 방식의 완료 시간은?</div>
+<div class="sol"><div class="solh">풀이 (공식 답안 없음)</div>처음에 8개를 한꺼번에 보내고, T에 ACK들이 온다.<br><b>GBN</b>: 6, 7은 순서가 어긋나 버리고 ACK4를 두 번 더. 5번 타이머가 울리면 <b>5, 6, 7</b>을 다시. <b>TCP</b>: 6, 7은 보관하고 "5를 기다림" ACK를 두 번 더(중복 2번뿐이라 fast retransmit 안 됨). 타임아웃 뒤 <b>5만</b>. <b>SR</b>: 2번과 5번의 타이머가 각각 울려 <b>2, 5</b>를 다시.</div>
+<div class="tw"><table><tr><th></th><th>다시 보내는 것</th><th>재전송 시각</th><th>완료</th></tr><tr><td>SR</td><td>2, 5</td><td>4T (패킷마다 보낸 순간부터)</td><td><b>5T</b></td></tr><tr><td>GBN</td><td>5, 6, 7</td><td>5T (T에 온 ACK4에서 타이머를 다시 시작)</td><td><b>6T</b></td></tr><tr><td>TCP</td><td>5</td><td>5T (같은 이유)</td><td><b>6T</b></td></tr></table></div>
+<div class="exam"><b>타이머 약속</b> GBN과 TCP는 새 ACK가 오면 타이머를 <b>다시 시작</b>한다(교재 방식). 그래서 T + 4T = 5T다. 타이머를 처음 보낸 때부터 재면 셋 다 5T가 된다. 어느 쪽인지 적고 풀 것.</div>
+<h2 id="e1">기출 — TCP 수율 계산<small></small></h2>
+<h3>2024 중간 3번 — Reno와 Tahoe</h3>
+<div class="sol"><div class="solh">문제</div>1 Gbps, 버퍼 없음, 세그먼트 800 Byte, RTT 409.6 μs. (a) 최대 CW (b) Reno, 항상 CA일 때 평균 수율 (c) Tahoe 평균 수율 (3자리)</div>
+<div class="sol"><div class="solh">(a)</div><span class="eq">CW<sub>max</sub> = R·RTT = 10<sup>9</sup>×409.6×10<sup>−6</sup> = 409600</span> bit = 51200 Byte = <b>64 세그먼트</b></div>
+<div class="sol"><div class="solh">(b)</div>32 ↔ 64 톱니, 평균 48 → <span class="eq"><span class="f"><i>3</i><i>4</i></span>×1</span> Gbps = <b>750 Mbps</b></div>
+<div class="sol"><div class="solh">(c)</div>한 주기: slow start 1, 2, 4, 8, 16, 32 (<b>6 RTT, 63개</b>) + CA 32 → 64 (<b>32 RTT, 평균 48 → 1536개</b>)<br>평균 = <span class="eq"><span class="f"><i>63+1536</i><i>38</i></span> = 42.08</span>개/RTT → <span class="eq"><span class="f"><i>42.08×6400</i><i>409.6μs</i></span> = </span> <b>657 Mbps</b></div>
+<h3>2022 중간 5번 — Reno와 CUBIC</h3>
+<div class="sol"><div class="solh">문제</div>RTT 10 ms, 100 Mbps, 버퍼 없음, 625 Byte. (a) CW<sub>max</sub>와 톱니 주기 T (b) CUBIC이 <span class="eq">CW(t) = <span class="f"><i>CW<sub>max</sub></i><i>2T<sup>3</sup></i></span>(t−T)<sup>3</sup>+CW<sub>max</sub></span>일 때 평균 수율 비교</div>
+<div class="sol"><div class="solh">(a)</div><span class="eq"><span class="f"><i>10<sup>8</sup>×0.01</i><i>5000</i></span> = </span> <b>200개</b>. 100에서 200까지 RTT마다 1씩 → 100 RTT = <b>1초</b></div>
+<div class="sol"><div class="solh">(b)</div>Reno: 75 Mbps. CUBIC 평균: <span class="eq"><span class="f"><i>1</i><i>T</i></span>∫<sub>0</sub><sup>T</sup>CW dt = CW<sub>max</sub>−<span class="f"><i>CW<sub>max</sub></i><i>8</i></span> = <span class="f"><i>7</i><i>8</i></span>CW<sub>max</sub></span> → <b>87.5 Mbps</b><br>CUBIC은 처음에 빨리 올라가 최대치 근처에서 오래 머문다(위로 볼록). 두 곡선 사이 넓이가 12.5 Mbps 차이다.</div>
+<h3>2023 중간 4번 — 그래프 그리기</h3>
+<div class="sol"><div class="solh">문제</div>초기 ssthresh 16, cwnd 1. 13번째 RTT에 3 dup ACK, 19번째에 timeout. RTT 25까지 Reno와 Tahoe를 그리고 보낸 패킷 수로 수율 비교.</div>
+<figure><svg viewBox="0 0 480 200" style="max-width:480px" role="img"><line x1="44" y1="175" x2="440" y2="175" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray=""/><line x1="44" y1="175" x2="44" y2="12" stroke="#1a1a1a" stroke-width="1.4" stroke-dasharray=""/><text x="446" y="180" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">RTT</text><text x="50" y="14" fill="#1a1a1a" font-size="12.5" text-anchor="start" font-weight="400">cwnd</text><line x1="44" y1="123.8" x2="430" y2="123.8" stroke="#e3e8ee" stroke-width="1" stroke-dasharray=""/><text x="38" y="127.8" fill="#1a1a1a" font-size="11.5" text-anchor="end" font-weight="400">8</text><line x1="44" y1="72.6" x2="430" y2="72.6" stroke="#e3e8ee" stroke-width="1" stroke-dasharray=""/><text x="38" y="76.6" fill="#1a1a1a" font-size="11.5" text-anchor="end" font-weight="400">16</text><line x1="44" y1="21.399999999999977" x2="430" y2="21.399999999999977" stroke="#e3e8ee" stroke-width="1" stroke-dasharray=""/><text x="38" y="25.399999999999977" fill="#1a1a1a" font-size="11.5" text-anchor="end" font-weight="400">24</text><text x="59" y="190" fill="#1a1a1a" font-size="11" text-anchor="middle" font-weight="400">1</text><text x="119" y="190" fill="#1a1a1a" font-size="11" text-anchor="middle" font-weight="400">5</text><text x="239" y="190" fill="#1a1a1a" font-size="11" text-anchor="middle" font-weight="400">13</text><text x="254" y="190" fill="#1a1a1a" font-size="11" text-anchor="middle" font-weight="400">14</text><text x="329" y="190" fill="#1a1a1a" font-size="11" text-anchor="middle" font-weight="400">19</text><text x="344" y="190" fill="#1a1a1a" font-size="11" text-anchor="middle" font-weight="400">20</text><text x="419" y="190" fill="#1a1a1a" font-size="11" text-anchor="middle" font-weight="400">25</text><polyline points="59,168.6 74,162.2 89,149.4 104,123.8 119,72.6 134,66.2 149,59.8 164,53.4 179,47.0 194,40.6 209,34.2 224,27.8 239,21.4 254,168.6 269,162.2 284,149.4 299,123.8 314,98.2 329,91.8 344,168.6 359,162.2 374,149.4 389,136.6 404,130.2 419,123.8" fill="none" stroke="#c0392b" stroke-width="2.2"/><polyline points="59,168.6 74,162.2 89,149.4 104,123.8 119,72.6 134,66.2 149,59.8 164,53.4 179,47.0 194,40.6 209,34.2 224,27.8 239,21.4 254,79.0 269,72.6 284,66.2 299,59.8 314,53.4 329,47.0 344,168.6 359,162.2 374,149.4 389,123.8 404,111.0 419,104.6" fill="none" stroke="#2563b8" stroke-width="2.4"/><text x="262" y="70" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">Reno</text><text x="300" y="150" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="400">Tahoe</text><text x="248" y="15" fill="#9aa6b4" font-size="12" text-anchor="middle" font-weight="400">3 dup</text><text x="345" y="38" fill="#9aa6b4" font-size="12" text-anchor="middle" font-weight="400">timeout</text></svg><figcaption>13번째까지는 같다. 그 뒤 Reno는 절반+3에서, Tahoe는 1에서 다시 시작</figcaption></figure>
+<div class="tw"><table><tr><th></th><th>RTT 14~19</th><th>RTT 20~25</th><th>합계 (1~25)</th></tr><tr><td><b>Reno</b></td><td>15, 16, 17, 18, 19, 20</td><td>1, 2, 4, 8, 10, 11 (ssthresh 10)</td><td><b>336개</b></td></tr><tr><td><b>Tahoe</b></td><td>1, 2, 4, 8, 12, 13 (ssthresh 12)</td><td>1, 2, 4, 6, 7, 8 (ssthresh 6)</td><td><b>263개</b></td></tr></table></div>
+<div class="sol"><div class="solh">결과</div>336 / 263 = 1.28 → Reno가 약 <b>28%</b> 높다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 배포된 답안의 합계(530 대 450, 17.9%)는 계산이 틀렸다. <span class="eq">16+17+…+24 = 180</span>인데 <b>360</b>으로 썼고(16은 앞에서 이미 세어 두 번 들어감), 1+2+4+8 = 15를 7로 쓴 곳도 있다. 답안이 그린 그래프의 값(ssthresh를 넘을 때 8 → 9 → 10)으로 다시 더하면 334 대 254, 약 31%다. ssthresh에서 멈추는 방식의 차이라 28%든 31%든 과정이 맞으면 된다.</div>
+<h2 id="e2">기출 — AIMD와 공평성 (2026 중간 2번)<small>30점</small></h2>
+<div class="sol"><div class="solh">문제</div>두 연결이 총 창 W인 병목을 공유. 대기 지연이 0이면 증가, 양수면 감소. AIMD: +1 / ×½. MIAD: ×α / −1. 둘 다 처음 창은 1. (a) 합이 W를 처음 넘는 t (b) 바로 다음 RTT의 합 (c) 창 차이의 변화와 공평성</div>
+<div class="sol"><div class="solh">(a)</div>AIMD: 합 = 2(1+t) &gt; W → <b><span class="eq">t = ⌊W/2⌋</span></b><br>MIAD: 합 = 2α<sup>t</sup> &gt; W → <b><span class="eq">t = ⌊log<sub>α</sub>(W/2)⌋+1</span></b> (훨씬 빨리 찬다)</div>
+<div class="sol"><div class="solh">(b)</div>AIMD: <b>S/2</b>, 바로 혼잡에서 벗어난다. MIAD: <b>S − 2</b>, 조금만 줄어서 혼잡이 여러 RTT 이어질 수 있다.</div>
+<div class="sol"><div class="solh">(c)</div>Δ = |w₁ − w₂|</div>
+<div class="tw"><table><tr><th></th><th>증가할 때</th><th>감소할 때</th><th>되풀이하면</th></tr><tr><td>AIMD</td><td>Δ 그대로 (둘 다 +1)</td><td><b>Δ/2</b></td><td>Δ → 0, <b>공평</b></td></tr><tr><td>MIAD</td><td><b>αΔ</b> (벌어짐)</td><td>Δ 그대로 (둘 다 −1)</td><td>Δ → ∞, 불공평</td></tr></table></div>
+<div class="sol"><div class="solh">결론</div>공평성은 <b>AIMD가 유리</b>하다. 차이를 줄이는 동작(곱하기 감소)이 있기 때문이다.</div>
+<h3>2023 중간 3번 — 소켓과 포트</h3>
+<div class="sol"><div class="solh">답</div>서버 포트 6428, 클라이언트 9157과 5775. A = 6428, B = 9157, C = 5775, D = 6428 (A, D는 서버 쪽).<br><b>UDP</b>: 서버 소켓 하나가 모든 클라이언트를 상대, 연결 관리 없음. <b>TCP</b>: 새 연결을 기다리는 소켓 하나 + 4-tuple마다 연결 소켓. 순서 보장, 재전송, 흐름·혼잡 제어 제공.</div>
+<h2 id="e4">한 장 요약<small></small></h2>
+<div class="tw"><table><tr><th></th><th>식</th></tr><tr><td>ACK 번호</td><td>Seq + 데이터 길이</td></tr><tr><td>Timeout</td><td>EstimatedRTT + 4·DevRTT</td></tr><tr><td>보낼 수 있는 양</td><td>min(cwnd, rwnd)</td></tr><tr><td>최대 창 (버퍼 없음)</td><td><span class="eq">W = <span class="f"><i>R·RTT</i><i>MSS</i></span></span></td></tr><tr><td>Reno 평균 (CA만)</td><td>0.75 R</td></tr><tr><td>톱니 주기</td><td><span class="eq"><span class="f"><i>W</i><i>2</i></span></span> RTT</td></tr><tr><td>Tahoe 한 주기</td><td>slow start <span class="eq">log<sub>2</sub>(W/2)+1</span> RTT + CA <span class="eq">W/2</span> RTT</td></tr></table></div>
+<details class="q"><summary>흐름 제어와 혼잡 제어의 차이?</summary><div>흐름 제어는 받는 쪽 버퍼(rwnd), 혼잡 제어는 네트워크(cwnd)를 넘치지 않게 하는 것.</div></details>
+<details class="q"><summary>timeout과 3 dup ACK에 다르게 반응하는 이유?</summary><div>dup ACK가 온다는 건 뒤의 패킷은 도착하고 있다는 뜻이라 가벼운 혼잡이다. timeout은 아무것도 안 오니 심각하다.</div></details>
+<details class="q"><summary>3-way handshake가 필요한 이유?</summary><div>양쪽이 모두 상대가 살아 있고 초기 번호를 받았다는 것을 확인하기 위해. 두 번이면 늦게 온 옛 요청에 서버가 속을 수 있다.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 3 강의자료 68쪽(교재 Kurose & Ross 슬라이드를 줄여 옮김). 쪽 번호는 PDF 순서다(인쇄된 번호는 3-13, 3-51이 빠져 1~2쪽 어긋난다). 손글씨는 같은 자료의 수강생 필기에서 옮겼고 작은 글씨는 뜻만 적었다. 부록 A의 GBN·SR은 교재 3.4절 내용을 새로 정리한 것이다. 기출은 2019·2022·2023·2024·2026 중간.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: byte steam → byte stream. 배포 답안: 2023년 4번 합계(530/450 → 336/263), 2022년 4번 SR의 재전송.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
