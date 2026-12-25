@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전력공학2 Ch.12 — 전력계통제어 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>전력공학2 Ch.12 — 전력계통제어 · 통합 해설</h1>
+<div class="intro">전기는 저장이 어려워서 <b>만드는 양과 쓰는 양이 매 순간 같아야</b> 한다. 안 맞으면 주파수가 흔들린다. 이 장은 두 줄기다. <b>① 전압은 무효전력(Q)으로, ② 주파수는 유효전력(P)으로</b> 잡는다. 용어가 많고(EMS, SCADA, UC, ED, LFC, AGC) 계산은 드룹과 등증분 두 가지다.</div><div class="key"><b>시간이 없으면</b> 9쪽 → 11~12쪽 → 21~22쪽 → 29쪽(UC·ED·LFC) → 34~35쪽 → 38~44쪽(드룹 계산) → 52~53쪽(ACE) → 55쪽 → 부록 기출·서술형.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 큰 그림 · P–f, Q–V 두 짝만 기억한다</a><a href="#p2">0-2 약어 사전 · 시험에 약어 풀이가 나온다</a><b class="pt">개요 · 제어와 EMS</b><a href="#s1">1쪽 · 표지</a><a href="#s2">2쪽 · 전력계통 제어 방식의 구분</a><a href="#s3">3쪽 · 발전소의 제어 시스템</a><a href="#s4">4쪽 · EMS</a><a href="#s5">5쪽 · 참고: 건물·공장의 EMS</a><a href="#s6">6쪽 · EMS의 주요 구성 요소 ①</a><a href="#s7">7쪽 · SCADA</a><a href="#s8">8쪽 · EMS의 주요 구성 요소 ②</a><a href="#s9">9쪽 · 전력계통의 운영 및 제어</a><b class="pt">전압-무효전력 제어</b><a href="#s10">10쪽 · 부하 기기의 전압 특성</a><a href="#s11">11쪽 · 전압이 낮으면</a><a href="#s12">12쪽 · 전압이 높으면</a><a href="#s13">13쪽 · 참고: 고조파의 영향</a><a href="#s14">14쪽 · 전압 제어 기준</a><a href="#s15">15쪽 · 전압제어 기본 원리</a><a href="#s16">16쪽 · 설비 ① 발전기</a><a href="#s17">17쪽 · 발전기의 여자기</a><a href="#s18">18쪽 · 설비 ② 조상설비</a><a href="#s19">19쪽 · 설비 ③ SVC와 STATCOM</a><a href="#s20">20쪽 · 설비 ④ 부하시 탭 절환기 (OLTC)</a><a href="#s21">21쪽 · 중앙제어 방식의 전압 제어</a><a href="#s22">22쪽 · 최적조류계산 (OPF)</a><b class="pt">수급계획과 경제급전</b><a href="#s23">23쪽 · 전력수급 계획</a><a href="#s24">24쪽 · 예비력</a><a href="#s25">25쪽 · 예비력의 구분</a><a href="#s26">26쪽 · 수급비상 시 단계별 조치사항</a><a href="#s27">27쪽 · 장기 전력수급계획</a><a href="#s28">28쪽 · 중단기 계획과 계획예방정비</a><a href="#s29">29쪽 · 실시간 수급계획 — UC, ED, LFC</a><a href="#s30">30쪽 · 전력생산비용의 구성요소</a><a href="#s31">31쪽 · UC 문제의 정식화</a><a href="#s32">32쪽 · UC 문제의 해법</a><a href="#s33">33쪽 · 경제급전 문제의 정식화</a><a href="#s34">34쪽 · 등증분 연료비의 원칙</a><a href="#s35">35쪽 · 예제 6.18</a><b class="pt">조속기와 드룹</b><a href="#s36">36쪽 · 터빈-조속기 제어</a><a href="#s37">37쪽 · 등시성 조속기</a><a href="#s38">38쪽 · 드룹 특성을 갖는 조속기</a><a href="#s39">39쪽 · 주파수 변동에 따른 조속기 응동</a><a href="#s40">40쪽 · 드룹 계수 R의 의미</a><a href="#s41">41쪽 · 예제 12.3 (자료 제목은 13.3)</a><a href="#s42">42쪽 · 2개 발전기의 병렬운전</a><a href="#s43">43쪽 · 예제 1 — 주파수와 출력 (1)</a><a href="#s44">44쪽 · 예제 1 — 주파수와 출력 (2)</a><a href="#s45">45쪽 · 지역주파수 응답특성 β</a><a href="#s46">46쪽 · 예제 12.4</a><b class="pt">부하 특성과 LFC</b><a href="#s47">47쪽 · 부하와 주파수의 관계</a><a href="#s48">48쪽 · 부하의 특성정수 K</a><a href="#s49">49쪽 · 예제 2 — 부하 특성 포함</a><a href="#s50">50쪽 · LFC가 필요한 이유</a><a href="#s51">51쪽 · LFC와 연계선로</a><a href="#s52">52쪽 · 지역 제어 오차 (ACE)</a><a href="#s53">53쪽 · 예제 12.5</a><a href="#s54">54쪽 · LFC와 경제급전의 협조 — AGC</a><a href="#s55">55쪽 · 주파수의 회복 과정</a><a href="#s56">56쪽 · 과제</a><b class="pt">부록</b><a href="#e0" class=apx>한 장 요약 · 시험 직전에 볼 것</a><a href="#e1" class=apx>기출·모의 중 12장 문제 · 기말고사 복원, 모의고사 1회</a><a href="#e2" class=apx>서술형 답안 · 56쪽 과제 9문제 + 모의</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 큰 그림<small>P–f, Q–V 두 짝만 기억한다</small></h2>
+<div class="tw"><table><tr><th></th><th>주파수 f</th><th>전압 V</th></tr><tr><td>무엇으로 잡나</td><td>유효전력 P</td><td>무효전력 Q</td></tr><tr><td>발전기에서 담당</td><td>조속기 (증기 밸브)</td><td>여자기·AVR (자석 세기)</td></tr><tr><td>성격</td><td>계통 어디서나 같은 값</td><td>장소마다 다른 값</td></tr><tr><td>그래서</td><td>전체가 함께 맞춘다</td><td>가까운 곳에서 맞춘다</td></tr></table></div>
+<h2 id="p2">0-2 약어 사전<small>시험에 약어 풀이가 나온다</small></h2>
+<div class="tw"><table><tr><th>약어</th><th>우리말</th><th>한마디</th></tr><tr><td>EMS</td><td>에너지관리시스템</td><td>전국 계통을 보는 중앙 컴퓨터</td></tr><tr><td>SCADA</td><td>원방감시제어시스템</td><td>멀리 있는 설비를 보고 조작</td></tr><tr><td>UC</td><td>기동정지계획</td><td>누구를 켤까 (~일 단위)</td></tr><tr><td>ED</td><td>경제급전</td><td>켠 애들에게 얼마씩 (~분)</td></tr><tr><td>LFC</td><td>부하-주파수 제어</td><td>60Hz와 연계선 맞추기 (~초)</td></tr><tr><td>AGC</td><td>자동발전제어</td><td>LFC + ED를 자동으로</td></tr><tr><td>OPF</td><td>최적조류계산</td><td>전력방정식을 제약으로 넣은 최적화</td></tr><tr><td>OLTC</td><td>부하시 탭 절환기</td><td>켠 채로 권선비 바꾸기</td></tr></table></div>
+<h2 id="s1">1쪽<small>표지</small></h2>
+<div class="row"><div class="orig">전력공학 II · Ch.12 Power System Controls (전력계통제어)</div><div class="exp">기말 서술형의 절반이 여기서 나온다.</div></div>
+<h2 id="s2">2쪽<small>전력계통 제어 방식의 구분</small></h2>
+<div class="row"><div class="orig">국지제어(local): 개별 기기가 독립적으로 수행(발전소 AVR, OLTC LDC 등). 구현이 쉬우나, 설비를 최대한으로 활용하기 어려움. 협조제어(coordinated): 비교적 가까운 거리의 설비들을 협조하여 제어. 중앙제어(central): 계통 전체적인 측면에서 종합적으로 설비들을 제어. 중앙 제어센터에서 개별 제어기기들의 지령값을 도출. 구현이 어려우나, 설비를 최대한 활용할 수 있음</div><div class="exp"><b>혼자 → 동네끼리 → 전국.</b> 오른쪽으로 갈수록 어렵지만 알뜰하다.</div></div>
+<h2 id="s3">3쪽<small>발전소의 제어 시스템</small></h2>
+<div class="row"><div class="orig">조속기: 발전기 회전자의 회전속도를 규정대로 유지하기 위해 발전기의 기계적 입력에너지를 조정하는 장치. 여자기: 계자권선에 여자전류를 공급하는 장치. 자동전압조정기(AVR): 발전기 출력 전압을 일정하게 제어하는 장치</div><div class="exp">11장 2쪽과 같다. 셋 다 국지제어다.</div></div>
+<h2 id="s4">4쪽<small>EMS</small></h2>
+<div class="row"><div class="orig">EMS는 국가산업의 원동력인 전기를 경제적으로 생산하여 안정적으로 공급하기 위해 전국의 전력설비를 감시/제어하며, 전력계통을 해석하고 모의할 수 있는 IT 기반의 계통운영시스템</div><div class="exp">답안 뼈대: <b>경제적·안정적 공급을 위해 + 감시/제어 + 해석/모의 + IT 기반 계통운영시스템</b>.</div></div>
+<div class="note"><b>필기</b> EMS와 "IT 기반의 계통운영시스템"에 별. 과제 서술형 1번이다.</div>
+<h2 id="s5">5쪽<small>참고: 건물·공장의 EMS</small></h2>
+<div class="row"><div class="orig">에너지 사용기기에 계측 장비를 설치하여 에너지원별 소비량을 실시간으로 모니터링하고, 최적화를 통해 에너지 사용 효율을 개선하는 시스템</div><div class="exp">이름은 같은 EMS지만 <b>쓰는 쪽</b>의 것(BEMS 등)이다. 시험의 EMS는 4쪽이다.</div></div>
+<h2 id="s6">6쪽<small>EMS의 주요 구성 요소 ①</small></h2>
+<div class="row"><div class="orig">SCADA ↔ 자동발전제어(AGC), 발전계획·경제급전·최적화급전계획(DSO), 계통해석(NA), 급전원 모의훈련(DTS). 시장운영(입찰·계량·정산)과 시장연계, 계통운영설비(발전소·송전선로·변전소)와 자료취득·제어</div><div class="exp">SCADA가 눈과 손, 가운데 셋이 머리, DTS는 훈련용 시뮬레이터.</div></div>
+<h2 id="s7">7쪽<small>SCADA</small></h2>
+<div class="row"><div class="orig">SCADA(Supervisory Control And Data Acquisition): 원격지에 위치한 설비의 각종 상태 및 정보를 PLC나 원격 단말 장치(RTU)로부터 수집, 수신·기록·표시하여 중앙 제어 시스템이 원격 장치를 감시/제어하는 시스템. 주요 기능: 감시/표시/경보/제어/기록</div><div class="exp">멀리 있는 것을 <b>보고(감시·표시·경보) 조작하고(제어) 남긴다(기록)</b>.</div></div>
+<div class="note"><b>필기</b> 다섯 기능에 동그라미. <span class="hand">전력1 내용 다시 찾아보기!</span></div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 1번 (1)</b>: UC, LDC, SCADA가 각각 무엇인지.</div>
+<h2 id="s8">8쪽<small>EMS의 주요 구성 요소 ②</small></h2>
+<div class="row"><div class="orig">발전계획(AGC, ED, 수요예측, SCED, OPF, UC 등), 전력계통해석(상태추정, 조류계산, 상정사고해석, 고장해석 등), 급전원훈련 시뮬레이터, 실시간 자료처리, 원격 자료취득 및 제어, 사용자 인터페이스, DB</div><div class="exp">그림으로만 본다. 이 장에서 배우는 약어들이 다 이 안에 들어 있다.</div></div>
+<h2 id="s9">9쪽<small>전력계통의 운영 및 제어</small></h2>
+<div class="row"><div class="orig">소비자에 중단 없이 양질의 전력을 저렴하게 공급하는 것을 목적으로 함. 양질의 전력: 일정 주파수와 크기를 갖는 정현파 전압. 주파수-유효전력 제어, 전압-무효전력 제어로 구분. 순동(운전) 예비력: 동기로 운전되고 있는 발전기의 출력 여유분의 합. 기저부하: 주어진 일정 기간중의 최저 부하</div><div class="exp">하루 부하 곡선 아래쪽은 싸고 느린 발전기(기저), 가운데는 조절용, 꼭대기는 비싸고 빠른 발전기(첨두).</div></div>
+<div class="note"><b>필기</b> ① 주파수-유효, ② 전압-무효로 번호, 기저부하에 <span class="hand">minimum (최소한 이 정도는 있어야)</span>. 맞다.</div>
+<h2 id="s10">10쪽<small>부하 기기의 전압 특성</small></h2>
+<div class="row"><div class="orig">전기기기는 정격 전압에서 사용할 경우 가장 좋은 성능을 발휘하게 설계. 정격을 벗어나면 효율 저하, 수명 단축, 손실 증대 등의 문제 발생. 표준전압 110V ±6V, 220V ±22V, 380V ±38V</div><div class="exp">220V 콘센트는 198~242V까지 허용된다.</div></div>
+<h2 id="s11">11쪽<small>전압이 낮으면</small></h2>
+<div class="row"><div class="orig">유효전력 손실 증가: 부하의 소비 전력이 일정하면, 유효전력 손실은 전압의 제곱에 반비례(P<sub>loss</sub> = I²R = P<sub>L</sub>²R/(V²cos²φ)). 송전용량 저하: P<sub>max</sub> = VI<sub>max</sub>cosφ ∝ V. 안정도 저하: 정태 안정 극한전력 P<sub>max</sub> = V<sub>s</sub>V<sub>r</sub>/X ∝ V<sub>s</sub>V<sub>r</sub></div><div class="exp">같은 전력을 보내려면 V가 낮은 만큼 I가 커진다. <b>손실은 I²</b>이니 두 배로 아프다.</div></div>
+<div class="key"><b>전압 저하의 문제 3가지</b> <b>손실 ∝ 1/V², 송전용량 ∝ V, 극한전력 ∝ V<sub>s</sub>V<sub>r</sub></b></div>
+<h2 id="s12">12쪽<small>전압이 높으면</small></h2>
+<div class="row"><div class="orig">전력기기 열화 촉진: 높은 전압이 인가되면 절연물의 열화를 촉진하여 고장 발생의 원인으로 작용. 고조파 발생: 변압기, 리액터 등 철심을 사용하는 기기는 전압이 상승하면 전압의 파형이 왜곡되어 고조파가 발생 → 과열, 용량 감소, 소음, 수명 감소, 오동작. 기기 수명 저하</div><div class="exp">전압이 올라가면 자속이 늘어 <b>철심이 포화</b>된다. 포화된 구간에서 파형이 찌그러지는 게 고조파다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">쌍극자 정렬 ⇒ 전계 change: 쌍극자 회전 ⇒ 열 발생</span>. 유전체 손실이 절연물을 데우는 원리다. 맞다.</div>
+<h2 id="s13">13쪽<small>참고: 고조파의 영향</small></h2>
+<div class="row"><div class="orig">변압기(철손·동손 증가, 발열/소음, 용량 감소), 전력케이블(과열, 코로나, 절연파괴), 전력용 콘덴서(공진, 과열, 수명 감소), 전동기·발전기(과열, 토크 맥동), 전자 장비, 전력변환 장치, 지시계기, 개폐기·계전기, 통신장애</div><div class="exp">참고용. "과열·수명 단축·오동작" 세 단어로 묶는다.</div></div>
+<h2 id="s14">14쪽<small>전압 제어 기준</small></h2>
+<div class="row"><div class="orig">송전계통(전력계통 신뢰도 및 전기품질 유지기준): 765kV ±5%(726~800kV), 345kV ±5%(328~362kV), 154kV ±10%(139~169kV). 배전계통(전기사업법 시행규칙): 110V ±6V(±5.5%), 220V ±22V(±10%), 380V ±38V(±10%)</div><div class="exp">높은 전압일수록 엄격하다. (강의자료에 적힌 값이다. 현행 고시는 바뀔 수 있다.)</div></div>
+<h2 id="s15">15쪽<small>전압제어 기본 원리</small></h2>
+<div class="row"><div class="orig">무손실 선로(R=0)의 유/무효전력: S₁₂ = V₁I₁₂*, P₁₂ = |V₁||V₂|sin(θ₁−θ₂)/X, Q₁₂ = |V₁|²/X − |V₁||V₂|cos(θ₁−θ₂)/X</div><div class="exp">θ 차이는 작으니 cos ≈ 1로 두면 <span class="eq">Q<sub>12</sub> ≈ <span class="f"><i>|V<sub>1</sub>|(|V<sub>1</sub>|−|V<sub>2</sub>|)</i><i>X</i></span></span>. <b>Q는 전압이 높은 쪽에서 낮은 쪽으로 흐른다.</b> P는 위상이 앞선 쪽에서 뒤진 쪽으로.</div></div>
+<div class="note"><b>필기</b> <span class="hand">※ 전력계통에서는 Q를 제어하여 V를 조절!</span> 핵심이다.</div>
+<h2 id="s16">16쪽<small>설비 ① 발전기</small></h2>
+<div class="row"><div class="orig">발전기는 유효전력을 발생시킴과 동시에 정격 출력에서 역률 85~90%에 해당되는 무효전력을 공급/흡수할 수 있음. 강여자 운전(지상 운전): 여자 전류를 증가시켜 무효전력을 공급. 저여자 운전(진상 운전): 여자 전류를 감소시켜 무효전력을 흡수. AVR을 설치하여 단자 전압을 일정하게 유지</div><div class="exp">자석을 세게 하면 전압이 솟아 Q가 <b>나간다</b>(강여자 = 공급). 약하게 하면 <b>들어온다</b>.</div></div>
+<h2 id="s17">17쪽<small>발전기의 여자기</small></h2>
+<div class="row"><div class="orig">직류 전류를 동기기 회전자의 권선에 흐르게 하여 자기장을 생성. (DC 여자 시스템, AC 브러시리스 여자 시스템의 구성도와 블록선도)</div><div class="exp">회전하는 회전자에 직류를 넣는 장치다. 구조는 안 외운다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(참고! 이렇게 복잡하다…)</span></div>
+<h2 id="s18">18쪽<small>설비 ② 조상설비</small></h2>
+<div class="row"><div class="orig">동기 조상기(Synchronous Condenser): 무부하로 동기 전동기를 운전, 여자 전류를 가감하여 무효전력을 공급/흡수. 전력용 콘덴서(Shunt Capacitor): 병렬로 연결된 콘덴서로 무효전력을 공급. 분로 리액터(Shunt Reactor): 병렬로 연결된 인덕터로 무효전력을 흡수</div><div class="exp"><b>콘덴서 = Q를 준다 = 전압 올림. 리액터 = Q를 먹는다 = 전압 내림.</b></div></div>
+<div class="note"><b>필기</b> 콘덴서·리액터에 <span class="hand">계단적 제어…</span>. 동기 조상기만 연속 제어다. 맞다.</div>
+<h2 id="s19">19쪽<small>설비 ③ SVC와 STATCOM</small></h2>
+<div class="row"><div class="orig">SVC(정지형 무효전력 보상기): 기존의 기계식 차단기에 의해 개폐제어되던 리액터와 캐패시터를 Thyristor를 이용하여 개폐제어. STATCOM: IGBT와 같은 전력전자 소자를 사용한 인버터의 제어를 통해 출력 전압/전류를 제어하여 무효전력 공급/흡수</div><div class="exp">11장 32~36쪽과 같다. 사이리스터로 켜고 끄면 SVC, 인버터로 만들어 내면 STATCOM.</div></div>
+<div class="note"><b>필기</b> 별과 <span class="hand">짧게 넘어갔지만 예전에 했기 때문에 충분히 기말 출제 가능!!</span></div>
+<h2 id="s20">20쪽<small>설비 ④ 부하시 탭 절환기 (OLTC)</small></h2>
+<div class="row"><div class="orig">변압기 권선에 탭 설치하고 탭 위치를 변경하여 변압기 권선비 변경으로 전압을 조정하는 장치. 여자된 상태(전원연결)에서 탭 위치를 변경할 수 있는 장치가 OLTC. 전압조정범위는 일반적으로 ±10%, 탭 1단의 이동 소요시간은 5초 정도. 154kV/22.9 변압기의 탭 간격은 1.25%</div><div class="exp">전기를 끊지 않고 권선비를 바꾼다. 다른 설비와 달리 Q를 만들지는 않고 <b>전압의 비율만</b> 바꾼다.</div></div>
+<h2 id="s21">21쪽<small>중앙제어 방식의 전압 제어</small></h2>
+<div class="row"><div class="orig">계통 전체적인 측면에서 종합적으로 전압 및 무효전력 제어기기를 협조 제어. 전압 및 무효전력 제어의 1차 목적은 전압을 일정 범위 안으로 제어하는 것이기 때문에 전압 유지 범위를 제약 조건으로 사용. 전압을 유지할 수 있는 다양한 해가 존재할 수 있으므로 그중 다음을 최적화: 유효전력 손실 최소화 / 선로의 무효전력 조류 최소화 / 전압의 평탄화 / 부하의 유효전력 최소화 / 위 내용의 조합</div><div class="exp"><b>전압 범위는 "꼭 지킬 것"(제약), 손실 등은 "그중 더 좋은 것"(목적).</b></div></div>
+<div class="note"><b>필기</b> 네 목적에 <span class="hand">I²R 값을 최소화하기</span>, <span class="hand">필요한 곳 바로 옆에서 Q를 공급, 보상하여 선로 여유 공간 확보</span>, <span class="hand">프로파일이 굴곡 없이 평탄하게 유지</span>, <span class="hand">소비전력을 줄이게 (에너지를 줄이는 건 아니다!)</span>. 맞다.</div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 7번(8점)</b>: 전압·무효전력 제어 OPF의 목적함수와 제약조건. 이 쪽이 답이다.</div>
+<h2 id="s22">22쪽<small>최적조류계산 (OPF)</small></h2>
+<div class="row"><div class="orig">전력계통의 특정한 값(연료비, 손실 등)을 최적화(최대화/최소화)하기 위한 결정변수(발전기 유/무효전력, 차단기 상태, OLTC tap 등)의 값을 찾음. 최적화의 제약조건으로 전력방정식이 사용되는 것이 특징. 최적화 문제: 제약 조건을 만족시키며 어떤 함수 f(x)의 값을 최대화/최소화하는 문제. f(x): 목적함수, x: 결정변수·제어변수, g<sub>i</sub>(x)=0: 등식 제약조건, h<sub>i</sub>(x)≤0: 부등식 제약조건</div><div class="exp">보통 조류계산은 "이렇게 하면 전압이 얼마?", OPF는 거꾸로 "<b>제일 좋으려면 어떻게 해야?</b>"다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">best solution 찾기…</span>, 전력방정식에 <span class="hand">이게 포함되어야 함</span>. 맞다.</div>
+<h2 id="s23">23쪽<small>전력수급 계획</small></h2>
+<div class="row"><div class="orig">안정적/경제적인 전력공급을 위한 종합 계획. 전력수급기본계획(건설계획, 장기) → 발전기 예방정비계획, 동·하계 수급 대책(정비계획, 중단기) → 하루 전 운영발전계획, 당일 급전계획, 실시간 급전(발전계획, 실시간)</div><div class="exp">2년 전에는 "발전소를 지을까", 1년 전에는 "언제 고칠까", 하루 전에는 "누구를 켤까".</div></div>
+<h2 id="s24">24쪽<small>예비력</small></h2>
+<div class="row"><div class="orig">예측수요의 오차, 발전기 불시고장 등으로 인하여 전력수급의 균형을 유지하지 못할 경우를 대비하여 전력수요를 초과하여 보유하는 여유용량</div><div class="exp">비상금이다. 쓰지 않아도 갖고 있어야 한다.</div></div>
+<div class="note"><b>필기</b> 여유용량에 별과 <span class="hand">'발전'하는 것이 아님!</span> 만들어 버리는 게 아니라 <b>만들 수 있는 능력</b>을 남겨 두는 것이다. 맞다.</div>
+<h2 id="s25">25쪽<small>예비력의 구분</small></h2>
+<div class="row"><div class="orig">주파수조정예비력: AGC 또는 조속기(Governor Free) 운전 등에 따라 자동으로 동작할 수 있는 유효전력. 대기·대체예비력: 급전지시 후 120분 이내에 확보 및 이용이 가능한 발전력. 운영예비력 = 주파수조정 + 대기·대체. 공급예비력 = 운영예비력 + 급전정지 중인 발전력. 설비예비력 = 공급예비력 + 정기점검 및 보수 정지 발전력. ERCOT: 순동예비력(동기화되어 있는 발전기의 여유용량의 합), 비순동예비력(동기화되어 있지는 않지만 지정된 시간 이내에 동기되어 사용될 수 있는 여유용량 또는 차단할 수 있는 부하)</div><div class="exp">큰 상자 안에 작은 상자가 든 구조. <b>설비 ⊃ 공급 ⊃ 운영 ⊃ 주파수조정</b>.</div></div>
+<div class="note"><b>필기</b> 국내 구분에 <span class="hand">(참고!)</span>, 순동에 별과 <span class="hand">바로 쓸 수 있는 것</span>. 맞다.</div>
+<h2 id="s26">26쪽<small>수급비상 시 단계별 조치사항</small></h2>
+<div class="row"><div class="orig">예비력에 따라 준비 → 관심(Blue) → 주의(Yellow) → 경계(Orange) → 심각(Red). 관심: 기동 가능한 모든 발전기 가동, 배전용변압기 TAP 조정, 수요조정. 심각: 긴급 부하조정(부하차단)</div><div class="exp">예비력이 줄수록 센 조치를 한다. 마지막이 강제 정전.</div></div>
+<div class="note"><b>필기</b> <span class="hand">(이런 게 있다, 정도)</span>. 예비력 수치 칸에는 X가 그어져 있다.</div>
+<h2 id="s27">27쪽<small>장기 전력수급계획</small></h2>
+<div class="row"><div class="orig">전력수요 불확실성과 건설지연을 고려하여 안정적인 수급을 위한 계획 수립. 적정 설비 예비력 확보를 위한 설비 규모와 전원 구성(Mix)을 도출. 미래경제성장, 전력소비 추세 등에 기반한 수요예측 사용</div><div class="exp"><b>전원 Mix</b> = 원전, 석탄, LNG, 신재생을 몇 %씩.</div></div>
+<h2 id="s28">28쪽<small>중단기 계획과 계획예방정비</small></h2>
+<div class="row"><div class="orig">고장, 증/감발전력을 고려하여 안정적인 전력수급을 위한 계획 수립(예방정비 조정, 연료 수급계획, 공급예비력 확보). 계획예방정비(Overhaul): 발전기의 성능유지와 각종기기의 고장을 예방하고 설비의 신뢰도 및 성능을 향상시키고자 시행하는 정기적인 점검 및 정비. 평균 정비일수: 원자력 52, 석탄 34, LNG 28, 유류 24, 수력·양수 51</div><div class="exp">부하가 적은 봄·가을에 몰아서 한다.</div></div>
+<div class="note"><b>필기</b> 계획예방정비에 별과 <span class="hand">개념!</span></div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 1번 (4)</b> "계획예방정비란?" 원문을 그대로 외운다.</div>
+<h2 id="s29">29쪽<small>실시간 수급계획 — UC, ED, LFC</small></h2>
+<div class="row"><div class="orig">발전기 기동정지계획(UC): 발전기의 기동비용과 연료비를 최소화하기 위해 발전기의 기동/정지를 결정. 경제급전(ED): 발전기의 연료비를 최소화하기 위한 발전기 출력의 경제적 배분을 수행. 부하-주파수 제어(LFC): 정격 주파수를 유지하며 연계선의 조류를 계획대로 제어하기 위해 발전기 출력을 제어</div><div class="exp"><b>UC: 켜고 끄기(하루 전). ED: 얼마씩(분). LFC: 미세 조정(초).</b></div></div>
+<div class="note"><b>필기</b> 셋에 모두 별과 <span class="hand">(용어 중요!)</span>, <span class="hand">~일 단위 / 5분 주기 / ~초 단위</span>, <span class="hand">미리 제어. Why? ⇒ 기동시간이 오래 걸리거든</span>. 맞다.</div>
+<div class="exam"><b>시험</b> 모의 1번 (3): <b>UC와 ED의 차이.</b> UC는 어떤 발전기를 켜고 끌지 정하고, ED는 켜진 발전기에 출력을 배분한다.</div>
+<h2 id="s30">30쪽<small>전력생산비용의 구성요소</small></h2>
+<div class="row"><div class="orig">기동비용(start-up cost): 발전기가 정지해 있을 때부터 동기속도에 도달할 때까지 소요되는 비용. 무부하비용(no-load cost): 발전기가 무부하 운전시의 시간당 소요비용. 증분비용(incremental cost): 전력의 생산량을 증가시키는데 투입되는 비용. C<sub>i</sub> = aP<sub>i</sub>²+bP<sub>i</sub>+c</div><div class="exp">택시로 치면 기동비용 = 호출비, 무부하비용 = 대기요금, <b>증분비용 = 1km 더 갈 때 요금</b>. 식으로는 <span class="eq"><span class="f"><i>dC</i><i>dP</i></span> = 2aP+b</span>, 곡선의 기울기다.</div></div>
+<h2 id="s31">31쪽<small>UC 문제의 정식화</small></h2>
+<div class="row"><div class="orig">대상 기간: 2~6시간, 하루, 1주일 등. K-EMS는 30분 단위 36시간의 일간 계획과 1시간 단위 168시간의 주간 계획. 결정변수: 개별 시구간에서 개별 발전기의 출력, 개별 발전기 상태(on/off). 목적함수: 발전기의 기동비용과 연료비 합의 최소화. 제약조건: 수급균형 제약, 발전기 출력 제약, 최소기동시간 제약, 최소정지시간 제약, 순동예비력 제약, 수력발전기 저수지 용량 제약 등</div><div class="exp">최적화 문제의 세 칸(변수, 목적, 제약)을 채운다.</div></div>
+<div class="note"><b>필기</b> 결정변수·목적함수에 동그라미, 제약조건에 별 세 개. <b>세 칸짜리 표로 외운다.</b></div>
+<div class="tw"><table><tr><th></th><th>UC</th><th>ED</th></tr><tr><td>결정변수</td><td>출력 + <b>상태(on/off)</b></td><td>출력</td></tr><tr><td>목적함수</td><td><b>기동비용</b> + 연료비 최소화</td><td>연료비 최소화</td></tr><tr><td>제약조건</td><td>수급균형, 출력 한계, <b>최소기동·정지시간</b>, 순동예비력, 저수지</td><td>수급균형, 출력 한계, 순동예비력</td></tr></table></div>
+<h2 id="s32">32쪽<small>UC 문제의 해법</small></h2>
+<div class="row"><div class="orig">정수형 변수(발전기 상태)와 실수형 변수(발전기 출력)를 포함한 혼합 정수형 문제. 국내의 대상 발전기는 350여기이며, 한 개의 시구간에 대하여 가능한 기동/정지 조합은 2.3×10¹⁰⁵개. 개별 시구간의 운전상태가 다음 시구간의 운전 상태 결정에 영향 → 전체를 하나의 문제로 풀어야 함. 해법: 우선순위 열거법, 동적계획법, 라그랑지 완화법, 혼합정수 선형계획법</div><div class="exp">2³⁵⁰ = 2.3×10¹⁰⁵. 다 해 볼 수가 없으니 요령이 필요하다. <b>우선순위 열거법</b>은 그냥 싼 순서대로 줄 세워 켜는 것.</div></div>
+<div class="note"><b>필기</b> <span class="hand">정수형: 변수가 3개이면 2³번 확인</span>. 맞다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 우선순위 표에서 2호기의 평균 비용이 위 표에는 <b>9.48</b>, 정렬한 표에는 <b>9.401</b>로 서로 다르게 적혀 있다. 어느 쪽이든 2 → 1 → 3 순서는 같다.</div>
+<h2 id="s33">33쪽<small>경제급전 문제의 정식화</small></h2>
+<div class="row"><div class="orig">경제급전(ED): 발전기의 연료비를 최소화하기 위한 발전기 출력의 경제적 배분을 수행. 결정변수: 개별 발전기의 출력. 목적함수: 발전기 연료비 합의 최소화. 제약조건: 수급균형 제약, 발전기 출력 제약, 순동예비력 제약 등</div><div class="exp">31쪽의 UC에서 on/off와 기동비용만 뺀 것이다.</div></div>
+<h2 id="s34">34쪽<small>등증분 연료비의 원칙</small></h2>
+<div class="row"><div class="orig">(송전 손실과 발전기 출력 제약을 무시할 경우) 경제급전중인 모든 발전설비는 동일한 증분 운전비용으로 운전됨: ∂C₁/∂P₁ = ∂C₂/∂P₂ = ⋯ = ∂C<sub>n</sub>/∂P<sub>n</sub>. 이해: 하나의 발전기가 다른 발전기들보다 높은 증분 운전비용에서 운전하고 있다 가정. 만일 그 발전기의 출력을 감소시키고, 보다 낮은 증분 운전비용을 갖는 발전기의 출력을 증가시키면, 전체 발전 비용은 감소. 따라서 모든 발전기가 동일한 증분 비용에서 운전하는 것이 가장 경제적임</div><div class="exp">A가 1MW 더 만드는 데 15원, B가 12원이면 A에서 1MW 줄이고 B에서 늘리면 3원 이득. <b>옮겨서 이득 볼 게 없을 때 = 둘이 같을 때</b>가 최적이다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">증분비용: 특정 출력(ex. 1W)을 증가시키는 데 드는 비용</span>, <span class="hand">비싼 건 줄이고, 싼 건 올리자</span>. 맞다.</div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 1번 (3)</b> "등증분 연료비의 원칙을 설명하시오." 위 네 문장이 답이다.</div>
+<h2 id="s35">35쪽<small>예제 6.18</small></h2>
+<div class="row"><div class="orig">C₁ = 10P₁+8×10⁻³P₁², C₂ = 8P₂+9×10⁻³P₂² [&#36;/hr]. 총 부하 P<sub>T</sub>가 500MW에서 1500MW로 변화할 때 총 운전비를 최소화하는 각 발전기의 출력, 증분운전비, 총 운전비. 발전기의 부등호제약과 손실은 무시</div><div class="exp">미지수 둘(P₁, P₂), 식 둘(증분비 같다, 합 = P<sub>T</sub>).</div></div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">10+0.016P<sub>1</sub> = 8+0.018P<sub>2</sub></span>, <span class="eq">P<sub>2</sub> = P<sub>T</sub>−P<sub>1</sub></span><br><span class="eq">P<sub>1</sub> = <span class="f"><i>0.018P<sub>T</sub>−2</i><i>0.034</i></span> = 0.5294P<sub>T</sub>−58.82</span> MW<br>증분비 <span class="eq">λ = 10+0.016P<sub>1</sub> = 9.059+0.00847P<sub>T</sub></span></div>
+<div class="tw"><table><tr><th>P<sub>T</sub> [MW]</th><th>P₁</th><th>P₂</th><th>λ [&#36;/MWh]</th><th>총 비용 [&#36;/h]</th></tr><tr><td>500</td><td>206</td><td>294</td><td>13.29</td><td>5,529</td></tr><tr><td>1000</td><td>471</td><td>529</td><td>17.53</td><td>13,235</td></tr><tr><td>1500</td><td>735</td><td>765</td><td>21.76</td><td>23,059</td></tr></table></div>
+<div class="note"><b>필기</b> <span class="hand">변수: P₁, P₂ / 방정식: 2개 → 답이 나옴</span>. 맞다.</div>
+<h2 id="s36">36쪽<small>터빈-조속기 제어</small></h2>
+<div class="row"><div class="orig">조속기: 발전기 회전자의 회전속도를 규정대로 유지하기 위해 발전기의 기계적 입력에너지를 조정하는 장치. 동요방정식의 확장: H 관성정수, D 회전기기 및 부하의 댐핑(일반적으로 f↑ → P↑)</div><div class="exp">11장의 식을 그대로 쓴다. 부하 특성이 D에 들어간다.</div></div>
+<div class="note"><b>필기</b> "규정대로"에 <span class="hand">('일정하게 유지'가 아님!)</span>. 왜 아닌지가 다음 두 쪽이다.</div>
+<h2 id="s37">37쪽<small>등시성 조속기</small></h2>
+<div class="row"><div class="orig">등시성 조속기(isochronous governor): 부하의 크기에 관계없이 발전기의 속도를 일정하게 유지(적분제어기 사용). 계통의 주파수를 단일 발전기가 제어하는 경우에만 사용 가능. 다수의 발전기가 등시성 조속기를 사용하면 헌팅 발생</div><div class="exp">오차가 0이 될 때까지 계속 미는 방식. 둘이 함께 그러면 서로 "내가 60Hz로 맞추겠다"며 <b>밀고 당긴다</b>(헌팅). 센서가 0.01Hz만 달라도 하나는 끝까지 올리고 하나는 끝까지 내린다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">병렬운전이 불가능</span>. 맞다.</div>
+<h2 id="s38">38쪽<small>드룹 특성을 갖는 조속기</small></h2>
+<div class="row"><div class="orig">드룹 특성: 주파수가 증가하면 발전량 감소, 주파수가 감소하면 발전량 증가. R: 드룹 계수(droop constant), 속도 조정률(speed regulation). 출력기준점: 정격 주파수에서의 출력. Δω = R(P<sub>ref</sub> − ΔP<sub>valve</sub>)</div><div class="exp">일부러 <b>조금 처지게</b> 만든다. "주파수가 이만큼 떨어지면 나는 이만큼 더 낸다"는 약속이라 여러 대가 싸우지 않고 나눠 맡는다.</div></div>
+<figure><svg viewBox="0 0 430 200" style="max-width:430px" role="img"><line x1="60" y1="20" x2="60" y2="170" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="60" y1="170" x2="380" y2="170" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="60" y1="45" x2="350" y2="145" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><text x="52" y="24" fill="#1a1a1a" font-size="14" text-anchor="end" font-weight="400">f</text><text x="385" y="175" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">P</text><circle cx="190" cy="90" r="3.5" fill="#1a1a1a"/><line x1="190" y1="90" x2="190" y2="170" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><line x1="60" y1="90" x2="190" y2="90" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="54" y="94" fill="#9aa6b4" font-size="12" text-anchor="end" font-weight="400">60</text><text x="190" y="187" fill="#9aa6b4" font-size="12" text-anchor="middle" font-weight="400">출력기준점</text><circle cx="265" cy="116" r="3.5" fill="#2563b8"/><line x1="265" y1="116" x2="265" y2="170" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><line x1="60" y1="116" x2="265" y2="116" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><line x1="196" y1="150" x2="249.0" y2="150.0" stroke="#2563b8" stroke-width="2.2" stroke-dasharray=""/><polygon points="258.0,150.0 249.0,154.5 249.0,145.5" fill="#2563b8"/><text x="227" y="143" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="400">ΔP</text><line x1="80" y1="92" x2="80.0" y2="106.0" stroke="#2563b8" stroke-width="2.2" stroke-dasharray=""/><polygon points="80.0,115.0 75.5,106.0 84.5,106.0" fill="#2563b8"/><text x="90" y="108" fill="#2563b8" font-size="12.5" text-anchor="start" font-weight="400">Δf</text><text x="310" y="118" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="400">기울기 = R</text></svg><figcaption>드룹 특성. 주파수가 내려가면 출력이 늘어난다</figcaption></figure>
+<div class="note"><b>필기</b> 그래프에 <span class="hand">x, y축 바꿔서 낼 수 있음!</span>, <span class="hand">y축을 보고 → x축 확인</span>.</div>
+<h2 id="s39">39쪽<small>주파수 변동에 따른 조속기 응동</small></h2>
+<div class="row"><div class="orig">주파수 상승 → 드룹 특성곡선 위쪽으로 이동(출력 감소). 주파수 감소에 대한 응답: 정상상태에서 Δω<sub>SS</sub>가 남음</div><div class="exp">내려가다 멈추지만 <b>60Hz로 돌아오지는 않는다</b>.</div></div>
+<div class="note"><b>필기</b> Δω<sub>SS</sub>에 <span class="hand">단점: 정상상태에 도달해도 60Hz가 되지 않음 / 장점: 병렬 운전 가능</span>. 이 한 줄이 LFC가 필요한 이유다. 맞다.</div>
+<h2 id="s40">40쪽<small>드룹 계수 R의 의미</small></h2>
+<div class="row"><div class="orig">주파수 변동과 이에 따른 출력 변동의 비(%, p.u., Hz/MW, …). %R = (% 주파수 변화)/(% 출력 변화)×100 = (f<sub>NL</sub> − f<sub>FL</sub>)/f₀×100. 5%의 드룹 계수는 주파수가 5% 변경되면 100%의 출력이 변동함을 의미. 드룹 계수가 작으면 주파수 변동에 따른 출력 변동이 큼. 조속기 프리(governor free) 운전: R을 정해 주파수에 응동하여 발전기를 운전하는 것(조속기의 lock 기능을 해제했다는 의미)</div><div class="exp">R = 5%면 60Hz의 5%인 <b>3Hz 떨어질 때 출력이 0에서 정격까지</b> 간다.</div></div>
+<div class="eqb">ΔP<sub>%</sub> = −<span class="f"><i>Δf<sub>%</sub></i><i>R<sub>%</sub></i></span>×100</div>
+<div class="note"><b>필기</b> <span class="hand">(R이 작다: 작은 주파수로도 출력이 100% 변동한다)</span>. 맞다.</div>
+<h2 id="s41">41쪽<small>예제 12.3 (자료 제목은 13.3)</small></h2>
+<div class="row"><div class="orig">500MVA, 60Hz 터빈-조속기의 제어상수 R = 0.05 p.u.(기기 정격 베이스). 정상상태에서 주파수가 0.01Hz 증가하면 터빈의 기계적 출력은 얼마나 감소하는가?</div><div class="exp">p.u.로 바꾸고 R로 나누고 MW로 되돌린다.</div></div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">Δf = <span class="f"><i>0.01</i><i>60</i></span> = 1.667×10<sup>−4</sup></span> p.u. → <span class="eq">Δp<sub>m</sub> = −<span class="f"><i>1.667×10<sup>−4</sup></i><i>0.05</i></span> = −3.333×10<sup>−3</sup></span> p.u. × 500 = <b>−1.67 MW</b></div>
+<div class="only"><b>필기·자료 바로잡기</b> 교재 풀이에 <b>−3.3333×10⁻⁴</b> p.u.로 찍혀 있는데 <b>−3.3333×10⁻³</b>이 맞다. 그래야 500을 곱해 답 −1.67MW가 나온다.</div>
+<h2 id="s42">42쪽<small>2개 발전기의 병렬운전</small></h2>
+<div class="row"><div class="orig">계통의 부하가 ΔP<sub>L</sub> 증가한 경우: 부하 증가 → 계통 주파수 감소 → 드룹 특성에 따라 발전기 출력 증가 → 증가한 부하량과 발전기의 출력 증가량이 같아지는 지점에서 정상상태 도달. ΔP₁ = −Δf/R₁, ΔP₂ = −Δf/R₂. 두 발전기에서 주파수의 변화량은 같으므로 ΔP₁/ΔP₂ = R₂/R₁. ※R에 따라 변동한 부하가 개별 발전기로 자동 분배됨 ※정상상태에서 주파수는 정격 주파수가 아님 ※발전기 용량이 동일하면 R이 작은 발전기의 출력이 더 증가</div><div class="exp">병렬 저항의 전류 분배와 같다. <b>R이 작은 쪽이 더 많이</b> 맡는다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">드룹 계수의 역</span>, <span class="hand">60Hz가 아니고 59.95Hz…</span>. 맞다.</div>
+<h2 id="s43">43쪽<small>예제 1 — 주파수와 출력 (1)</small></h2>
+<div class="row"><div class="orig">두 발전기의 정격출력과 속도 조정률이 각각 P<sub>A</sub> = 700MW, R<sub>A</sub> = 2.5% 및 P<sub>B</sub> = 1000MW, R<sub>B</sub> = 3.0%. 무부하 병렬 운전 중 부하 P<sub>L</sub> = 1300MW가 걸리면 계통의 주파수와 각 발전기의 출력은? 초기 주파수 60Hz, 부하의 주파수 특성정수는 0</div><div class="exp"><b>미지수는 Δf% 하나.</b> 모든 출력을 Δf%로 쓰고 합 = 부하로 놓는다.</div></div>
+<div class="sol"><div class="solh">식</div><span class="eq">P<sub>A</sub> = −<span class="f"><i>Δf<sub>%</sub></i><i>2.5</i></span>×700</span>, <span class="eq">P<sub>B</sub> = −<span class="f"><i>Δf<sub>%</sub></i><i>3</i></span>×1000</span></div>
+<h2 id="s44">44쪽<small>예제 1 — 주파수와 출력 (2)</small></h2>
+<div class="row"><div class="orig">P<sub>A</sub>+P<sub>B</sub> = 1300 → Δf<sub>%</sub> = −2.1196%. f = 58.7283Hz, P<sub>A</sub> = 593.5MW, P<sub>B</sub> = 706.5MW</div><div class="exp">식 하나를 풀면 끝이다.</div></div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">−Δf<sub>%</sub>(280+333.3) = 1300</span> → <span class="eq">Δf<sub>%</sub> = −2.1196</span> %<br><span class="eq">f = 60(1−0.021196) = </span> <b>58.73 Hz</b>, <span class="eq">P<sub>A</sub> = </span> <b>593.5 MW</b>, <span class="eq">P<sub>B</sub> = </span> <b>706.5 MW</b> (합 1300 확인)</div>
+<div class="only"><b>필기·자료 바로잡기</b> 슬라이드의 P<sub>A</sub>, P<sub>B</sub> 식에는 −2.1191이 들어가 있는데 위에서 구한 <b>−2.1196</b>이 맞다. 결과 숫자는 −2.1196으로 계산한 값이다.</div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 5번</b>은 거꾸로 주파수를 주고 R을 물었다. 부록에 있다.</div>
+<h2 id="s45">45쪽<small>지역주파수 응답특성 β</small></h2>
+<div class="row"><div class="orig">다수의 발전기가 연계된 지역계통: Δp<sub>m</sub> = Δp<sub>ref</sub> − (1/R₁+1/R₂+⋯)Δf. 지역주파수 응답특성(국내에서는 발전기 정수라 표현) β = (1/R₁+1/R₂+⋯). 단위: pu, MW/Hz</div><div class="exp">β = "이 지역은 1Hz 떨어지면 몇 MW를 더 낼 수 있나". 클수록 튼튼하다. <span class="eq">Δp<sub>m</sub> = Δp<sub>ref</sub> − βΔf</span></div></div>
+<h2 id="s46">46쪽<small>예제 12.4</small></h2>
+<div class="row"><div class="orig">60Hz 연계계통의 한 지역에 정격 1000, 750, 500MVA인 세 터빈-발전기. 제어상수는 각 발전기 정격 베이스로 R = 0.05 p.u. 갑자기 부하가 200MW 증가. (a) 1000MVA 기준 β (b) 주파수의 하락값 (c) 각 터빈의 기계적 출력 증가값</div><div class="exp">R을 공통 기준으로 바꾸는 게 첫 단계: <span class="eq">R<sub>new</sub> = R<sub>old</sub>×<span class="f"><i>S<sub>new</sub></i><i>S<sub>old</sub></i></span></span></div></div>
+<div class="sol"><div class="solh">풀이</div>(a) R = 0.05, 0.05×(1000/750) = 0.06667, 0.05×(1000/500) = 0.10 → <span class="eq">β = 20+15+10 = 45</span> p.u.<br>(b) <span class="eq">Δf = −<span class="f"><i>0.2</i><i>45</i></span> = −4.444×10<sup>−3</sup></span> p.u. = <b>−0.2667 Hz</b><br>(c) <span class="eq">−<span class="f"><i>Δf</i><i>R</i></span></span>: <b>88.9, 66.7, 44.4 MW</b> (합 200)</div>
+<div class="fig"><b>결과를 보는 눈</b> p.u. R이 같으면 <b>정격에 비례해</b> 나눠 맡는다. 1000:750:500 = 88.9:66.7:44.4.</div>
+<h2 id="s47">47쪽<small>부하와 주파수의 관계</small></h2>
+<div class="row"><div class="orig">비회전부하: 전열기, 전등, 전자제품 등. 전압의 크기에 따라 사용 전력이 크게 변함, 주파수 변동에 따라서는 약간의 변화. 회전부하: 전기철도, 급수 펌프, 냉방기기의 압축기 등. 전압의 크기보다 주파수 변동에 따른 사용 전력의 변화가 큼. 주파수 변동에 따라 부하의 소비 전력이 변하는 특성을 부하의 주파수 특성이라 함</div><div class="exp">모터가 든 부하는 주파수가 떨어지면 천천히 돌아 전력을 덜 먹는다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">60Hz: 물펌프 빨리 돌림 → 59Hz: 느리게 돌림 ⇒ 소비전력 줄어듦</span>. 맞다.</div>
+<h2 id="s48">48쪽<small>부하의 특성정수 K</small></h2>
+<div class="row"><div class="orig">부하의 특성정수 K<sub>L</sub> = ΔP<sub>L</sub>/Δf → P = P₀ + K<sub>L</sub>Δf. 일반적으로 부하의 특성정수는 양수 → 주파수가 감소하면 소비 전력 감소</div><div class="exp">주파수가 떨어지면 부하가 알아서 줄어드니 <b>계통에는 도움</b>이 된다.</div></div>
+<h2 id="s49">49쪽<small>예제 2 — 부하 특성 포함</small></h2>
+<div class="row"><div class="orig">예제 1과 동일한 두 발전기, P<sub>L</sub> = 1300MW, 부하의 주파수 특성정수 K<sub>L</sub> = 100MW/Hz. 계통의 주파수, 각 발전기의 출력, 부하는?</div><div class="exp">부하 쪽에 <span class="eq">K<sub>L</sub>Δf</span>만 더한다. 단위 맞추기: 1% = 0.6Hz이니 100MW/Hz = <b>60MW/%</b>.</div></div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">−Δf<sub>%</sub>(280+333.3) = 1300+60Δf<sub>%</sub></span> → <span class="eq">Δf<sub>%</sub> = −<span class="f"><i>1300</i><i>673.3</i></span> = −1.9307</span> %<br><span class="eq">f = </span> <b>58.84 Hz</b>, <span class="eq">P<sub>A</sub> = </span> <b>540.6 MW</b>, <span class="eq">P<sub>B</sub> = </span> <b>643.6 MW</b>, <span class="eq">P<sub>L</sub> = 1300−115.8 = </span> <b>1184.2 MW</b></div>
+<div class="only"><b>필기·자료 바로잡기</b> ① P<sub>A</sub> 식에 −2.1191이 대입된 것으로 적혀 있는데 <b>−1.9307</b>이다(결과 540.6은 맞다). ② "주파수가 조금 감소함을 확인"은 <b>주파수의 하락폭이 감소했다</b>는 뜻이다. 58.73Hz → 58.84Hz로 오히려 높아졌다.</div>
+<h2 id="s50">50쪽<small>LFC가 필요한 이유</small></h2>
+<div class="row"><div class="orig">드룹 특성을 갖는 조속기만으로는 정격주파수를 유지할 수 없음. 주파수를 정격으로 회복하기 위해서 발전기들의 출력기준점을 변경해서 주파수를 정격주파수로 회복함. 출력기준점이 변경되면 드룹 특성곡선은 수평 이동</div><div class="exp">조속기는 떨어지는 걸 <b>멈추게만</b> 한다. 다시 60Hz로 <b>끌어올리려면</b> 직선 자체를 오른쪽으로 옮겨야 한다. 그게 LFC다.</div></div>
+<figure><svg viewBox="0 0 450 190" style="max-width:450px" role="img"><line x1="60" y1="20" x2="60" y2="170" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="60" y1="170" x2="390" y2="170" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="60" y1="55" x2="330" y2="150" stroke="#9aa6b4" stroke-width="2" stroke-dasharray=""/><line x1="60" y1="20" x2="372" y2="130" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><text x="52" y="24" fill="#1a1a1a" font-size="14" text-anchor="end" font-weight="400">f</text><text x="395" y="175" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">P</text><line x1="60" y1="90" x2="360" y2="90" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="54" y="94" fill="#9aa6b4" font-size="12" text-anchor="end" font-weight="400">60</text><circle cx="160" cy="90" r="3.5" fill="#1a1a1a"/><text x="152" y="80" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="400">①</text><circle cx="258" cy="125" r="3.5" fill="#2563b8"/><text x="262" y="144" fill="#2563b8" font-size="14" text-anchor="start" font-weight="400">②</text><circle cx="258" cy="90" r="3.5" fill="#c0392b"/><text x="264" y="82" fill="#c0392b" font-size="14" text-anchor="start" font-weight="400">③</text><line x1="258" y1="120" x2="258.0" y2="105.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray=""/><polygon points="258.0,96.0 262.5,105.0 253.5,105.0" fill="#c0392b"/><text x="300" y="60" fill="#c0392b" font-size="12.5" text-anchor="start" font-weight="400">LFC: 직선을 옮김</text><text x="200" y="122" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="400">조속기</text></svg><figcaption>①→② 부하 증가로 직선을 따라 내려감(1차) → ③ 기준점을 옮겨 60Hz 회복(2차)</figcaption></figure>
+<div class="note"><b>필기</b> <span class="hand">병렬 운전이 되지만 주파수 회복이 안 됨 → 이를 보완하기 위함이 LFC</span>. 정확하다.</div>
+<h2 id="s51">51쪽<small>LFC와 연계선로</small></h2>
+<div class="row"><div class="orig">다른 전력회사의 계통과 연결되면 주파수와 함께 연계선로의 조류 제어 필요 → LFC: 1) 정격 주파수 유지 + 2) 연계선의 조류를 계획대로 제어하기 위해, 발전기 출력을 제어함</div><div class="exp">옆 나라와 100MW 거래하기로 했으면 100MW가 흘러야 한다. 내 부하가 늘었으면 <b>내가</b> 채워야지 이웃이 계속 대신 내주면 안 된다.</div></div>
+<h2 id="s52">52쪽<small>지역 제어 오차 (ACE)</small></h2>
+<div class="row"><div class="orig">ACE = (p<sub>tie</sub> − p<sub>tie,sch</sub>) + B<sub>f</sub>(f − 60) = Δp<sub>tie</sub> + B<sub>f</sub>Δf. B<sub>f</sub>: 주파수 바이어스 상수[MW/Hz]. ACE는 주파수 회복과 연계선로 유효전력 제어를 위해 필요한 발전량을 의미(위의 수식에서는 감소량, 부호를 반대로 정의하는 경우 존재). 개별 계통 운영시스템의 LFC에서 적분제어기를 이용하여 ACE가 0이 되게 제어: Δp<sub>refi</sub> = −K<sub>i</sub>∫ACE dt</div><div class="exp">"내 지역에서 얼마를 더(덜) 만들어야 하나"를 숫자 하나로 만든 것.</div></div>
+<div class="eqb">ACE = Δp<sub>tie</sub> + B<sub>f</sub>Δf → 0</div>
+<div class="fig"><b>쉽게 말하면</b> B<sub>f</sub> = β로 잡으면 <b>문제를 일으킨 지역만 ACE ≠ 0</b>이 된다. 그래서 남의 지역 부하 변동에는 내 LFC가 가만히 있는다.</div>
+<div class="note"><b>필기</b> 적분제어기, ACE = 0에 밑줄. 적분이라서 오차가 남지 않는다.</div>
+<h2 id="s53">53쪽<small>예제 12.5</small></h2>
+<div class="row"><div class="orig">2개의 연계 지역. 지역 1: 총 발전력 2000MW, β₁ = 700MW/Hz, 지역 2: 4000MW, β₂ = 1400MW/Hz. 초기 연계선 조류 0, 각 지역은 발전능력의 50%를 발전. 지역 1의 부하가 갑자기 100MW 증가. (a) LFC가 없는 경우 (b) LFC가 있는 경우의 Δf와 연계선 조류</div><div class="exp">(a)는 조속기만, (b)는 최종 상태다.</div></div>
+<div class="sol"><div class="solh">풀이</div>(a) <span class="eq">Δf = −<span class="f"><i>100</i><i>700+1400</i></span> = −0.0476</span> Hz<br>지역 1: <span class="eq">700×0.0476 = 33.3</span> MW, 지역 2: <span class="eq">66.7</span> MW 증가 → 지역 2의 66.7MW가 연계선으로 지역 1에 흐름 → <span class="eq">Δp<sub>tie1</sub> = −66.67</span>, <span class="eq">Δp<sub>tie2</sub> = +66.67</span> MW<br>(b) <span class="eq">ACE<sub>1</sub> = ACE<sub>2</sub> = 0</span> → 더하면 <span class="eq">(B<sub>1</sub>+B<sub>2</sub>)Δf = 0</span> → <b>Δf = 0, Δp<sub>tie</sub> = 0</b>. 지역 1이 100MW를 모두 맡고 지역 2는 원래대로 돌아간다.</div>
+<div class="exam"><b>시험</b> <b>기말고사 복원 6번</b>이 이 문제의 "부하 감소" 버전이다.</div>
+<h2 id="s54">54쪽<small>LFC와 경제급전의 협조 — AGC</small></h2>
+<div class="row"><div class="orig">LFC와 ED는 모두 목표 달성을 위해 조속기의 출력기준점을 조정 → 협조 필요. → 자동발전제어(AGC, Automatic Generation Control). 출력 증가 또는 감소 지령신호는 2~10초 간격으로 전달, ED는 2~10분 간격으로 수행</div><div class="exp">같은 손잡이(출력기준점)를 둘이 돌리니 한 군데서 모아 지령을 내린다. <b>AGC = LFC + ED</b>.</div></div>
+<div class="note"><b>필기</b> 별과 <span class="hand">이 기능 중요!</span>, <span class="hand">출력 기준점을 변동!</span></div>
+<h2 id="s55">55쪽<small>주파수의 회복 과정</small></h2>
+<div class="row"><div class="orig">관성응동(inertial response): 발전기/모터와 같은 회전체의 관성에 의해 주파수 변동. 1차 주파수 제어(primary): 조속기/부하의 응동으로 주파수 유지. 2차 주파수 제어(secondary): AGC에 의해 발전기 출력을 변경하여 주파수 회복</div><div class="exp">이 장의 요약 그림이다.</div></div>
+<figure><svg viewBox="0 0 510 212" style="max-width:510px" role="img"><line x1="40" y1="20" x2="40" y2="170" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="40" y1="170" x2="460" y2="170" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="40" y1="50" x2="440" y2="50" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="34" y="54" fill="#9aa6b4" font-size="12" text-anchor="end" font-weight="400">60</text><path d="M40,50 H110 L150,135 C160,150 175,132 190,130 H260 C310,128 330,55 370,50 H440" fill="none" stroke="#1a1a1a" stroke-width="2.4"/><rect x="110" y="22" width="43" height="146" fill="#c0392b" fill-opacity=".09"/><text x="132.5" y="186" fill="#c0392b" font-size="13" text-anchor="middle" font-weight="700">관성</text><text x="132.5" y="203" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">즉시</text><rect x="155" y="22" width="105" height="146" fill="#2563b8" fill-opacity=".09"/><text x="208.5" y="186" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="700">1차</text><text x="208.5" y="203" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">조속기: 멈춤</text><rect x="262" y="22" width="106" height="146" fill="#2f7d4a" fill-opacity=".09"/><text x="316.0" y="186" fill="#2f7d4a" font-size="13" text-anchor="middle" font-weight="700">2차</text><text x="316.0" y="203" fill="#9aa6b4" font-size="11.5" text-anchor="middle" font-weight="400">AGC: 회복</text><text x="34" y="24" fill="#1a1a1a" font-size="14" text-anchor="end" font-weight="400">f</text><text x="465" y="175" fill="#1a1a1a" font-size="14" text-anchor="start" font-weight="400">시간</text></svg><figcaption>발전기 탈락 후의 주파수. 떨어짐 → 멈춤 → 회복</figcaption></figure>
+<div class="tw"><table><tr><th>단계</th><th>누가</th><th>무엇을</th></tr><tr><td>관성응동</td><td>회전체 자체 (제어기 X)</td><td>저장된 운동에너지로 하락 속도를 늦춤</td></tr><tr><td>1차 제어</td><td>조속기(드룹) + 부하 특성</td><td>하락을 멈춤 (60Hz는 아님)</td></tr><tr><td>2차 제어</td><td>AGC(LFC)</td><td>60Hz로 되돌림</td></tr></table></div>
+<div class="note"><b>필기</b> 별 세 개와 <span class="hand">(이 상황을 잘 설명할 줄 알아야)</span>, <span class="hand">거버너, AGC(제어기) 동작 불가 ⇒ 시스템 자체로 제어</span>. 맞다.</div>
+<h2 id="s56">56쪽<small>과제</small></h2>
+<div class="row"><div class="orig">12장 연습문제 9(b), 13. 다음에 답하시오: EMS란? / SCADA란? / 예비력이란? / OPF란? / UC란? / ED란? / LFC란? / AGC란? / 등증분 연료비의 원칙이란?</div><div class="exp">9개 답을 부록에 적었다.</div></div>
+<h2 id="e0">한 장 요약<small>시험 직전에 볼 것</small></h2>
+<div class="tw"><table><tr><th>상황</th><th>식</th></tr><tr><td>드룹</td><td><span class="eq">P = P<sub>0</sub> − <span class="f"><i>Δf<sub>%</sub></i><i>R<sub>%</sub></i></span>×P<sub>정격</sub></span></td></tr><tr><td>주파수 구하기</td><td>발전기 출력의 합 = 부하(+K<sub>L</sub>Δf)로 놓고 Δf%부터</td></tr><tr><td>1%는</td><td>0.6 Hz</td></tr><tr><td>지역 응답</td><td><span class="eq">Δf = −<span class="f"><i>ΔP<sub>L</sub></i><i>β<sub>1</sub>+β<sub>2</sub></i></span></span> (LFC 없음), 0 (LFC 있음)</td></tr><tr><td>ACE</td><td><span class="eq">Δp<sub>tie</sub>+B<sub>f</sub>Δf</span></td></tr><tr><td>경제급전</td><td><span class="eq"><span class="f"><i>dC<sub>1</sub></i><i>dP<sub>1</sub></i></span> = <span class="f"><i>dC<sub>2</sub></i><i>dP<sub>2</sub></i></span> = λ</span>, 합 = 부하</td></tr><tr><td>손실</td><td>∝ 1/V²</td></tr></table></div>
+<h2 id="e1">기출·모의 중 12장 문제<small>기말고사 복원, 모의고사 1회</small></h2>
+<h3>기말고사 복원 5번 — 주파수로 속도 조정률 구하기</h3>
+<div class="sol"><div class="solh">문제</div>정격 700MW, 1000MW 두 발전기가 60Hz 무부하 병렬 운전 중, R[%]은 같고 부하 특성정수 0. 1300MW 부하가 걸려 59Hz가 되었을 때 R은?</div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">Δf<sub>%</sub> = <span class="f"><i>59−60</i><i>60</i></span>×100 = −1.667</span> %<br><span class="eq"><span class="f"><i>1.667</i><i>R</i></span>(700+1000) = 1300</span> → <b>R = 2.18 %</b><br>R이 같으면 정격에 비례: P<sub>A</sub> = 535MW, P<sub>B</sub> = 765MW</div>
+<h3>기말고사 복원 6번 — 2지역 LFC 응답 그래프</h3>
+<div class="sol"><div class="solh">문제</div>두 지역의 β가 같고 LFC가 있다. 지역 2의 부하가 100MW 감소. (a) 지역 1 출력 (b) 지역 2 출력 (c) 연계선 조류 P<sub>tie12</sub>의 시간 그래프와 이유 (LFC가 있다는 조건은 복원하면서 넣은 가정)</div>
+<figure><svg viewBox="0 0 690 190" style="max-width:690px" role="img"><line x1="60" y1="20" x2="60" y2="150" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="60" y1="150" x2="225" y2="150" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="142" y="175" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="700">(a) 지역 1 출력</text><path d="M60,50.0 H85 C105,50.0 110,90.0 130,90.0 H150 C175,90.0 180,50.0 200,50.0 H220" fill="none" stroke="#c0392b" stroke-width="2.3"/><line x1="60" y1="50.0" x2="220" y2="50.0" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="55" y="54.0" fill="#9aa6b4" font-size="11.5" text-anchor="end" font-weight="400">P₀</text><text x="55" y="94.0" fill="#9aa6b4" font-size="11.5" text-anchor="end" font-weight="400">P₀−50</text><line x1="295" y1="20" x2="295" y2="150" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="295" y1="150" x2="460" y2="150" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="377" y="175" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="700">(b) 지역 2 출력</text><path d="M295,50.0 H320 C340,50.0 345,90.0 365,90.0 H385 C410,90.0 415,130.0 435,130.0 H455" fill="none" stroke="#c0392b" stroke-width="2.3"/><line x1="295" y1="50.0" x2="455" y2="50.0" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="290" y="54.0" fill="#9aa6b4" font-size="11.5" text-anchor="end" font-weight="400">P₀</text><text x="290" y="94.0" fill="#9aa6b4" font-size="11.5" text-anchor="end" font-weight="400">P₀−50</text><text x="290" y="134.0" fill="#9aa6b4" font-size="11.5" text-anchor="end" font-weight="400">P₀−100</text><line x1="520" y1="20" x2="520" y2="150" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><line x1="520" y1="150" x2="685" y2="150" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray=""/><text x="602" y="175" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="700">(c) Ptie12</text><path d="M520,50.0 H545 C565,50.0 570,90.0 590,90.0 H610 C635,90.0 640,50.0 660,50.0 H680" fill="none" stroke="#c0392b" stroke-width="2.3"/><line x1="520" y1="50.0" x2="680" y2="50.0" stroke="#9aa6b4" stroke-width="1" stroke-dasharray=""/><text x="515" y="54.0" fill="#9aa6b4" font-size="11.5" text-anchor="end" font-weight="400">0</text><text x="515" y="94.0" fill="#9aa6b4" font-size="11.5" text-anchor="end" font-weight="400">−50</text></svg><figcaption>가운데 평평한 곳이 1차(조속기), 오른쪽 끝이 2차(LFC) 뒤</figcaption></figure>
+<div class="sol"><div class="solh">이유</div><b>1차(조속기)</b>: 부하가 줄어 주파수가 올라가고, β가 같으니 두 지역이 50MW씩 출력을 줄인다. 지역 2는 부하가 100 줄었는데 발전은 50만 줄어 50MW가 남고, 이것이 지역 1로 흘러 P<sub>tie12</sub> = −50MW.<br><b>2차(LFC)</b>: <span class="eq">Δf = +50/β</span>라서 <span class="eq">ACE<sub>1</sub> = −50+50 = 0</span>, <span class="eq">ACE<sub>2</sub> = +50+50 = +100</span>. 부하가 변한 지역 2만 100MW까지 더 줄이고 지역 1은 원래 출력으로 돌아간다. 최종 Δf = 0, P<sub>tie12</sub> = 0.</div>
+<h3>기말고사 복원 7번 — 전압·무효전력 제어 OPF (8점)</h3>
+<div class="sol"><div class="solh">답</div>(a) 목적함수(하나 또는 조합): 유효전력 손실 최소화, 선로의 무효전력 조류 최소화, 전압의 평탄화, 부하의 유효전력 최소화<br>(b) 제약조건: 전압 유지 범위(<span class="eq">V<sub>min</sub> ≤ V ≤ V<sub>max</sub></span>), 전력방정식(P, Q)<br>UC의 목적함수·제약조건과 바꿔 쓰지 않는다.</div>
+<h3>기말 모의고사 6번 — 부하 특성이 있는 병렬 운전 (10점)</h3>
+<div class="sol"><div class="solh">풀이</div>600MW(R = 4%), 900MW(R = 5%), 부하 1200MW, K<sub>L</sub> = 80MW/Hz = 48MW/%<br><span class="eq">−Δf<sub>%</sub>(150+180) = 1200+48Δf<sub>%</sub></span> → <span class="eq">Δf<sub>%</sub> = −3.175</span> %<br><b>f = 58.1Hz, P<sub>A</sub> = 476MW, P<sub>B</sub> = 571MW, P<sub>L</sub> = 1048MW</b></div>
+<h3>기말 모의고사 7번 — 2지역 연계 (10점)</h3>
+<div class="sol"><div class="solh">풀이</div>β₁ = 600, β₂ = 900, 지역 1 부하 +150MW<br>(a) LFC 없음: <span class="eq">Δf = −<span class="f"><i>150</i><i>1500</i></span> = −0.100</span> Hz, 지역 1 +60, 지역 2 +90 → 연계선으로 지역 2에서 1로 <b>90MW</b><br>(b) LFC 있음: Δf = 0, Δp<sub>tie</sub> = 0. 지역 1이 150MW를 모두 부담</div>
+<h3>기말 모의고사 8번 — 경제급전 (10점)</h3>
+<div class="sol"><div class="solh">풀이</div>C₁ = 8P₁+0.008P₁², C₂ = 6.4P₂+0.0096P₂², 부하 800MW<br><span class="eq">8+0.016P<sub>1</sub> = 6.4+0.0192P<sub>2</sub></span>, <span class="eq">P<sub>1</sub>+P<sub>2</sub> = 800</span> → <span class="eq">0.0352P<sub>1</sub> = 13.76</span><br><b>P₁ = 391MW, P₂ = 409MW, λ = 14.3 &#36;/MWh</b></div>
+<h2 id="e2">서술형 답안<small>56쪽 과제 9문제 + 모의</small></h2>
+<details class="q"><summary>EMS란?</summary><div>전기를 경제적으로 생산하여 안정적으로 공급하기 위해 전국의 전력설비를 감시·제어하며, 전력계통을 해석하고 모의할 수 있는 IT 기반의 계통운영시스템.</div></details>
+<details class="q"><summary>SCADA란? (기말 1-1)</summary><div>원격지에 있는 설비의 상태와 정보를 PLC나 RTU로부터 수집해 수신·기록·표시하고, 중앙 제어 시스템이 원격 장치를 감시·제어하는 시스템(원방감시제어시스템). 주요 기능은 감시, 표시, 경보, 제어, 기록이다.</div></details>
+<details class="q"><summary>예비력이란?</summary><div>수요 예측의 오차나 발전기 불시고장 등으로 수급 균형을 유지하지 못할 경우에 대비해, 전력수요를 초과하여 보유하는 여유용량.</div></details>
+<details class="q"><summary>OPF란?</summary><div>전력방정식을 제약조건으로 포함해 연료비, 손실 등 특정한 값을 최적화하는 결정변수(발전기 유·무효전력, OLTC 탭 등)의 값을 찾는 최적조류계산.</div></details>
+<details class="q"><summary>UC란? (기말 1-1)</summary><div>발전기 기동정지계획. 발전기의 기동비용과 연료비의 합을 최소화하기 위해 시간대별 발전기의 기동/정지를 결정하는 것.</div></details>
+<details class="q"><summary>ED란?</summary><div>경제급전. 운전 중인 발전기들의 연료비 합을 최소화하도록 발전기 출력을 경제적으로 배분하는 것.</div></details>
+<details class="q"><summary>LFC란? 왜 필요한가? (모의 1-4)</summary><div>정격 주파수를 유지하고 연계선 조류를 계획대로 제어하기 위해 발전기 출력(출력기준점)을 제어하는 것. 드룹 조속기만으로는 주파수가 정격으로 돌아오지 않기 때문에 필요하다. ACE = ΔPtie + BfΔf가 0이 되도록 적분제어한다.</div></details>
+<details class="q"><summary>AGC란?</summary><div>LFC와 경제급전이 모두 조속기의 출력기준점을 조정하므로, 둘을 협조시켜 발전기 출력을 자동으로 제어하는 자동발전제어.</div></details>
+<details class="q"><summary>등증분 연료비의 원칙이란? (기말 1-3)</summary><div>송전 손실과 출력 제약을 무시하면, 모든 발전기가 같은 증분 운전비용(dC/dP)으로 운전할 때 총 연료비가 최소가 된다는 원칙. 증분비용이 높은 발전기의 출력을 줄이고 낮은 발전기의 출력을 늘리면 총비용이 줄어들기 때문이다.</div></details>
+<details class="q"><summary>계획예방정비란? (기말 1-4)</summary><div>발전기의 성능을 유지하고 고장을 예방하며, 설비의 신뢰도와 성능을 향상시키기 위해 정기적으로 시행하는 점검 및 정비(Overhaul).</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.12 강의자료 56쪽(표현을 조금 줄임), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 시험 문제는 학생 복원본과 모의고사다. LDC는 14장에서 다룬다. 숫자는 전부 코드로 다시 계산했다. 과제 12.9(b), 12.13의 풀이는 싣지 않았다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 32쪽 9.48과 9.401 불일치, 44쪽 −2.1191 → −2.1196, <b>49쪽 대입값 −2.1191 → −1.9307, "주파수가 감소" → "하락폭이 감소"</b>. 교재: 예제 12.3 −3.33×10⁻⁴ → −3.33×10⁻³.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
