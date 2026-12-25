@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차네트워킹 Ch.7 — 무선과 이동 네트워크 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자동차네트워킹 Ch.7 — 무선과 이동 네트워크 · 통합 해설</h1>
+<div class="intro">선이 없으면 무엇이 달라지나. <b>① 서로 안 들리는 상대가 있다(숨은 단말)</b> → Wi-Fi는 충돌을 감지하는 대신 피한다(CSMA/CA). <b>② 사람이 움직인다</b> → 4G는 내가 어디 있든 찾아 준다(HSS, 터널, 핸드오버). 기말고사에 매년 2~3문제, 특히 <b>CSMA/CA 타이밍도</b>가 나온다.</div><div class="key"><b>시간이 없으면</b> 13쪽(숨은 단말) → <b>22~25쪽(CSMA/CA)</b> → 26~27쪽(주소 3개) → 37~42쪽(LTE 부품) → 60~63쪽(indirect/direct) → 부록 기출 7문제.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 무선이 어려운 세 가지</a><b class="pt">7.1 소개</b><a href="#s1">1~5쪽 · Elements of a wireless network</a><a href="#s6">6~9쪽 · Wireless links, infrastructure / ad hoc, taxonomy</a><b class="pt">7.2 무선 링크</b><a href="#s11">11~12쪽 · Wireless Link Characteristics</a><a href="#s13">13쪽 · Hidden terminal problem</a><a href="#s14">14~16쪽 · CDMA</a><b class="pt">7.3 Wi-Fi (802.11)</b><a href="#s18">17~19쪽 · IEEE 802.11 Wireless LAN</a><a href="#s20">20~21쪽 · Channels, association, scanning</a><a href="#s22">22쪽 · 왜 충돌 감지를 못 하나</a><a href="#s23">23쪽 · CSMA/CA — 가장 중요한 쪽</a><a href="#s24">24~25쪽 · RTS / CTS</a><a href="#s26">26~28쪽 · 802.11 frame: addressing — 주소가 셋</a><a href="#s29">29쪽 · Mobility within same subnet</a><a href="#s30">30~31쪽 · Rate adaptation, power management</a><a href="#s32">32~33쪽 · Bluetooth</a><b class="pt">7.4 4G/5G</b><a href="#s35">34~36쪽 · 4G/5G cellular networks</a><a href="#s37">37~41쪽 · Elements of 4G LTE architecture</a><a href="#s42">42~45쪽 · Data / control plane, protocol stack, tunneling</a><a href="#s46">46~47쪽 · Associating with a BS, sleep modes</a><a href="#s48">48~50쪽 · Global cellular network, 5G</a><b class="pt">이동성</b><a href="#s52">51~54쪽 · What is mobility? 두 가지 접근</a><a href="#s55">55~59쪽 · Home / visited network, registration</a><a href="#s60">60~63쪽 · Indirect routing / Direct routing</a><a href="#s65">64~67쪽 · Mobility in 4G: 네 가지 일</a><a href="#s68">68~69쪽 · Handover between BSs</a><a href="#s70">70~71쪽 · Mobile IP, impact on higher layer protocols</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — CSMA/CA 타이밍도 · 2026 기말 4번</a><a href="#e2" class=apx>기출 — 여러 홉 무선 수율 · 숨은 단말을 피하며 최대로</a><a href="#e4" class=apx>기출 — LTE</a><a href="#e5" class=apx>기출 — MAC 프로토콜 비교 서술 · 2022 기말 4번, 2024 기말 4번 (각 20점)</a><a href="#e6" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 무선이 어려운 세 가지<small></small></h2>
+<div class="tw"><table><tr><th>문제</th><th>비유</th><th>대책</th></tr><tr><td>신호가 약해진다</td><td>멀어지면 목소리가 작아짐</td><td>느리게, 또박또박 (rate adaptation)</td></tr><tr><td>남의 신호가 섞인다</td><td>시끄러운 카페</td><td>CDMA, OFDM, 채널 나누기</td></tr><tr><td><b>서로 안 들린다</b></td><td>벽 너머 두 사람이 가운데 사람에게 동시에 말함</td><td>ACK, RTS/CTS</td></tr></table></div>
+<h2 id="s1">1~5쪽<small>Elements of a wireless network</small></h2>
+<div class="row"><div class="orig">wireless hosts: laptop, smartphone; may be stationary or mobile: wireless does not always mean mobility. base station: typically connected to wired network; relay - responsible for sending packets between wired network and wireless host(s) in its “area”: cell towers, 802.11 access points. wireless link: multiple access protocol coordinates link access; various data rates, transmission distance</div><div class="exp">부품은 셋: <b>단말, 기지국(AP), 무선 링크.</b></div></div>
+<h2 id="s6">6~9쪽<small>Wireless links, infrastructure / ad hoc, taxonomy</small></h2>
+<div class="row"><div class="orig">Characteristics of selected wireless links: 802.15 1 Mbps … 802.11ac 1300 Mbps. infrastructure mode: base station connects mobiles into wired network; handoff: mobile changes base station. ad hoc mode: no base stations; nodes can only transmit to other nodes within link coverage; nodes organize themselves into a network. taxonomy: infrastructure/no infrastructure × single hop/multiple hops: MANET, VANET</div><div class="exp">기지국이 있느냐, 몇 번 거치느냐로 나눈다.</div></div>
+<div class="tw"><table><tr><th></th><th>한 번에 (single hop)</th><th>여러 번 거쳐 (multi hop)</th></tr><tr><td>기지국 있음</td><td>Wi-Fi, 셀룰러</td><td>mesh net</td></tr><tr><td>기지국 없음</td><td>Bluetooth</td><td>MANET, <b>VANET</b>(차량끼리)</td></tr></table></div>
+<div class="note"><b>필기</b> ad hoc = <span class="hand">기지국 없이 기기끼리 네트워크 구성</span>. 맞다. VANET이 마지막 장 V2X로 이어진다.</div>
+<h2 id="s11">11~12쪽<small>Wireless Link Characteristics</small></h2>
+<div class="row"><div class="orig">decreased signal strength: radio signal attenuates as it propagates through matter (path loss). interference from other sources: 2.4 GHz shared by other devices. multipath propagation: radio signal reflects off objects ground, arriving at destination at slightly different times. SNR: signal-to-noise ratio. given physical layer: increase power -&gt; increase SNR-&gt;decrease BER. given SNR: choose physical layer that meets BER requirement, giving highest thruput. QAM256 (8 Mbps), QAM16 (4 Mbps), BPSK (1 Mbps)</div><div class="exp">신호가 좋으면 <b>한 번에 많은 비트</b>(QAM256), 나쁘면 <b>적게 확실히</b>(BPSK). 와이파이가 멀어지면 느려지는 이유다.</div></div>
+<div class="note"><b>필기</b> 이상적으로는 거리의 제곱, 실제로는 더 가파르게 약해진다는 메모와, 신호점 사이가 가까우면 오류가 잘 난다는 그림. 맞다.</div>
+<h2 id="s13">13쪽<small>Hidden terminal problem</small></h2>
+<div class="row"><div class="orig">Hidden terminal problem: B, A hear each other; B, C hear each other; A, C can not hear each other means A, C unaware of their interference at B. Signal attenuation: B, A hear each other; B, C hear each other; A, C can not hear each other interfering at B</div><div class="exp">이 장에서 가장 중요한 그림.</div></div>
+<figure><svg viewBox="0 0 565 150" style="max-width:565px" role="img"><g transform="translate(30,0)"><ellipse cx="120" cy="80" rx="148" ry="56" fill="#2563b8" fill-opacity=".09" stroke="#2563b8" stroke-opacity=".5"/><ellipse cx="380" cy="80" rx="148" ry="56" fill="#c0392b" fill-opacity=".09" stroke="#c0392b" stroke-opacity=".5"/><circle cx="120" cy="80" r="3.5" fill="#1a1a1a"/><text x="120" y="68" fill="#1a1a1a" font-size="16" text-anchor="middle" font-weight="700">A</text><circle cx="250" cy="80" r="3.5" fill="#1a1a1a"/><text x="250" y="68" fill="#1a1a1a" font-size="16" text-anchor="middle" font-weight="700">B</text><circle cx="380" cy="80" r="3.5" fill="#1a1a1a"/><text x="380" y="68" fill="#1a1a1a" font-size="16" text-anchor="middle" font-weight="700">C</text><line x1="130" y1="88" x2="229.0" y2="88.0" stroke="#2563b8" stroke-width="2.4" stroke-dasharray=""/><polygon points="238.0,88.0 229.0,92.5 229.0,83.5" fill="#2563b8"/><line x1="370" y1="88" x2="271.0" y2="88.0" stroke="#c0392b" stroke-width="2.4" stroke-dasharray=""/><polygon points="262.0,88.0 271.0,83.5 271.0,92.5" fill="#c0392b"/><text x="250" y="112" fill="#2f7d4a" font-size="13" text-anchor="middle" font-weight="700">여기서 충돌</text><text x="120" y="16" fill="#2563b8" font-size="12" text-anchor="middle" font-weight="400">A가 들리는 범위</text><text x="380" y="16" fill="#c0392b" font-size="12" text-anchor="middle" font-weight="400">C가 들리는 범위</text></g></svg><figcaption>A와 C는 서로 조용하다고 생각하지만, B에서 부딪힌다</figcaption></figure>
+<div class="key"><b>정리</b> 충돌은 <b>보내는 쪽이 아니라 받는 쪽에서</b> 일어난다. 이 한 줄이 무선 문제를 푸는 열쇠다.</div>
+<h2 id="s14">14~16쪽<small>CDMA</small></h2>
+<div class="row"><div class="orig">unique “code” assigned to each user; i.e., code set partitioning: all users share same frequency, but each user has own “chipping” sequence; allows multiple users to “coexist” and transmit simultaneously with minimal interference (if codes are “orthogonal”). encoded signal = (original data) X (chipping sequence). decoding: inner-product of encoded signal and chipping sequence</div><div class="exp"><b>한 방에서 동시에 말하되 각자 다른 언어로.</b> 내가 아는 언어만 또렷이 들린다.</div></div>
+<div class="sol"><div class="solh">숫자로</div>코드 A = (1, 1), B = (1, −1): 곱해서 더하면 0(직교).<br>A가 +1, B가 −1을 보낸다: (1,1) + (−1,1) = (0, 2)가 공중에 섞인다.<br>A 코드로 풀기: (0×1+2×1)/2 = <b>+1</b>. B 코드로: (0×1−2×1)/2 = <b>−1</b>. 섞여도 갈라진다.</div>
+<h2 id="s18">17~19쪽<small>IEEE 802.11 Wireless LAN</small></h2>
+<div class="row"><div class="orig">802.11b: 2.4-5 GHz unlicensed spectrum, up to 11 Mbps. 802.11a: 5-6 GHz, up to 54 Mbps. 802.11g: up to 54 Mbps. 802.11n: multiple antennae, up to 200 Mbps. all use CSMA/CA for multiple access; all have base-station and ad-hoc network versions. Basic Service Set (BSS) (aka “cell”): wireless hosts, access point (AP)</div><div class="exp"><b>BSS = AP 하나와 거기 붙은 기기들.</b></div></div>
+<h2 id="s20">20~21쪽<small>Channels, association, scanning</small></h2>
+<div class="row"><div class="orig">802.11b: 2.4GHz-2.485GHz spectrum divided into 11 channels. interference possible: channel can be same as that chosen by neighboring AP! host: must associate with an AP: scans channels, listening for beacon frames containing AP’s name (SSID) and MAC address; selects AP; may perform authentication; will typically run DHCP. passive scanning: beacon frames sent from APs → association Request → Response. active scanning: Probe Request frame broadcast from H1 → Probe Response → association Request → Response</div><div class="exp"><b>passive</b> = AP가 외치는 걸 듣는다, <b>active</b> = 내가 "누구 있어요?"라고 묻는다. 그다음 연결(association)하고 DHCP로 IP를 받는다.</div></div>
+<h2 id="s22">22쪽<small>왜 충돌 감지를 못 하나</small></h2>
+<div class="row"><div class="orig">802.11: CSMA - sense before transmitting. no collision detection! difficult to receive (sense collisions) when transmitting due to weak received signals (fading); can’t sense all collisions in any case: hidden terminal, fading. goal: avoid collisions: CSMA/C(ollision)A(voidance)</div><div class="exp">이유 두 가지: ① <b>내 목소리가 너무 커서</b> 남의 소리가 안 들린다 ② 들을 수 있어도 <b>숨은 단말</b>은 못 듣는다.</div></div>
+<div class="note"><b>필기</b> 두 이유를 모두 적었다. 기말 서술형의 답이다.</div>
+<h2 id="s23">23쪽<small>CSMA/CA — 가장 중요한 쪽</small></h2>
+<div class="row"><div class="orig">802.11 sender: 1 if sense channel idle for DIFS then transmit entire frame (no CD). 2 if sense channel busy then start random backoff time; timer counts down while channel idle; transmit when timer expires; if no ACK, increase random backoff interval, repeat 2. 802.11 receiver: if frame received OK, return ACK after SIFS (ACK needed due to hidden terminal problem)</div><div class="exp">충돌을 못 보니 <b>미리 조심하고, 받았다는 답을 꼭 받는다.</b></div></div>
+<div class="sol"><div class="solh">규칙 다섯 줄</div>① 비어 있으면 <b>DIFS</b>만큼 더 확인하고 보낸다<br>② 바쁘면 <b>난수(backoff)</b>를 하나 뽑는다<br>③ 비어 있을 때만 숫자를 줄이고, <b>누가 보내면 멈췄다가 이어서</b> 센다(다시 뽑지 않는다)<br>④ 0이 되면 끝까지 보낸다<br>⑤ 받은 쪽은 <b>SIFS</b> 뒤 ACK. ACK가 없으면 충돌로 보고 <b>범위를 두 배</b>로 늘려 다시</div>
+<div class="fig"><b>SIFS가 DIFS보다 짧은 이유</b> ACK가 <b>새치기</b>할 수 있게 하려고. 다른 사람들이 DIFS를 다 기다리기 전에 ACK가 먼저 나간다.</div>
+<div class="note"><b>필기</b> 비었으면 DIFS → 전송 → SIFS → ACK, 바쁘면 DIFS + backoff. 맞다.</div>
+<h2 id="s24">24~25쪽<small>RTS / CTS</small></h2>
+<div class="row"><div class="orig">idea: allow sender to “reserve” channel rather than random access of data frames: avoid collisions of long data frames. sender first transmits small request-to-send (RTS) packets to BS using CSMA; RTSs may still collide with each other (but they’re short). BS broadcasts clear-to-send CTS in response to RTS. CTS heard by all nodes: sender transmits data frame, other stations defer transmissions</div><div class="exp"><b>"저 말해도 돼요?" "A 씨 말하세요, 나머지는 조용."</b> 숨은 단말도 AP의 CTS는 들으니 멈춘다.</div></div>
+<div class="exam"><b>항상 쓰지 않는 이유</b> 짧은 데이터면 예약하는 비용이 더 크다. 그래서 <b>긴 프레임일 때만</b> 쓴다.</div>
+<h2 id="s26">26~28쪽<small>802.11 frame: addressing — 주소가 셋</small></h2>
+<div class="row"><div class="orig">Address 1: MAC address of wireless host or AP to receive this frame. Address 2: MAC address of wireless host or AP transmitting this frame. Address 3: MAC address of router interface to which AP is attached. Address 4: used only in ad hoc mode. H1 → AP: AP MAC addr, H1 MAC addr, R1 MAC addr (802.11 frame). AP → R1: R1 MAC addr (dest), H1 MAC addr (source) (802.3 frame). duration of reserved transmission time (RTS/CTS), frame seq # (for RDT), frame type (RTS, CTS, ACK, data)</div><div class="exp">Ethernet은 2개인데 Wi-Fi는 3개.</div></div>
+<div class="tw"><table><tr><th></th><th>주소 1 (받는 쪽)</th><th>주소 2 (보내는 쪽)</th><th>주소 3 (라우터)</th></tr><tr><td>H1 → AP (802.11)</td><td>AP</td><td>H1</td><td>R1</td></tr><tr><td>AP → R1 (802.3)</td><td>도착 R1</td><td>출발 <b>H1</b></td><td>–</td></tr></table></div>
+<div class="sol"><div class="solh">왜 셋이나</div>Ethernet의 스위치는 투명해서 주소에 안 나온다. 하지만 무선에서는 <b>AP를 콕 집어</b> 보내야 하니 AP 주소가 하나 더 든다. 주소 3이 있어야 AP가 유선 쪽 목적지를 안다.</div>
+<div class="exam"><b>시험</b> <b>2024 기말 5번</b>. 802.3의 출발 주소는 AP가 아니라 <b>H1</b>이다. AP는 다리(bridge)라 자기 이름을 남기지 않는다.</div>
+<h2 id="s29">29쪽<small>Mobility within same subnet</small></h2>
+<div class="row"><div class="orig">H1 remains in same IP subnet: IP address can remain same. switch: which AP is associated with H1? self-learning: switch will see frame from H1 and “remember” which switch port can be used to reach H1</div><div class="exp">같은 서브넷 안에서 AP만 바뀌면 IP는 그대로다. 스위치가 <b>새 프레임을 보고 위치를 고쳐</b> 적는다(Ch.6).</div></div>
+<h2 id="s30">30~31쪽<small>Rate adaptation, power management</small></h2>
+<div class="row"><div class="orig">base station, mobile dynamically change transmission rate as mobile moves, SNR varies. 1. SNR decreases, BER increase as node moves away from base station 2. When BER becomes too high, switch to lower transmission rate but with lower BER. node-to-AP: “I am going to sleep until next beacon frame”; beacon frame: contains list of mobiles with AP-to-mobile frames waiting to be sent</div><div class="exp"><b>자다가 beacon 때만 깨서</b> "내 거 왔어요?" 확인한다. 없으면 다시 잔다.</div></div>
+<h2 id="s32">32~33쪽<small>Bluetooth</small></h2>
+<div class="row"><div class="orig">less than 10 m diameter, replacement for cables; ad hoc: no infrastructure; 2.4-2.5 GHz ISM radio band, up to 3 Mbps; master polls clients. TDM, 625 μsec slot; FDM: sender uses 79 frequency channels in known, pseudo-random order slot-to-slot (spread spectrum); parked mode; bootstrapping: nodes self-assemble into piconet</div><div class="exp">master 하나가 차례를 준다(polling). 채널을 <b>계속 옮겨 다녀서</b>(frequency hopping) 방해를 피한다.</div></div>
+<div class="note"><b>필기</b> master 1대에 최대 7 client. 맞다(활성 상태 기준).</div>
+<h2 id="s35">34~36쪽<small>4G/5G cellular networks</small></h2>
+<div class="row"><div class="orig">the solution for wide-area mobile Internet. 4G: Long-Term Evolution (LTE) standard, 3GPP. similarities to wired Internet: edge/core distinction; global cellular network: a network of networks; widespread use of protocols we’ve studied. differences: different wireless link layer; mobility as a 1st class service; user “identity” (via SIM card); business model: “home network” versus roaming on visited nets</div><div class="exp">Wi-Fi와 가장 큰 차이: <b>움직이는 것이 기본</b>이고, <b>SIM으로 내가 누구인지</b> 안다.</div></div>
+<h2 id="s37">37~41쪽<small>Elements of 4G LTE architecture</small></h2>
+<div class="row"><div class="orig">Mobile device (UE): 64-bit International Mobile Subscriber Identity (IMSI), stored on SIM card. Base station (eNode-B): manages wireless radio resources, mobile devices in its coverage area (“cell”); active role in user mobility. Home Subscriber Service (HSS): stores info about mobile devices for which the HSS’s network is their “home network”. Serving Gateway (S-GW), PDN Gateway (P-GW): lie on data path from mobile to/from Internet; P-GW: gateway to mobile cellular network, provides NAT services. Mobility Management Entity (MME): device authentication coordinated with mobile home network HSS; device handover between cells; tracking/paging device location; path (tunneling) setup from mobile device to P-GW</div><div class="exp">부품 여섯 개의 이름과 역할.</div></div>
+<div class="tw"><table><tr><th>이름</th><th>비유</th><th>하는 일</th><th>평면</th></tr><tr><td><b>UE</b></td><td>손님</td><td>단말. SIM에 IMSI</td><td>–</td></tr><tr><td><b>eNode-B</b></td><td>프런트</td><td>무선 자원 관리, 핸드오버</td><td>둘 다</td></tr><tr><td><b>MME</b></td><td>매니저</td><td>인증, 위치 추적, 터널 설정</td><td><b>제어</b></td></tr><tr><td><b>HSS</b></td><td>회원 명부</td><td>가입자 정보 (home에 있음)</td><td><b>제어</b></td></tr><tr><td><b>S-GW</b></td><td>건물 안 물류센터</td><td>기지국과 P-GW 사이 전달</td><td><b>데이터</b></td></tr><tr><td><b>P-GW</b></td><td>정문</td><td>인터넷 출입구, IP 할당, NAT</td><td><b>데이터</b></td></tr></table></div>
+<div class="exam"><b>시험</b> 2026 기말 3번 (a)가 이 표다. <b>M·H = 제어, S·P = 데이터</b>로 외운다.</div>
+<h2 id="s42">42~45쪽<small>Data / control plane, protocol stack, tunneling</small></h2>
+<div class="row"><div class="orig">control plane: new protocols for mobility management, security, authentication. data plane: extensive use of tunneling to facilitate mobility. LTE link layer protocols: Packet Data Convergence: header compression, encryption; Radio Link Control: fragmentation/reassembly, reliable data transfer; Medium Access: requesting, use of radio transmission slots. downstream channel: FDM, TDM within frequency channel (OFDM); each active mobile device allocated two or more 0.5 ms time slots over 12 frequencies. tunneling: mobile datagram encapsulated using GPRS Tunneling Protocol (GTP), sent inside UDP datagram to S-GW; S-GW re-tunnels datagrams to P-GW; supporting mobility: only tunneling endpoints change when mobile user moves</div><div class="exp"><b>터널</b> = 내 패킷을 다른 봉투에 한 번 더 싸서 보내기. 내가 옮기면 <b>겉봉투 주소만</b> 고치면 되니 속 패킷과 내 IP는 그대로다.</div></div>
+<div class="note"><b>필기</b> OFDM 그림: 한 주파수의 꼭대기에서 다른 주파수들은 0이 된다. 그래서 겹쳐 놓아도 서로 방해하지 않는다. 맞다. 3G CDMA → 4G OFDM도 맞다.</div>
+<h2 id="s46">46~47쪽<small>Associating with a BS, sleep modes</small></h2>
+<div class="row"><div class="orig">1. BS broadcasts primary synch signal every 5 ms on all frequencies 2. mobile finds a primary synch signal, then locates 2nd synch signal; finds info broadcast by BS: channel bandwidth, configurations, cellular carrier info 3. mobile selects which BS to associate with 4. more steps still needed to authenticate, establish state, set up data plane. light sleep: after 100’s msec of inactivity; deep sleep: after 5-10 secs of inactivity</div><div class="exp">폰을 켜면 신호 찾기 → 정보 읽기 → 기지국 고르기 → 인증. 안 쓰면 얕은 잠, 깊은 잠.</div></div>
+<h2 id="s48">48~50쪽<small>Global cellular network, 5G</small></h2>
+<div class="row"><div class="orig">home network HSS: identify & services info, while in home network and roaming. all IP: carriers interconnect with each other, and public internet at exchange points. 5G goal: 10x increase in peak bitrate, 10x decrease in latency, 100x increase in traffic capacity over 4G. 5G NR: two frequency bands: FR1 (450 MHz–6 GHz) and FR2 (24 GHz–52 GHz): millimeter wave frequencies; not backwards-compatible with 4G; MIMO: multiple directional antennae. millimeter wave: much higher data rates, but over shorter distances: pico-cells: 10-100 m</div><div class="exp">5G의 mmWave는 <b>빠르지만 멀리 못 간다.</b> 그래서 작은 기지국을 촘촘히 깔아야 한다.</div></div>
+<h2 id="s52">51~54쪽<small>What is mobility? 두 가지 접근</small></h2>
+<div class="row"><div class="orig">spectrum of mobility: no mobility ~ high mobility (passing through multiple access point while maintaining ongoing connections). let routing handle it: routers advertise permanent address of mobile-nodes-in-residence via usual routing table exchange: not scalable to millions of mobiles. let end-systems handle it: indirect routing: communication from correspondent to mobile goes through home agent, then forwarded to remote; direct routing: correspondent gets foreign address of mobile, sends directly to mobile</div><div class="exp">사람이 움직일 때마다 전 세계 라우터 표를 고칠 수는 없다. 그래서 <b>끝에서</b> 해결한다.</div></div>
+<h2 id="s55">55~59쪽<small>Home / visited network, registration</small></h2>
+<div class="row"><div class="orig">How do you contact a mobile friend? search all phone books? call her parents? home network: (paid) service plan with cellular provider; home network HSS stores identify & services info. visited network: any network other than your home network. ISP/WiFi: no notion of global “home”. Registration: mobile associates with visited mobility manager; visited mobility manager registers mobile’s location with home HSS. end result: visited mobility manager knows about mobile; home HSS knows location of mobile</div><div class="exp">이사가 잦은 친구를 찾는 가장 쉬운 방법: <b>부모님께 전화.</b> 친구가 옮길 때마다 부모님께만 알리면 된다. 부모님 = home network.</div></div>
+<div class="note"><b>필기</b> 방문한 곳이 내 위치를 home의 HSS에 보고. 맞다.</div>
+<h2 id="s60">60~63쪽<small>Indirect routing / Direct routing</small></h2>
+<div class="row"><div class="orig">indirect: correspondent uses home address as datagram destination address; home gateway receives datagram, forwards (tunnels) to remote gateway; visited gateway router forwards to mobile; visited gateway router forwards reply to correspondent via home network (4a) or directly (4b). triangle routing: inefficient when correspondent and mobile are in same network. mobile moves among visited networks: transparent to correspondent! on-going (e.g., TCP) connections between correspondent and mobile can be maintained! direct: correspondent contacts home HSS, gets mobile’s visited network; addresses datagram to visited network address. overcomes triangle routing inefficiencies; non-transparent to correspondent</div><div class="exp">집을 거치느냐, 직접 가느냐.</div></div>
+<div class="tw"><table><tr><th></th><th>Indirect (간접)</th><th>Direct (직접)</th></tr><tr><td>방법</td><td>항상 <b>집을 거쳐</b> 전달</td><td>집에 <b>주소를 물어보고</b> 직접</td></tr><tr><td>비유</td><td>부모님 댁으로 택배를 보내면 다시 부쳐 줌</td><td>부모님께 새 주소를 물어 직접 부침</td></tr><tr><td>장점</td><td>상대는 내가 옮긴 줄도 모름, TCP 유지</td><td>빠르다</td></tr><tr><td>단점</td><td><b>triangle routing</b> (돌아감)</td><td>상대가 신경 써야 함, 또 옮기면 복잡</td></tr></table></div>
+<div class="note"><b>필기</b> 두 방식의 흐름과 장단점을 정리해 붙였다. 맞다.</div>
+<h2 id="s65">64~67쪽<small>Mobility in 4G: 네 가지 일</small></h2>
+<div class="row"><div class="orig">1 base station association: mobile provides IMSI. 2 control-plane configuration: MME, home HSS establish control-plane state - mobile is in visited network. 3 data-plane configuration: MME configures forwarding tunnels for mobile; visited, home network establish tunnels from home P-GW to mobile. 4 mobile handover: mobile device changes its point of attachment to visited network. S-GW to BS tunnel: when mobile changes base stations, simply change endpoint IP address of tunnel. S-GW to home P-GW tunnel: implementation of indirect routing. tunneling via GTP</div><div class="exp"><b>붙는다 → 신고한다 → 터널을 판다 → 옮기면 터널 끝을 바꾼다.</b></div></div>
+<div class="note"><b>필기</b> ② 폰 → 방문지 BS → 방문지 MME → HSS로 연락 → 내 위치 전달. 맞다.</div>
+<h2 id="s68">68~69쪽<small>Handover between BSs</small></h2>
+<div class="row"><div class="orig">1 current (source) BS selects target BS, sends Handover Request message to target BS 2 target BS pre-allocates radio time slots, responds with HR ACK with info for mobile 3 source BS informs mobile of new BS: handover looks complete to mobile 4 source BS stops sending datagrams to mobile, instead forwards to new BS 5 target BS informs MME that it is new BS for mobile; MME instructs S-GW to change tunnel endpoint 6 target BS ACKs back to source BS: handover complete 7 mobile’s datagrams now flow through new tunnel from target BS to S-GW</div><div class="exp">통화하며 달리는 차 안에서 벌어지는 일.</div></div>
+<div class="sol"><div class="solh">이어달리기로</div>① 원래 기지국이 다음 주자를 고른다 ② 다음 주자가 자리를 비워 둔다 ③ "이제 저쪽으로 가" ④ 넘어가는 동안 온 패킷은 원래 기지국이 <b>대신 전달</b> ⑤ MME에 보고 → S-GW가 터널 끝을 바꿈 ⑥ 원래 기지국은 손 뗌 ⑦ 새 길로 정상 통신</div>
+<h2 id="s70">70~71쪽<small>Mobile IP, impact on higher layer protocols</small></h2>
+<div class="row"><div class="orig">mobile IP architecture standardized ~20 years ago [RFC 5944], did not see wide deployment/use. indirect routing to node (via home network) using tunnels; mobile IP home agent: combined roles of 4G HSS and home P-GW; mobile IP foreign agent: combined roles of 4G MME and S-GW. logically, impact should be minimal … but performance-wise: packet loss/delay due to bit-errors and handover loss; TCP interprets loss as congestion, will decrease congestion window un-necessarily; delay impairments for real-time traffic; bandwidth a scarce resource for wireless links</div><div class="exp"><b>TCP의 오해</b>: 무선에서 잡음 때문에 깨진 것을 "길이 막혔구나"로 알고 속도를 줄인다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 슬라이드의 "bandwidth a <b>scare</b> resource"는 <b>scarce</b>(부족한)의 오타다.</div>
+<h2 id="e1">기출 — CSMA/CA 타이밍도<small>2026 기말 4번</small></h2>
+<div class="sol"><div class="solh">문제</div>A가 전송 중이고 B, C, D가 대기. C가 보내는 동안 E에 새 프레임이 생긴다. 난수(뽑는 순서대로): B 12, 4 / C 3 / D 7, 5, 9 / E 4, 12. 충돌하면 CW를 두 배로. 전송 순서는?</div>
+<div class="tw"><table><tr><th>구간 (앞에 DIFS)</th><th>B</th><th>C</th><th>D</th><th>E</th><th>결과</th></tr><tr><td>시작</td><td>12</td><td><b>3</b></td><td>7</td><td>–</td><td>3칸 뒤 <b>C 전송</b></td></tr><tr><td>C 다음</td><td>9</td><td>–</td><td><b>4</b></td><td><b>4</b></td><td>4칸 뒤 D, E <b>충돌</b></td></tr><tr><td>1차 충돌 뒤</td><td><b>5</b></td><td>–</td><td>새로 <b>5</b></td><td>새로 12</td><td>5칸 뒤 B, D <b>충돌</b></td></tr><tr><td>2차 충돌 뒤</td><td>새로 <b>4</b></td><td>–</td><td>새로 9</td><td>7</td><td>4칸 뒤 <b>B 전송</b></td></tr><tr><td>B 다음</td><td>–</td><td>–</td><td>5</td><td><b>3</b></td><td>3칸 뒤 <b>E 전송</b></td></tr><tr><td>E 다음</td><td>–</td><td>–</td><td><b>2</b></td><td>–</td><td>2칸 뒤 <b>D 전송</b></td></tr></table></div>
+<div class="sol"><div class="solh">답</div><b>A → C → (D, E 충돌) → (B, D 충돌) → B → E → D</b><br>성공할 때마다 SIFS + ACK, 충돌이면 ACK 없음. CW: D와 E는 1차 뒤 31, B는 2차 뒤 31, D는 두 번 부딪혀 63.</div>
+<div class="exam"><b>틀리기 쉬운 곳</b> <b>안 부딪힌 사람은 새로 뽑지 않는다.</b> 남은 숫자를 이어서 센다. 그리고 충돌해도 CD가 없으니 <b>끝까지</b> 보낸다(그림에서 충돌 막대 길이를 줄이면 틀린다).</div>
+<h2 id="e2">기출 — 여러 홉 무선 수율<small>숨은 단말을 피하며 최대로</small></h2>
+<div class="sol"><div class="solh">푸는 법</div>받는 노드 옆에 <b>다른 송신자가 없으면</b> 성공. 옆 노드까지만 들린다고 보고, 동시에 보낼 수 있는 쌍을 칸마다 고른다.</div>
+<h3>2023 기말 6번 — A–B–C–D–E–F 한 줄</h3>
+<div class="tw"><table><tr><th>슬롯</th><th>1</th><th>2</th><th>3</th></tr><tr><td>A → F 계속</td><td>A→B, D→E</td><td>B→C, E→F</td><td>C→D</td></tr></table></div>
+<div class="sol"><div class="solh">A → F</div>3칸 주기로 한 개씩 도착 → <b>1/3 msgs/slot</b>. B→C와 D→E를 같이 하면 C가 D의 신호도 들어 충돌하니 더 줄일 수 없다.</div>
+<div class="tw"><table><tr><th>슬롯</th><th>1</th><th>2</th></tr><tr><td>C → A, D → F</td><td>C→B, D→E</td><td>B→A, E→F</td></tr></table></div>
+<div class="sol"><div class="solh">C → A와 D → F</div>2칸에 두 개 도착 → <b>1 msgs/slot</b>, 3배. 서로 등을 돌리고 있어 방해하지 않는다.</div>
+<h3>2022 기말 6번 — A–B–C–D, A → B와 D → C</h3>
+<div class="sol"><div class="solh">풀이</div><b>ACK 없음</b>: B 옆의 송신자는 A뿐, C 옆은 D뿐 → 동시에 가능 → <b>2 msgs/slot</b><br><b>ACK 있음</b>: 첫 칸에 데이터 둘, 둘째 칸에 ACK 둘(B→A, C→D도 서로 방해 없음) → 2칸에 2개 → <b>1 msgs/slot</b></div>
+<div class="only"><b>필기·자료 바로잡기</b> 공식 풀이는 ACK가 있을 때 <b>2/3</b>로 적었다. B와 C가 서로 들려서 ACK를 따로 보낸다고 본 것이다(3칸에 2개). 하지만 문제가 "가상의 제어기가 최적으로 정한다, 충돌은 <b>수신</b> 쪽에서만"이라고 했으니 ACK 두 개는 동시에 보낼 수 있고, 답은 1이 맞다. 시험에서는 가정을 적는 게 안전하다.</div>
+<h2 id="e4">기출 — LTE<small></small></h2>
+<h3>2022 기말 7번 — 자원 할당과 공평성</h3>
+<div class="sol"><div class="solh">문제</div>전부 쓰면 A 8, B 4, C 2, D 1 Mbps. (a) 네 단말의 속도가 같도록 나눌 때 (b) 칸을 똑같이 나눌 때 기지국 평균 전송률</div>
+<div class="sol"><div class="solh">(a)</div>칸 비율은 속도의 역수: 1 : 2 : 4 : 8 (합 15). 각자 8/15 Mbps → 합 <b>32/15 = 2.13 Mbps</b></div>
+<div class="sol"><div class="solh">(b)</div>각자 1/4씩: 2 + 1 + 0.5 + 0.25 = <b>3.75 Mbps</b></div>
+<div class="sol"><div class="solh">비교</div>(a)는 <b>속도가 공평</b>하지만 느린 D가 칸의 절반 넘게 써서 전체가 느리다. (b)는 <b>시간이 공평</b>하고 전체 수율이 1.76배지만 A가 D의 8배를 받는다. 수율과 공평성은 맞바꾸는 관계.</div>
+<h3>2026 기말 3번 — 로밍</h3>
+<div class="sol"><div class="solh">(b) 인증과 데이터 경로</div>① 방문한 망의 eNB에 attach ② 방문지 <b>MME가 home HSS에</b> 인증과 가입 정보를 요청 ③ 통과하면 MME가 터널 설정 ④ 데이터: UE → eNB → S-GW → P-GW → 인터넷. P-GW가 home에 있으면 <b>home-routed</b>, 방문지에 있으면 <b>local breakout</b>.</div>
+<div class="sol"><div class="solh">(c) Mobile IP로 보면</div>home P-GW(+HSS) ≈ <b>home agent</b>, 방문지의 S-GW(+MME) ≈ <b>foreign agent</b> 역할. 상대 → UE의 원래 주소 → home P-GW → <b>터널</b> → 방문지 S-GW → eNB → UE. 즉 <b>indirect routing</b>이고, 상대는 UE가 해외에 있는지 모른다.</div>
+<h2 id="e5">기출 — MAC 프로토콜 비교 서술<small>2022 기말 4번, 2024 기말 4번 (각 20점)</small></h2>
+<div class="tw"><table><tr><th></th><th>ALOHA</th><th>CSMA</th><th>CSMA/CD (Ethernet)</th><th>CSMA/CA (Wi-Fi)</th></tr><tr><td>보내기 전</td><td>그냥 보냄</td><td><b>듣는다</b></td><td>듣는다</td><td>듣는다 + DIFS</td></tr><tr><td>바쁘면</td><td>–</td><td>기다림</td><td>빌 때까지 기다림</td><td><b>난수 backoff</b></td></tr><tr><td>보내는 중</td><td>–</td><td>–</td><td><b>충돌 감지, 즉시 중단 + jam</b></td><td>감지 못 함, 끝까지</td></tr><tr><td>성공 확인</td><td>–</td><td>–</td><td>필요 없음 (충돌이 없었으면 성공)</td><td><b>ACK</b></td></tr><tr><td>난수는 언제</td><td>충돌 뒤</td><td>충돌 뒤</td><td><b>충돌 뒤</b></td><td><b>충돌 전에 미리</b></td></tr></table></div>
+<div class="sol"><div class="solh">근본 차이 (답안)</div>유선은 신호가 덜 약해져 보내면서도 충돌을 알 수 있다 → <b>감지하고 빨리 끊는 것</b>이 이득. 무선은 내 신호가 훨씬 세고 숨은 단말이 있어 감지할 수 없다 → <b>미리 피하고 ACK로 확인</b>한다.</div>
+<h3>2024 기말 5번 — Bridge와 MAC 주소</h3>
+<div class="sol"><div class="solh">답</div>AP(bridge)는 <b>802.11과 802.3 사이의 통역</b>이다. 두 링크의 MAC/PHY를 모두 갖고 프레임을 바꿔 준다. A = AP, B = H1, C = R1 / D = R1, E = H1</div>
+<h2 id="e6">한 장 요약<small></small></h2>
+<details class="q"><summary>숨은 단말 문제란?</summary><div>서로 신호가 닿지 않는 두 송신자가 채널이 비었다고 믿고 동시에 보내 가운데 수신자에게서 충돌하는 것. RTS/CTS로 줄인다.</div></details>
+<details class="q"><summary>Wi-Fi에는 ACK가 있고 Ethernet에는 없는 이유?</summary><div>무선은 오류가 많고 송신자가 충돌을 알 수 없어 받았다는 확인이 필요하다.</div></details>
+<details class="q"><summary>handover 때 IP가 안 바뀌는 이유?</summary><div>S-GW가 터널의 끝 주소만 새 기지국으로 바꾸고, 안의 패킷과 UE의 IP는 그대로 두기 때문.</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Chapter 7 강의자료 71쪽(교재 Kurose & Ross 슬라이드를 줄여 옮김). 쪽 번호는 PDF 순서이고 50쪽부터는 인쇄된 번호보다 1 크다. 손글씨는 같은 자료의 수강생 필기에서 옮겼고 작은 글씨는 뜻만 적었다. 기출은 2022·2023·2024·2026 기말(2026은 복원본).</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 71쪽 scare → scarce. 공식 풀이: 2022 기말 6번 ACK가 있을 때 2/3 → 1. 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>

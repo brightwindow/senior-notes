@@ -28,6 +28,7 @@
 | 자동차네트워킹 | Ch.4 네트워크 계층 (데이터 평면) | 서브넷 나누기, 스케줄링, NAT, OpenFlow. 중간·기말 기출 8문제 |
 | 자동차네트워킹 | Ch.5 네트워크 계층 (제어 평면) | Dijkstra, Distance Vector, BGP, SDN. 중간·기말 기출 4문제 |
 | 자동차네트워킹 | Ch.6 링크 계층과 LAN | ALOHA 효율 유도, CSMA/CD, ARP, 스위치 self-learning. 기말 기출 6문제 |
+| 자동차네트워킹 | Ch.7 무선과 이동 네트워크 | CSMA/CA 타이밍도, 숨은 단말, LTE, 핸드오버. 기말 기출 7문제 |
 
 ---
 
