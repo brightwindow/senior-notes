@@ -36,6 +36,8 @@
 | 자료구조 | Ch.3 리스트, 스택, 큐 | ADT, 연결 리스트 코드, 후위 표기, 원형 큐. 1차 모의 5문제 |
 | 자료구조 | Ch.4-1 트리, BST, AVL | BST 코드, 네 가지 회전, AVL에 16개 넣기. 2차 1·2번 |
 | 자료구조 | Ch.4-2 Splay 트리와 B-트리 | zig-zig, 분할 상환, 디스크와 B-tree 계산. 2차 3·4번 |
+| 자료구조 | Ch.5 해싱 | 해시 함수, chaining, probing 세 가지, rehashing |
+| 자료구조 | Ch.6 우선순위 큐와 힙 | percolate up/down, buildHeap이 O(N)인 이유 |
 
 ---
 
