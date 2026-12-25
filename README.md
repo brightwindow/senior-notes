@@ -29,6 +29,8 @@
 | 자동차네트워킹 | Ch.5 네트워크 계층 (제어 평면) | Dijkstra, Distance Vector, BGP, SDN. 중간·기말 기출 4문제 |
 | 자동차네트워킹 | Ch.6 링크 계층과 LAN | ALOHA 효율 유도, CSMA/CD, ARP, 스위치 self-learning. 기말 기출 6문제 |
 | 자동차네트워킹 | Ch.7 무선과 이동 네트워크 | CSMA/CA 타이밍도, 숨은 단말, LTE, 핸드오버. 기말 기출 7문제 |
+| 자동차네트워킹 | IVN 차량 내부 네트워크 | CAN 비트 경쟁, LIN, FlexRay, MOST, 차량용 이더넷과 TSN. 기말 기출 4문제 |
+| 자동차네트워킹 | V2X 차량과 모든 것의 통신 | beacon, 802.11p, Uu와 PC5, DSRC와 C-V2X 비교. 기말 기출 2문제 |
 
 ---
 

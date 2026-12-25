@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차네트워킹 V2X — 차량과 모든 것의 통신 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자동차네트워킹 V2X — 차량과 모든 것의 통신 · 통합 해설</h1>
+<div class="intro">차가 <b>다른 차, 신호등, 보행자, 인터넷</b>과 직접 말하는 기술. 두 갈래가 있다. Wi-Fi를 고친 <b>DSRC/WAVE(802.11p)</b>와 휴대폰망을 고친 <b>C-V2X(LTE-V2X, NR-V2X)</b>. 계산은 거의 없고 <b>"왜 이렇게 하나"</b>를 묻는 서술형으로 매년 한 문제씩 나온다.</div><div class="key"><b>시간이 없으면</b> 11~14쪽(V2X의 특성) → <b>16쪽(beacon)</b> → 21~22쪽(802.11p MAC) → <b>30~31쪽(Uu와 PC5)</b> → 부록 기출 2문제.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 V2X의 식구들</a><b class="pt">왜 필요한가</b><a href="#s1">1~4쪽 · Road Transportation Problems</a><a href="#s5">5~7쪽 · Passive, Active, Cooperative Safety</a><a href="#s8">8쪽 · Frequency Allocation</a><a href="#s9">9~10쪽 · V2V and V2I, safety applications</a><b class="pt">V2X의 특성</b><a href="#s11">11~12쪽 · V2X의 특성 ① 방송, 위치 기반</a><a href="#s13">13쪽 · V2X의 특성 ② 금방 끊어진다</a><a href="#s14">14쪽 · V2X의 특성 ③ 밀도가 들쭉날쭉</a><a href="#s15">15쪽 · SAE and ETSI Messages</a><a href="#s16">16~17쪽 · SAE J2735 BSM — beacon</a><b class="pt">DSRC/WAVE (802.11p)</b><a href="#s18">18쪽 · WAVE Protocol Stack</a><a href="#s19">19~20쪽 · 복습: 802.11 DCF, exponential backoff</a><a href="#s21">21쪽 · IEEE 802.11p MAC</a><a href="#s22">22쪽 · 802.11e EDCA — 우선순위</a><a href="#s23">23쪽 · 802.11p PHY</a><b class="pt">C-V2X</b><a href="#s24">24~26쪽 · 3GPP와 성능 요구</a><a href="#s27">27~28쪽 · V2X network architecture, LTE-V2X and NR-V2X</a><a href="#s29">29쪽 · Resource Allocation and Synchronization</a><a href="#s30">30~31쪽 · Uu와 PC5 — 시험에 나온 쪽</a><b class="pt">비교</b><a href="#s32">32~34쪽 · DSRC와 C-V2X 비교</a><a href="#s35">35~38쪽 · 실험 결과</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — V2X 특성과 beacon · 2026 기말 5번 (복원본)</a><a href="#e2" class=apx>기출 — PC5와 Uu · 2024 기말 6번, 15점</a><a href="#e4" class=apx>한 장 요약 · 서술형</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 V2X의 식구들<small></small></h2>
+<div class="tw"><table><tr><th>이름</th><th>상대</th><th>예</th></tr><tr><td>V2V</td><td>차 ↔ 차</td><td>급정거 알림</td></tr><tr><td>V2I</td><td>차 ↔ 도로 시설(RSU)</td><td>신호등 남은 시간</td></tr><tr><td>V2P</td><td>차 ↔ 보행자</td><td>횡단보도 경고</td></tr><tr><td>V2N</td><td>차 ↔ 네트워크</td><td>지도, 소프트웨어 업데이트</td></tr></table></div>
+<h2 id="s1">1~4쪽<small>Road Transportation Problems</small></h2>
+<div class="row"><div class="orig">Worldwide, 1.2 million people are killed in road crashes and as high as 50 million are injured every year. In Korea, the estimated annual cost due to traffic congestion. Development of accident figures in Germany since 1970: Safety belt, Airbag, ABS, Side bag, ESP. Past safety solutions reduce the fatalities, not road accidents</div><div class="exp">안전벨트와 에어백은 <b>죽는 사람은 줄였지만 사고 자체는 못 줄였다.</b> 이 문장이 V2X의 출발점이다.</div></div>
+<h2 id="s5">5~7쪽<small>Passive, Active, Cooperative Safety</small></h2>
+<div class="row"><div class="orig">Passive Safety: safety belt, airbag. Active Safety: adaptive cruise control, emergency braking, blind spot detection. Vehicular networking can provide more time for decision-making and reaction to a dangerous driving situation. Awareness and cooperativeness are the key concepts of vehicular networking: Event Notification, Beacon</div><div class="exp">사고를 어느 시점에 막느냐.</div></div>
+<div class="tw"><table><tr><th>단계</th><th>언제</th><th>예</th></tr><tr><td>Passive</td><td>사고가 <b>난 뒤</b> 덜 다치게</td><td>에어백</td></tr><tr><td>Active</td><td>사고 <b>직전</b>, 내 센서로</td><td>자동 긴급제동</td></tr><tr><td><b>Cooperative</b></td><td><b>훨씬 전</b>, 남이 알려 줘서</td><td>V2X</td></tr></table></div>
+<h2 id="s8">8쪽<small>Frequency Allocation</small></h2>
+<div class="row"><div class="orig">Dedicated short-range communications (DSRC) channel allocation for vehicular networking: dedicated frequency band at 5.9 GHz allocated to WAVE: exclusive for V2V und V2I communication; no license cost, but strict rules; 1999: FCC reserves 7 channels of 10 MHz; ETSI Europe reserves 5 channels of 10 MHz. CCH, SCH. C-V2X in Dec. 2019</div><div class="exp">5.9 GHz에 <b>10 MHz짜리 채널 7개</b>. CCH(제어 채널)는 안전 메시지, SCH는 나머지 서비스. 2019년에 일부를 C-V2X에 떼어 줬다.</div></div>
+<h2 id="s9">9~10쪽<small>V2V and V2I, safety applications</small></h2>
+<div class="row"><div class="orig">Entities in V2X networking: On Board Unit (OBU): a communication device at each vehicle. Roadside Unit (RSU): connects a vehicular network to an infrastructure network, acts similar to a wireless LAN access point (AP). Accident Warning, Emergency Flashlights, Traffic Jam Warning, Intersection Maneuvering Assistance, Lane Change …</div><div class="exp"><b>OBU = 차에 단 단말, RSU = 길가의 공유기.</b></div></div>
+<h2 id="s11">11~12쪽<small>V2X의 특성 ① 방송, 위치 기반</small></h2>
+<div class="row"><div class="orig">A vehicular network is an example of mobile ad-hoc networks (MANETs): No limitation in power consumption and computation. supports: safety, traffic efficiency, infotainment applications. A message of a safety application is either a periodic or an event-based broadcast message. Location-based message delivery: informs all vehicles arriving at the accident location within 1 min. ROI of an urban road (54 Km/h): 0.9 Km, highway (108 Km/h): 1.8 Km. Needs a multi-hop message delivery mechanism</div><div class="exp">특정한 한 대가 아니라 <b>"이 구역에 있는 모두"</b>에게 보낸다.</div></div>
+<div class="sol"><div class="solh">숫자 확인</div>54 km/h = 15 m/s × 60 s = <b>900 m</b>. 108 km/h = 30 m/s × 60 s = <b>1.8 km</b>. 한 번에 안 닿으니 차들이 이어 전달한다(multi-hop).</div>
+<h2 id="s13">13쪽<small>V2X의 특성 ② 금방 끊어진다</small></h2>
+<div class="row"><div class="orig">Dynamic network connectivity: If the transmission range is 400 m, the connection time between two vehicles is about 10 sec, which is much shorter than Wi-Fi connection time!!! Predictable Mobility</div><div class="exp">고속도로에서 마주 오는 차와는 인사할 시간도 없다.</div></div>
+<div class="sol"><div class="solh">10초의 계산</div>마주 오는 두 차가 각각 40 m/s면 상대 속도 80 m/s. 400 m 앞에서 만나 400 m 뒤에서 끊기니 800 m → 800/80 = <b>10초</b>. 연결 절차를 밟을 시간이 없어 <b>바로 방송</b>한다.</div>
+<div class="fig"><b>그래도 다행인 점</b> 차는 도로를 따라서만 움직이니 <b>어디로 갈지 예측</b>할 수 있다(predictable mobility).</div>
+<h2 id="s14">14쪽<small>V2X의 특성 ③ 밀도가 들쭉날쭉</small></h2>
+<div class="row"><div class="orig">Wide-range of vehicle density: Intermittent connectivity. Scale to large network: If the inter-car distance is 10 m on average at the intersection of highway with four lanes for each direction, a vehicle can have 640 neighbor vehicles!!! Vehicle density based on the safe distance: Urban road [Two lanes per direction, 60 Km/h (35 m)]: 95 (Vehicles/Km), Highway [100 Km/h (77 m)]: 48 (Vehicles/Km)</div><div class="exp">새벽에는 들을 차가 없고, 정체 때는 <b>수백 대가 동시에</b> 떠든다.</div></div>
+<div class="sol"><div class="solh">숫자 확인</div>왕복 8차로 × (앞뒤 800 m / 10 m) = <b>640대</b>. 밀도는 안전거리에 차 길이를 더해 나눈 값: 4차로 × 1000 / (35+7) ≈ 95, 4 × 1000 / (77+6) ≈ 48.</div>
+<h2 id="s15">15쪽<small>SAE and ETSI Messages</small></h2>
+<div class="row"><div class="orig">SAE: BSM (Basic Safety Message), TIM, RSA, PSM, MAP, SPAT (Signal Phase and Timing). ETSI: CAM (Cooperative Awareness Message), DENM (Distributed Environmental Notification Message)</div><div class="exp">이름만 다르고 역할은 같다.</div></div>
+<div class="tw"><table><tr><th></th><th>미국 (SAE)</th><th>유럽 (ETSI)</th></tr><tr><td>주기적으로 내 상태</td><td><b>BSM</b></td><td><b>CAM</b></td></tr><tr><td>사건이 생기면</td><td>BSM Part II, TIM 등</td><td><b>DENM</b></td></tr></table></div>
+<h2 id="s16">16~17쪽<small>SAE J2735 BSM — beacon</small></h2>
+<div class="row"><div class="orig">Part I of the Basic Safety Message (BSM), a.k.a. the beacon, needs to be periodically broadcast to nearby vehicles: Message Sequence Number, Temporary ID, Time, Position Latitude, Longitude, Elevation, Accuracy, Vehicle Speed, Heading, Steering Wheel Angle, Vehicle Accelerations, Yaw Rate, Brake Status, Vehicle Length, Width. Part II: Vehicle Events, Path History, Path Prediction. Message Dispatcher: constructs a single message in the Tx side, disseminating data elements to all on-board applications in the Rx side</div><div class="exp"><b>beacon = 내 상태를 주기적으로 외치는 짧은 메시지.</b></div></div>
+<div class="fig"><b>쉽게 말하면</b> 0.1초마다 "<b>나 여기 있고, 이 속도로, 이 방향으로 가고, 브레이크 밟았어, 크기는 이만해</b>"라고 외친다. 모두가 외치면 서로의 움직임을 그려 볼 수 있다.</div>
+<div class="sol"><div class="solh">왜 Dispatcher가 있나</div>앱마다 위치와 속도를 따로 방송하면 채널이 낭비된다. <b>한 메시지로 모아</b> 보내고, 받은 쪽에서 앱마다 나눠 준다.</div>
+<h2 id="s18">18쪽<small>WAVE Protocol Stack</small></h2>
+<div class="row"><div class="orig">Safety applications: Safety application sublayer, Message sublayer (SAE J2735), WSMP (IEEE 1609.3), 1609.2 Security. Non-Safety applications: Application, Transport (TCP/UDP), Network (IPv6). LLC sublayer (802.2), MAC sublayer extension (IEEE 1609.4), MAC, PHY (IEEE 802.11p)</div><div class="exp">안전 메시지는 <b>IP와 TCP를 건너뛰고</b> WSMP로 바로 내려간다. 머리말이 짧고 빠르다. 인터넷용은 평소처럼 IP로.</div></div>
+<h2 id="s19">19~20쪽<small>복습: 802.11 DCF, exponential backoff</small></h2>
+<div class="row"><div class="orig">A node has to wait for DIFS before sending data; Receiver acknowledges at once (after waiting for SIFS) if the frame was received correctly (CRC); Automatic retransmission of data frames in case of transmission errors. Binary exponential backoff scheme is used to determine the backoff duration in CSMA/CA</div><div class="exp">Ch.7의 CSMA/CA와 같다. 20쪽 그림(Station A~E)이 <b>2026 기말 4번</b>의 바탕이다(풀이는 Ch.7 부록).</div></div>
+<div class="note"><b>필기</b> CW를 0~15, 0~31, 0~63으로 두 배씩 늘린다. 맞다.</div>
+<h2 id="s21">21쪽<small>IEEE 802.11p MAC</small></h2>
+<div class="row"><div class="orig">All safety-critical messages in 802.11p MAC are broadcast messages that do not require the corresponding ACK transmissions</div><div class="exp">Wi-Fi와 가장 다른 점.</div></div>
+<div class="sol"><div class="solh">ACK가 없으면 생기는 일</div>받는 차가 여러 대라 누가 ACK를 보낼지 정할 수 없고, 다 보내면 그게 충돌이다. 그래서 <b>충돌이 났는지 모르고, 재전송도 없고, CW도 늘리지 않는다.</b> 대신 0.1초 뒤 새 beacon이 온다.</div>
+<div class="note"><b>필기</b> 안전 메시지는 ACK 없음(broadcast). 맞다.</div>
+<h2 id="s22">22쪽<small>802.11e EDCA — 우선순위</small></h2>
+<div class="row"><div class="orig">IEEE 802.11e EDCA for prioritizing traffic: AC 0: CWmin 15, CWmax 1023, AIFS 9, 264 μs; AC1: 7, 15, 6, 152 μs; AC2: 3, 7, 3, 72 μs; AC3: 3, 7, 2, 56 μs. virtual collision</div><div class="exp">모든 메시지가 똑같이 급하지는 않다.</div></div>
+<div class="sol"><div class="solh">원리</div>급한 줄(AC3)은 <b>기다리는 시간(AIFS)도 짧고 뽑는 난수 범위(CW)도 작다.</b> 그래서 거의 먼저 나간다.<br>평균으로 비교하면 AC3은 AIFS 2칸 + 난수 평균 1.5칸, AC0은 9 + 7.5칸.</div>
+<div class="sol"><div class="solh">표의 마지막 열</div>802.11p는 SIFS 32 μs, 한 칸 13 μs다. AC3: 32 + 2×13 = 58 μs, AC0: 32 + 9×13 = 149 μs가 AIFS 시간이다.</div>
+<div class="only"><b>필기·자료 바로잡기</b> 표의 t<sub>w</sub>(56~264 μs)는 이 값과 정확히 맞지 않는다. 난수까지 넣은 평균(AC3 약 77.5, AC0 약 246.5 μs)과도 달라 <b>계산 기준이 슬라이드에 없다.</b> 순서(AC3이 가장 빠름)만 쓰는 게 안전하다.</div>
+<h2 id="s23">23쪽<small>802.11p PHY</small></h2>
+<div class="row"><div class="orig">IEEE 802.11p: Data rate 3-27Mbps, Initial Latency &lt; 50ms, Range &lt; 1 Km, Mobility &lt; 200 Km/h, Nominal Bandwidth 10MHz, 5.85-5.925GHz. Wi-Fi: 6-54Mbps, Seconds, &lt; 100m, &lt; 5mph, 20MHz, 2.4GHz, 5 GHz</div><div class="exp">Wi-Fi를 달리는 차에 맞게 고쳤다.</div></div>
+<div class="sol"><div class="solh">왜 대역폭을 절반으로</div>Wi-Fi의 20 MHz를 <b>10 MHz로 줄이면 신호가 시간상 두 배로 길어진다.</b> 빠르게 달리며 생기는 반사와 흔들림에 강해진다. 대가로 속도도 절반(54 → 27 Mbps).</div>
+<h2 id="s24">24~26쪽<small>3GPP와 성능 요구</small></h2>
+<div class="row"><div class="orig">3GPP classifies advanced V2X applications into four categories: Platooning, advanced driving, extended sensing, and remote driving. Platooning: latency 10–25 ms, reliability 90–99.99%; Advanced driving 3–100 ms; Extended sensors 3 ms, 99.999%, 1000 Mbit/s; Remote driving 5 ms, 99.999%. LTE-V2X: Transmission range needs to cover the safe braking distance; Receiving probability must be at least 0.9; The latency must be less than 0.1 sec</div><div class="exp">더 어려운 일을 하려면 더 빨라야 한다.</div></div>
+<div class="tw"><table><tr><th>응용</th><th>무엇</th><th>가장 까다로운 조건</th></tr><tr><td>Platooning</td><td>여러 대가 바짝 붙어 줄지어 달림</td><td>거리 유지, 10~25 ms</td></tr><tr><td>Advanced driving</td><td>서로 의도를 나누며 협력 주행</td><td>3~100 ms</td></tr><tr><td>Extended sensors</td><td>남의 카메라를 빌려 봄</td><td><b>1 Gbps</b>, 3 ms</td></tr><tr><td>Remote driving</td><td>멀리서 원격 운전</td><td>5 ms, 99.999%</td></tr></table></div>
+<h2 id="s27">27~28쪽<small>V2X network architecture, LTE-V2X and NR-V2X</small></h2>
+<div class="row"><div class="orig">Application Layer / Platform Layer / Network Layer / Device Layer. In 2015, LG Electronics, Huawei, and other companies cooperate to start the formulation of LTE-V2X technical standards in 3GPP. LTE-V2X standardization was initially completed in 3GPP R14; 3GPP R15 supports lower requirements of enhanced LTE-V2X applications. NR-V2X in 3GPP R16/R17/R18 enhances the LTE-V2X to support automated driving</div><div class="exp">R14, R15 = <b>LTE-V2X</b>(기본 안전), R16부터 = <b>NR-V2X</b>(5G, 자율주행용).</div></div>
+<h2 id="s29">29쪽<small>Resource Allocation and Synchronization</small></h2>
+<div class="row"><div class="orig">Centralized resource allocation: Base-station resource scheduling plays an important role. Decentralized resource allocation: Outside the cellular coverage, the LTE-V2X system must support the direct communication between vehicles. The UEs must be synchronized before carrying LTE-V2X direct communication: timing from its GNSS receiver</div><div class="exp"><b>기지국이 있으면</b> 기지국이 칸을 나눠 주고, <b>없으면</b> 차들이 스스로 빈 칸을 찾아 쓴다. 칸을 맞추려면 시계가 같아야 해서 <b>GPS 시각</b>을 쓴다.</div></div>
+<div class="note"><b>필기</b> GPS 위성으로 스스로 동기화한다는 뜻의 메모. 맞다.</div>
+<h2 id="s30">30~31쪽<small>Uu와 PC5 — 시험에 나온 쪽</small></h2>
+<div class="row"><div class="orig">The C-V2X architecture includes cellular communications via Uu interface and direct communication via PC5 interface. The typical operating frequency of LTE base station is 2.6 GHz, and LTE-V2X PC5 operates at 5.9 GHz DSRC channel. Uu I/F for Vehicle-to-Network (V2N), Vehicle-to-Cloud (V2C); PC5 I/F for Vehicle-to-Vehicle (V2V)</div><div class="exp">C-V2X에는 <b>통신 길이 두 개</b> 있다.</div></div>
+<figure><svg viewBox="0 0 530 160" style="max-width:530px" role="img"><text x="265" y="24" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">기지국</text><rect x="245" y="32" width="40" height="26" rx="4" fill="#2563b8" fill-opacity=".18" stroke="#2563b8"/><rect x="76" y="118" width="68" height="28" rx="8" fill="#eef2f7" stroke="#5b6472" stroke-width="1.6"/><text x="110" y="137" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">차</text><rect x="386" y="118" width="68" height="28" rx="8" fill="#eef2f7" stroke="#5b6472" stroke-width="1.6"/><text x="420" y="137" fill="#1a1a1a" font-size="13" text-anchor="middle" font-weight="400">차</text><line x1="135" y1="112" x2="231.87425533058462" y2="65.86940222353113" stroke="#2563b8" stroke-width="2.4" stroke-dasharray=""/><polygon points="240.0,62.0 233.8,69.9 229.9,61.8" fill="#2563b8"/><line x1="290" y1="62" x2="386.8742553305846" y2="108.13059777646887" stroke="#2563b8" stroke-width="2.4" stroke-dasharray=""/><polygon points="395.0,112.0 384.9,112.2 388.8,104.1" fill="#2563b8"/><text x="150" y="76" fill="#2563b8" font-size="15" text-anchor="middle" font-weight="700">Uu</text><text x="380" y="76" fill="#2563b8" font-size="15" text-anchor="middle" font-weight="700">Uu</text><line x1="150" y1="132" x2="371.0" y2="132.0" stroke="#c0392b" stroke-width="2.8" stroke-dasharray=""/><polygon points="380.0,132.0 371.0,136.5 371.0,127.5" fill="#c0392b"/><text x="265" y="122" fill="#c0392b" font-size="14" text-anchor="middle" font-weight="700">PC5 (직접)</text></svg><figcaption>Uu는 기지국을 거쳐 멀리, PC5는 옆 차에게 바로</figcaption></figure>
+<div class="tw"><table><tr><th></th><th><b>Uu</b></th><th><b>PC5</b> (sidelink)</th></tr><tr><td>길</td><td>차 ↔ 기지국</td><td>차 ↔ 차, 보행자, RSU 직접</td></tr><tr><td>주파수</td><td>셀룰러 면허 대역 (2.6 GHz 등)</td><td>5.9 GHz</td></tr><tr><td>지연</td><td>길다 (망을 거침)</td><td><b>짧다</b></td></tr><tr><td>거리</td><td>넓다, 기지국 필요</td><td>가깝다, <b>기지국 없어도 됨</b></td></tr><tr><td>맞는 일</td><td>지도, OTA, 클라우드</td><td>beacon, 급정거 경고</td></tr></table></div>
+<div class="only"><b>필기·자료 바로잡기</b> 31쪽 그림은 V2I를 <b>Uu</b>로 표시했는데 30쪽 구조도에는 V2I가 <b>PC5</b>로 되어 있다. RSU와 직접 통신하면 PC5, RSU가 기지국 역할을 하면(eNB형 RSU) Uu로 둘 다 가능하다. 시험에서는 "RSU와 직접 = PC5"로 쓰는 게 무난하다.</div>
+<h2 id="s32">32~34쪽<small>DSRC와 C-V2X 비교</small></h2>
+<div class="row"><div class="orig">V2X Protocol Reference Model: IEEE 802.11p / LTE-V2X / NR-V2X. The C-V2X standards achieve much better performance than DSRC/WAVE, while the latter has already been verified in real driving roads. Latency: 802.11p not deterministic, R14: 20 ms, R15: 10 ms, NR 3 ms. Resource allocation: CSMA/CA vs sensing and SPS scheduling / dynamic scheduling. Reliability: R14 &gt;90%, R15 &gt;95%, NR 99.999%. HARQ: not supporting vs supporting. Synchronization: Not / Yes / Yes</div><div class="exp">같은 일을 하는 두 기술의 대결.</div></div>
+<div class="tw"><table><tr><th></th><th>802.11p (DSRC)</th><th>LTE-V2X</th><th>NR-V2X</th></tr><tr><td>채널 쓰는 법</td><td><b>CSMA/CA</b> (경쟁)</td><td>칸을 예약 (sensing + SPS)</td><td>예약 + 동적</td></tr><tr><td>지연</td><td>보장 안 됨</td><td>20 → 10 ms</td><td><b>3 ms</b></td></tr><tr><td>신뢰도</td><td>보장 안 됨</td><td>&gt;90 → &gt;95%</td><td>99.999%</td></tr><tr><td>재전송(HARQ)</td><td>없음</td><td>있음</td><td>있음</td></tr><tr><td>시각 동기</td><td>필요 없음</td><td>필요</td><td>필요</td></tr><tr><td>장점</td><td><b>실제 도로에서 검증</b>, 단순</td><td>더 멀리, 안정적</td><td>자율주행까지</td></tr></table></div>
+<h2 id="s35">35~38쪽<small>실험 결과</small></h2>
+<div class="row"><div class="orig">Test results on highway from Beijing to Tianjin for comparison of LTE-V2X and IEEE 802.11p: Packet Error Ratio. Test results of LTE-V2X and IEEE 802.11p in Line-Of-Sight (LOS)/NLOS scenario in Fowlerville, Michigan, USA: Comm. range of LTE-V2X is about 4 times that of IEEE 802.11p</div><div class="exp">같은 거리에서 C-V2X의 오류가 더 적고, <b>가려진 상황(NLOS)에서 차이가 더 크다</b>(약 4배 멀리). 고속도로 그래프는 1 km 부근에서 둘 다 급격히 나빠진다.</div></div>
+<div class="note"><b>필기</b> LOS, NLOS 모두 C-V2X가 전달 거리가 길다. 맞다.</div>
+<div class="exam"><b>비교 결과를 읽을 때</b> 이 비교는 C-V2X 쪽 자료를 바탕으로 한 것으로 보인다(교재가 S. Chen, <i>C-V2X</i>). 슬라이드도 "802.11p는 실제 도로에서 이미 검증됐다"는 장점을 함께 적었다. 서술할 때 양쪽을 다 쓰면 좋다.</div>
+<h2 id="e1">기출 — V2X 특성과 beacon<small>2026 기말 5번 (복원본)</small></h2>
+<div class="sol"><div class="solh">특성</div>① <b>연결이 매우 동적</b>: 고속 이동으로 이웃이 계속 바뀌고 마주 오는 차와는 10초 남짓. 대신 도로를 따라가 예측 가능<br>② <b>밀도 차이가 크다</b>: 한산하면 끊기고(multi-hop 필요), 붐비면 수백 대가 채널을 다툰다<br>③ <b>안전 요구가 엄격</b>: 낮은 지연과 높은 신뢰도, 위치 기반 방송(주기적 + 사건 발생 시)</div>
+<div class="sol"><div class="solh">Beacon으로 충돌 회피</div>① 각 차가 BSM Part I을 약 0.1초마다 방송한다(위치, 속도, 방향, 가속도, 조향각, yaw rate, 브레이크, 크기)<br>② 받은 차는 상대의 <b>위치와 속도로 앞으로의 경로</b>를 그린다<br>③ 충돌까지 남은 시간(<b>TTC = 거리 / 상대 속도</b>)이나 경로 겹침을 계산한다<br>④ 위험하면 운전자에게 경고하거나 자동 제동한다<br>센서로 안 보이는 사각지대와 교차로에서도 된다는 점이 핵심이다.</div>
+<div class="sol"><div class="solh">TTC 예 (새로 만든 숫자)</div>앞차와 40 m, 내 속도 25 m/s, 앞차 15 m/s → 40 / 10 = <b>4초</b>. 26쪽 표의 경고 기준(TTC 4 s)과 같다.</div>
+<h2 id="e2">기출 — PC5와 Uu<small>2024 기말 6번, 15점</small></h2>
+<div class="sol"><div class="solh">차이</div>31쪽 표. Uu는 기지국을 거치는 셀룰러 통신(V2N), PC5는 단말끼리 직접(V2V, V2P, V2I).</div>
+<div class="sol"><div class="solh">Beacon → PC5</div>주변 차량에게만, 0.1초마다, 늦지 않게 <b>방송</b>해야 하고 기지국이 없는 곳에서도 되어야 한다.</div>
+<div class="sol"><div class="solh">OTA → Uu</div>인터넷의 서버에서 <b>큰 파일을 빠짐없이</b> 받아야 한다. 지연은 중요하지 않고 넓은 지역에서 이어져야 한다. PC5로는 서버에 닿지 않는다.</div>
+<h2 id="e4">한 장 요약<small>서술형</small></h2>
+<details class="q"><summary>802.11p에서 안전 메시지에 ACK가 없는 이유와 결과?</summary><div>방송이라 받는 쪽이 여럿이기 때문. 충돌을 알 수 없어 재전송과 backoff 확대가 없고, 주기적인 다음 메시지로 보충한다.</div></details>
+<details class="q"><summary>안전 메시지가 TCP/IP를 안 쓰는 이유?</summary><div>연결 설정과 긴 머리말을 감당할 시간이 없고, 특정 주소가 아니라 주변 모두에게 보내기 때문. WSMP를 쓴다.</div></details>
+<details class="q"><summary>802.11p가 10 MHz를 쓰는 이유?</summary><div>심볼을 길게 해 다중 경로와 고속 이동에 강하게 하려고.</div></details>
+<details class="q"><summary>DSRC와 C-V2X의 채널 접근 방식 차이?</summary><div>경쟁(CSMA/CA)과 예약(기지국 스케줄링 또는 스스로 감지해 예약).</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 V2X Networking 강의자료 38쪽(영어 원문을 줄여 옮김, 표와 그래프는 필요한 값만). 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 기출은 2024·2026 기말(2026은 복원본). 33~34쪽의 큰 표는 글씨가 작아 읽히는 항목만 옮겼다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 22쪽 t<sub>w</sub>의 계산 기준이 없음, 31쪽 V2I의 인터페이스(Uu)와 30쪽(PC5)이 다름. 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>

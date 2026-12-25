@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차네트워킹 IVN — 차량 내부 네트워크 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.wrap{overflow-wrap:anywhere}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>자동차네트워킹 IVN — 차량 내부 네트워크 · 통합 해설</h1>
+<div class="intro">자동차 안에는 작은 컴퓨터(ECU)가 100개 넘게 있다. 이들을 잇는 네 가지 방식 <b>CAN, LIN, FlexRay, MOST</b>와 새로 들어온 <b>차량용 이더넷(TSN)</b>을 배운다. 시험은 <b>CAN 비트 경쟁(arbitration)</b>을 직접 해 보게 하거나, "왜 이게 필요했나"를 묻는다.</div><div class="key"><b>시간이 없으면</b> 11쪽(dominant = 0) → <b>15·17쪽(CSMA/BA)</b> → 27~28쪽(LIN) → 36~40쪽(FlexRay) → <b>67~70쪽(TSN)</b> → 부록 기출 4문제.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 다섯 가지를 한 표로 · 이 장의 지도</a><b class="pt">소개</b><a href="#s1">1~3쪽 · ECU</a><a href="#s4">4~5쪽 · IVN과 필요성</a><a href="#s6">6~7쪽 · IVN Architecture, Existing IVN Protocols</a><b class="pt">CAN</b><a href="#s8">8~10쪽 · Controller Area Networks (CAN)</a><a href="#s11">11쪽 · Dominant and Recessive Bit</a><a href="#s12">12쪽 · Message-Based Protocol</a><a href="#s13">13~14쪽 · High-Speed / Low-Speed CAN</a><a href="#s15">15쪽 (인쇄 번호 23) · CSMA/BA — 이 장의 핵심</a><a href="#s16">16쪽 (인쇄 번호 24) · Standard와 Extended frame의 경쟁</a><a href="#s17">17쪽 (인쇄 번호 25) · Example – CAN Communications</a><a href="#s18">18쪽 (인쇄 번호 15) · CAN Node</a><a href="#s19">19쪽 (인쇄 번호 16) · Bit Stuffing</a><a href="#s20">20~22쪽 (인쇄 번호 17~19) · CAN 2.0A Standard Data Frame</a><a href="#s23">23쪽 (인쇄 번호 20) · Remote Frame</a><a href="#s24">24~25쪽 (인쇄 번호 21~22) · Extended frame, 정리</a><b class="pt">LIN</b><a href="#s26">26~27쪽 · Cost Efficient IVN, LIN</a><a href="#s28">28~30쪽 · Single Master and Multiple Slave, physical layer</a><a href="#s31">31~32쪽 · Data Link Layer, LIN 통신 예</a><a href="#s33">33~35쪽 · LIN frame</a><b class="pt">FlexRay</b><a href="#s36">36쪽 · CAN의 한계 → 시간 기반으로</a><a href="#s37">37~39쪽 · FlexRay Overview, operating principles</a><a href="#s40">40쪽 · Communication Cycle</a><a href="#s41">41~44쪽 · FlexRay 예, frame, slot allocation</a><b class="pt">MOST</b><a href="#s45">45~46쪽 · MOST</a><a href="#s47">47~50쪽 · MOST 25 frame, networks, physical layer</a><b class="pt">차량용 이더넷과 TSN</b><a href="#s51">51~53쪽 · 차량용 이더넷이 필요해진 이유</a><a href="#s54">54쪽 · New Solution – Automotive Ethernet</a><a href="#s55">55~58쪽 · OPEN Alliance BroadR-Reach (OABR)</a><a href="#s59">59~62쪽 · Pilot project, standardization, protocol stack</a><a href="#s63">63~66쪽 · Time-Sensitive Networking (TSN)</a><a href="#s67">67쪽 · 802.1Qbv Time-Aware Scheduler</a><a href="#s68">68~69쪽 · Scheduling Problem과 Guard Band</a><a href="#s70">70쪽 · 802.1Qbu/802.3br Frame Preemption</a><a href="#s71">71~73쪽 · Hyundai-Kia Motors</a><b class="pt">부록</b><a href="#e1" class=apx>기출 — CAN 비트 경쟁 · 2023 기말 4번, 15점</a><a href="#e2" class=apx>기출 — CAN 전송 순서 · 2024 기말 3번, 15점</a><a href="#e4" class=apx>기출 — LIN과 FlexRay · 2023 기말 5번, 15점</a><a href="#e5" class=apx>기출 — TSN · 2026 기말 2번</a><a href="#e6" class=apx>한 장 요약</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 다섯 가지를 한 표로<small>이 장의 지도</small></h2>
+<div class="tw"><table><tr><th></th><th>속도</th><th>누가 말할지</th><th>선</th><th>쓰는 곳</th></tr><tr><td><b>LIN</b></td><td>19.2 kbps</td><td>master가 지명</td><td>한 가닥</td><td>창문, 미러, 시트</td></tr><tr><td><b>CAN</b></td><td>1 Mbps</td><td><b>번호가 작은 쪽</b>이 이김</td><td>두 가닥(꼬임)</td><td>엔진, 브레이크, 차체</td></tr><tr><td><b>FlexRay</b></td><td>10 Mbps</td><td><b>시간표</b></td><td>두 채널</td><td>조향·제동 (X-by-wire)</td></tr><tr><td><b>MOST</b></td><td>25~150 Mbps</td><td>고리를 도는 시간표 + 토큰</td><td>플라스틱 광섬유</td><td>오디오, 비디오</td></tr><tr><td><b>Ethernet</b></td><td>100 Mbps~</td><td>스위치 + 시간표(TSN)</td><td>꼬임선 한 쌍</td><td>카메라, ADAS, 진단</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> 비쌀수록 빠르다. 창문 하나 내리는 데 광섬유는 필요 없고, 브레이크를 싼 선에 맡길 수는 없다. 그래서 <b>섞어 쓴다.</b></div>
+<h2 id="s1">1~3쪽<small>ECU</small></h2>
+<div class="row"><div class="orig">An electronic control unit (ECU) is an embedded system in automotive electronics that controls one or more of the electrical systems in a car. the number of ECUs in each vehicle has increased up to 150 ECUs in a current luxury vehicle</div><div class="exp">창문용, 엔진용, 에어백용으로 따로 있는 작은 컴퓨터.</div></div>
+<h2 id="s4">4~5쪽<small>IVN과 필요성</small></h2>
+<div class="row"><div class="orig">BMW introduced the first car with a communication bus for the diagnosis of engine, called “D-Bus”, in 1987. An in-vehicle network (IVN) is a specialized internal communication network that interconnects components inside a vehicle. Connecting each ECU to every other ECU requires O(N²) wiring. The automotive industry creates a central network in the car: low cost, immunity from external noise, ability to operate in harsh environments, overall robustness and reliability</div><div class="exp">100개를 서로 직접 이으면 선이 4,950개다. <b>공용 선(bus) 하나</b>에 다 매달면 된다. 배선 무게도 줄어 연비가 좋아진다.</div></div>
+<h2 id="s6">6~7쪽<small>IVN Architecture, Existing IVN Protocols</small></h2>
+<div class="row"><div class="orig">An appropriate IVN is used depending on the characteristic of a task: Powertrain, Chassis & Safety, Body, Head Unit, Communications. LIN (20K, Master-Slave, Single Wire Bus, No Quartz) / CAN low speed (125K) / CAN high speed (1M, Event Triggered, Dual Wire) / FlexRay (Time Triggered) / D2B, MOST (25.6M, Token Ring, Optical Bus). Trade-off between the Performance and the Cost</div><div class="exp">위의 표를 그림으로 그린 것이다. 가로가 값, 세로가 속도.</div></div>
+<h2 id="s8">8~10쪽<small>Controller Area Networks (CAN)</small></h2>
+<div class="row"><div class="orig">Controller area network (CAN) is the most widely used IVN. message-based protocol developed in 1983 by Robert Bosch GmbH. Daimler was the first car manufacturer to introduce CAN in 1992. CAN standard defines its physical and data-link layer specification. ISO 11898-1: data link layer; 11898-2: high-speed up to 1 Mbps; 11898-3: low-speed, fault-tolerant up to 125 kbps</div><div class="exp">Ch.1의 다섯 층 중 <b>1, 2층만</b> 정한 규격이다.</div></div>
+<h2 id="s11">11쪽<small>Dominant and Recessive Bit</small></h2>
+<div class="row"><div class="orig">In a CAN bus, two signals, CAN high (CANH) and CAN low (CANL) are either driven to: Dominant state: CANH &gt; CANL; Recessive state: CANH ≤ CANL. In case of a simultaneous transmission of a dominant and a recessive bit, the resulting value of bus will be dominant. If a recessive level is sent and a dominant level is observed on a bus, the node loses the arbitration and must close down and send no more bits</div><div class="exp">이 장의 모든 것이 여기서 나온다: <b>0이 1을 이긴다.</b></div></div>
+<div class="note"><b>필기</b> 제목 위에 <span class="hand">Dominant = 0, Recessive = 1</span>. "Node A dominant, B recessive → 버스는 dominant". 맞다.</div>
+<div class="fig"><b>줄다리기가 아니라 스위치</b> 여러 사람이 전등 스위치를 하나씩 들고 있다. <b>한 명이라도 끄면(0) 꺼진다.</b> 모두 켜야(1) 켜진다. 그래서 0이 이긴다(wired-AND).</div>
+<h2 id="s12">12쪽<small>Message-Based Protocol</small></h2>
+<div class="row"><div class="orig">When a vehicle is developed, all possible messages on the CAN bus and their priorities have to be defined up front. The priorities get encoded into identifiers. A transmitter sends its message on the bus, and all connected ECUs can potentially receive it. All participants on the bus acknowledge the reception of every error-free CAN frame with a dominant bit</div><div class="exp"><b>받는 사람 주소가 없다.</b> "엔진 온도입니다"라고 방송하면 필요한 ECU가 알아서 듣는다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">목적지 주소 X, 메시지 ID 존재(우선순위)</span>. 송신자가 오류 없이 보내면 모든 ECU가 dominant 비트로 ACK. 맞다.</div>
+<h2 id="s13">13~14쪽<small>High-Speed / Low-Speed CAN</small></h2>
+<div class="row"><div class="orig">High-speed CAN (ISO 11898-2) uses a linear bus terminated at each end with 120 Ω resistors. Bit rates up to 1 Mbps at network lengths below 40 m. Low-speed CAN (ISO 11898-3) a.k.a. fault-tolerant CAN uses a linear bus, star bus or multiple star buses. Bit rates up to 125 Kbps up to 500 m</div><div class="exp">120 Ω은 선 끝에서 신호가 <b>반사되어 돌아오는 것을 막는</b> 저항이다(전력공학 14장의 진행파와 같은 원리).</div></div>
+<div class="exam"><b>왜 1 Mbps에서 40 m까지인가</b> 경쟁하려면 <b>한 비트 시간 안에</b> 모든 노드가 서로의 비트를 봐야 한다. 1 Mbps면 1비트 = 1 μs. 40 m를 왕복하는 데 약 0.4 μs, 여기에 회로 지연이 더해지면 한계다. 빠르게 하려면 짧아야 한다.</div>
+<h2 id="s15">15쪽 (인쇄 번호 23)<small>CSMA/BA — 이 장의 핵심</small></h2>
+<div class="row"><div class="orig">The CSMA/BA (Bitwise Arbitration) is the MAC protocol of CAN. If more than one device transmits at the same time, the highest priority device can continue while the others back off. A CAN node with lowest ID field wins the contention, which makes CAN very suitable as a real-time prioritized communications system. TX Recessive / Bus Recessive: arbitration procedure; Dominant/Dominant: arbitration procedure; Recessive/Dominant: arbitration lost; Dominant/Recessive: bit error</div><div class="exp">동시에 말하기 시작해도 <b>아무도 다치지 않고</b> 한 명만 남는다.</div></div>
+<div class="sol"><div class="solh">방법</div>① 모두 ID를 <b>앞 비트부터 한 칸씩 동시에</b> 보낸다 ② 보내면서 버스를 읽는다 ③ <b>나는 1을 보냈는데 버스가 0이면 진 것</b> → 바로 입을 다물고 듣기만 ④ 끝까지 남은 하나가 이어서 데이터를 보낸다</div>
+<div class="key"><b>다른 방식과의 차이</b> 이긴 메시지는 <b>전혀 망가지지 않는다</b>(non-destructive). 처음부터 다시 보낼 필요가 없으니 시간 낭비도 없다. CSMA/CD는 부딪히면 둘 다 버린다.</div>
+<div class="note"><b>필기</b> 유선 이더넷은 CSMA/CD, 무선은 CSMA/CA, CAN은 CSMA/BA. "비트 단위로 비교, 졌으면 이후 전송 X → 데이터 깨짐 X, ID가 낮은 쪽이 이김". 맞다.</div>
+<div class="fig"><b>약점</b> 번호가 큰(순위가 낮은) 메시지는 <b>언제 보낼 수 있을지 모른다.</b> 바쁘면 계속 밀린다. FlexRay가 나온 이유다(36쪽).</div>
+<h2 id="s16">16쪽 (인쇄 번호 24)<small>Standard와 Extended frame의 경쟁</small></h2>
+<div class="row"><div class="orig">Standard frame: SOF ID₁₀…ID₀ RTR IDE / Extended frame: SOF ID₂₈…ID₁₈ SRR IDE. The extended frame loses the arbitration</div><div class="exp">앞 11비트가 같으면 표준은 다음 비트가 RTR = 0, 확장은 SRR = 1이라 <b>표준이 이긴다.</b></div></div>
+<h2 id="s17">17쪽 (인쇄 번호 25)<small>Example – CAN Communications</small></h2>
+<div class="row"><div class="orig">TX: B 0x34 → A 0x12, C 0x67 → D 0x52 → B 0x34, A 0xC5, C 0xB4 → B 0x34. CAN Bus: 0x34, 0x12, 0x52, 0x34, 0x67, 0x34, 0xB4, 0xC5</div><div class="exp">버스가 빌 때마다 <b>그 순간 기다리는 것 중 가장 작은 번호</b>가 나간다. 보내는 중에는 끼어들지 못한다.</div></div>
+<div class="exam"><b>시험</b> <b>2024 기말 3번</b>이 이 그림 그대로다. 풀이는 부록에.</div>
+<h2 id="s18">18쪽 (인쇄 번호 15)<small>CAN Node</small></h2>
+<div class="row"><div class="orig">Each CAN node requires: Microcontroller: interprets CAN messages and interfaces to sensors, actuators; CAN controller: CAN message processing and buffering; CAN transceiver: half-duplex mode</div><div class="exp"><b>두뇌(MCU) – 비서(controller) – 입과 귀(transceiver).</b></div></div>
+<h2 id="s19">19쪽 (인쇄 번호 16)<small>Bit Stuffing</small></h2>
+<div class="row"><div class="orig">Bit stuffing is the insertion of non-information bits into data to maintain time synchronization. After 5 bits of identical value, a supplementary bit having an opposite value must be inserted, which will be removed at the receiver</div><div class="exp">박자를 잃지 않게 끼워 넣는 비트.</div></div>
+<div class="sol"><div class="solh">왜, 어떻게</div>시계 선이 따로 없어서 받는 쪽은 <b>신호가 바뀌는 순간</b>을 보고 박자를 맞춘다. 0이 계속되면 박자를 놓친다.<br>그래서 같은 값이 <b>5개 연속이면 반대 값 하나</b>를 끼운다: 00000 11111 → 00000<b>1</b>11111… 받는 쪽은 5개 뒤의 하나를 버린다.</div>
+<div class="note"><b>필기</b> 같은 설명을 적어 두었다. 맞다. 끼운 비트도 다음 셈에 들어간다는 점만 조심.</div>
+<h2 id="s20">20~22쪽 (인쇄 번호 17~19)<small>CAN 2.0A Standard Data Frame</small></h2>
+<div class="row"><div class="orig">start of frame: a single dominant bit. arbitration field: 11-bit identifier and the RTR bit. control field: 2 reserved bits and 4 data length code (DLC) bits. data field: up to 8 bytes. CRC field: 15-bit CRC sequence and CRC delimiter. ACK field: ACK slot and ACK delimiter bits: ‘Dominant’ ACK slot is surrounded by ‘recessive’ CRC and ACK delimiter bits. end of frame: 7 recessive bits</div><div class="exp">봉투의 칸 이름들.</div></div>
+<div class="tw"><table><tr><th>SOF</th><th>ID</th><th>RTR</th><th>제어</th><th>데이터</th><th>CRC</th><th>구분</th><th>ACK</th><th>구분</th><th>EOF</th></tr><tr><td>1</td><td><b>11</b></td><td>1</td><td>6</td><td>0~64</td><td>15</td><td>1</td><td>1</td><td>1</td><td>7</td></tr></table></div>
+<div class="sol"><div class="solh">길이 계산</div>8바이트를 보낼 때: 44 + 64 = <b>108비트</b>(stuff 비트 제외). 1 Mbps에서 약 0.11 ms. 데이터는 64/108 = 59%뿐이다.</div>
+<h2 id="s23">23쪽 (인쇄 번호 20)<small>Remote Frame</small></h2>
+<div class="row"><div class="orig">A node needing data can initialize the request for transmission of data from another node, by sending a remote frame. Node B loses the arbitration, node A takes over the bus</div><div class="exp">"그 데이터 좀 보내 주세요"라는 <b>빈 상자</b>. RTR = 1이다. 같은 ID의 데이터 프레임(RTR = 0)과 부딪히면 데이터가 이긴다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 그림에 "Data (optional) 0–8 bytes"가 남아 있는데, remote frame에는 <b>데이터 필드가 없다</b>. 데이터 프레임 그림을 다시 쓴 것으로 보인다. 25쪽 요약 그림의 Request frame은 맞게 그려져 있다.</div>
+<h2 id="s24">24~25쪽 (인쇄 번호 21~22)<small>Extended frame, 정리</small></h2>
+<div class="row"><div class="orig">In CAN 2.0B, the ID field consists of 29 bits: Substitute remote request (SRR), Identifier extension (IDE)</div><div class="exp">번호가 모자라 29비트로 늘린 버전.</div></div>
+<div class="tw"><table><tr><th>비트</th><th>0 (dominant)</th><th>1 (recessive)</th></tr><tr><td>RTR</td><td>데이터 프레임</td><td>요청 프레임</td></tr><tr><td>IDE</td><td>표준 (11비트 ID)</td><td>확장 (29비트 ID)</td></tr><tr><td>SRR</td><td>–</td><td>확장에서 항상 1 (RTR 자리를 채움)</td></tr></table></div>
+<div class="note"><b>필기</b> RTR: 데이터(0)/요청(1), IDE: 표준(0)/확장(1), 그래서 표준이 우선. 맞다.</div>
+<h2 id="s26">26~27쪽<small>Cost Efficient IVN, LIN</small></h2>
+<div class="row"><div class="orig">There are many comfort applications in a car that are very cost sensitive and have few requirements: power windows, central locks, mirror/seat adjustments, rain sensors … LIN provides sub-bus for CAN with reduced functionality and lower costs. single wire, up to 19.2 Kbps at a bus length of 40 m. 16 nodes – One master and up to 15 slaves. Master initiates all communications – Unnecessary to implement a collision detection. consortium in 1998, LIN 2.0 in 2003, ISO 17987</div><div class="exp">창문 스위치에 CAN은 과하다. <b>싸게</b> 만든 하위 버스.</div></div>
+<h2 id="s28">28~30쪽<small>Single Master and Multiple Slave, physical layer</small></h2>
+<div class="row"><div class="orig">no bus access arbitration is needed. asynchronous communication (without clock signal). Without the use of quartz oscillators and ceramic resonators in the slave nodes: data resynchronization on the basis of the received signals. deterministic and has known latencies. hardware by UART/SCI or PLC. single wire (plus the usual ground wire). dominant / recessive</div><div class="exp"><b>선생님(master)이 부르는 학생만 대답한다.</b> 충돌이 없고, 언제 차례가 오는지도 안다(deterministic).</div></div>
+<div class="note"><b>필기</b> polling이라 지연 시간을 예측할 수 있다. 맞다.</div>
+<div class="fig"><b>수정 발진기를 뺀 이유</b> 정확한 시계(quartz)가 비싸다. 대신 master가 보내는 박자(0x55 = 01010101)에 <b>매번 맞춘다.</b></div>
+<h2 id="s31">31~32쪽<small>Data Link Layer, LIN 통신 예</small></h2>
+<div class="row"><div class="orig">A LIN cluster consists of a master task and a number of slave tasks. The master task decides which frames are to be transmitted on the bus and when. A slave task can transmit only after having been polled by the master task. The scheduling of the communication on the LIN bus is predetermined in the design phase of a vehicle: LIN description files. T1 0x10: B → A, T2 0x12: A → B, T3 0x18: B → Master …</div><div class="exp">master가 <b>제목(header)</b>을 부르면 그 제목의 담당 slave가 <b>내용(response)</b>을 말한다. 표는 차를 설계할 때 이미 정해져 있다.</div></div>
+<h2 id="s33">33~35쪽<small>LIN frame</small></h2>
+<div class="row"><div class="orig">A communication frame consists of a header provided by the master task and a response provided by a slave task. Synchronization break: at least 13 dominant bits. Break delimiter: at least 1 recessive bit. Synchronization field: 01010101 (hex 0x55) with start bit ‘1’ and stop bit ‘0’. Identifier: 6 identifier bits: 64 values (0~59: signals & data, 60, 61: diagnosis, 62: user defined, 63: reserved), 2 parity bits. Data field can carry 2, 4, and 8 data bytes. Checksum field is a modulo 256 inverse sum</div><div class="exp">칸마다 하는 일.</div></div>
+<div class="tw"><table><tr><th>break</th><th>sync</th><th>ID</th><th>데이터</th><th>checksum</th></tr><tr><td>0이 13개 이상: "주목!"</td><td>0x55: 박자 맞추기</td><td>6비트 + 패리티 2</td><td>2, 4, 8바이트</td><td>뒤집은 합</td></tr></table></div>
+<div class="only"><b>필기·자료 바로잡기</b> 33쪽의 "start bit <b>‘1’</b> and stop bit <b>‘0’</b>"은 거꾸로다. LIN은 UART 방식이라 <b>start = 0(dominant), stop = 1(recessive)</b>이다. 바로 다음 34쪽에도 "1 dominant start bit, 1 recessive stop bit"로 맞게 적혀 있다.</div>
+<h2 id="s36">36쪽<small>CAN의 한계 → 시간 기반으로</small></h2>
+<div class="row"><div class="orig">Limitations of CAN: CAN protocol is event triggered: CAN messaging is probabilistic because it is subject to arbitration procedure. CAN does not support some tasks in which a certain actions are triggered deliberately at precise instants, called time-triggered systems: makes the communication deterministic. CAN is not fast enough – limited to 1Mbps. It is difficult to provide redundancy of communications and to support X-by-wire concept</div><div class="exp">CAN으로는 핸들과 브레이크를 맡기기 어렵다.</div></div>
+<div class="tw"><table><tr><th></th><th>Event-triggered (CAN)</th><th>Time-triggered (FlexRay)</th></tr><tr><td>보내는 때</td><td>일이 생기면</td><td><b>정해진 시각에</b></td></tr><tr><td>지연</td><td>그때그때 다름 (확률적)</td><td><b>항상 일정</b> (결정적)</td></tr><tr><td>비유</td><td>택시</td><td><b>기차 시간표</b></td></tr></table></div>
+<div class="note"><b>필기</b> CAN의 한계 네 가지에 줄을 치고 event-triggered / time-triggered를 표시했다. <b>2023 기말 5번의 답</b>이다.</div>
+<h2 id="s37">37~39쪽<small>FlexRay Overview, operating principles</small></h2>
+<div class="row"><div class="orig">FlexRay is an IVN designed to ensure high data rates, fault tolerance, operating on a time cycle, split into static and dynamic segments. data rates up to 10 Mbps on both star and bus topologies. suitable for power train and chassis control e.g. X-by-Wire. fault tolerance: sending the same messages several times; providing two separate communication channels. collisions for access to the medium are impossible in normal operation</div><div class="exp"><b>X-by-wire</b> = 핸들과 바퀴를 쇠막대가 아니라 <b>전선으로</b> 잇는 것. 신호가 늦거나 끊기면 사고라서 시간 보장과 두 개의 채널이 필요하다.</div></div>
+<h2 id="s40">40쪽<small>Communication Cycle</small></h2>
+<div class="row"><div class="orig">The static segment provides a strong determinism to time-triggered traffic. Unused assigned slots in the static segment are wasted. The dynamic segment uses the mini-slot for multi-user access</div><div class="exp">한 주기를 둘로 나눈다.</div></div>
+<figure><svg viewBox="0 0 490 118" style="max-width:490px" role="img"><line x1="30" y1="86" x2="470" y2="86" stroke="#9aa6b4" stroke-width="1.5" stroke-dasharray=""/><rect x="34" y="46" width="42" height="34" fill="#2563b8" fill-opacity="0.22" stroke="#2563b8"/><text x="55" y="68" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">A</text><rect x="80" y="46" width="42" height="34" fill="#2563b8" fill-opacity="0.22" stroke="#2563b8"/><text x="101" y="68" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">B</text><rect x="126" y="46" width="42" height="34" fill="#2563b8" fill-opacity="0.04" stroke="#2563b8"/><text x="147" y="68" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">빔</text><rect x="172" y="46" width="42" height="34" fill="#2563b8" fill-opacity="0.22" stroke="#2563b8"/><text x="193" y="68" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">D</text><rect x="218" y="46" width="42" height="34" fill="#2563b8" fill-opacity="0.22" stroke="#2563b8"/><text x="239" y="68" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">E</text><rect x="268" y="46" width="70" height="34" fill="#2f7d4a" fill-opacity=".22" stroke="#2f7d4a"/><text x="303" y="68" fill="#2f7d4a" font-size="12.5" text-anchor="middle" font-weight="400">급한 것</text><rect x="342" y="60" width="10" height="20" fill="#fff" stroke="#2f7d4a"/><rect x="354" y="60" width="10" height="20" fill="#fff" stroke="#2f7d4a"/><rect x="366" y="60" width="10" height="20" fill="#fff" stroke="#2f7d4a"/><rect x="378" y="60" width="10" height="20" fill="#fff" stroke="#2f7d4a"/><rect x="394" y="46" width="60" height="34" fill="#2f7d4a" fill-opacity=".22" stroke="#2f7d4a"/><text x="424" y="68" fill="#2f7d4a" font-size="12.5" text-anchor="middle" font-weight="400">다음</text><text x="147" y="34" fill="#2563b8" font-size="13" text-anchor="middle" font-weight="400">Static: 고정석 (안 와도 비워 둠)</text><text x="362" y="34" fill="#2f7d4a" font-size="13" text-anchor="middle" font-weight="400">Dynamic: 필요한 사람만</text><text x="250" y="108" fill="#1a1a1a" font-size="12.5" text-anchor="middle" font-weight="400">한 주기 (cycle)가 계속 되풀이된다</text></svg><figcaption>빈 고정석은 낭비지만, 언제 보낼지는 확실하다</figcaption></figure>
+<div class="sol"><div class="solh">Dynamic의 mini-slot</div>번호를 1, 2, 3 … 부른다. 할 말이 없으면 <b>아주 짧은 칸</b>만 지나가고, 있으면 그 자리에서 길게 말한다. 번호가 작을수록 유리하다.</div>
+<h2 id="s41">41~44쪽<small>FlexRay 예, frame, slot allocation</small></h2>
+<div class="row"><div class="orig">Slot 1: Node A frame A1 on channel A and B … Dynamic slot 6: A4 (event), B3 (event), slot 8: E2, slot 9: B4. Frame: header segment (frame ID 11 bits, payload length 7, header CRC 11, cycle count 6), payload segment 0…254 bytes, end of frame CRC 24 bits: 5 + (0 … 254) + 3 bytes. Totally different data can be sent in the two channels during the same time slot and different nodes can use the same time slot in different channels. There must be no overlapping of time slots. Since it is challenging to handle the tightly synchronized packets in the ECU software, the usefulness of FlexRay is still controversial</div><div class="exp">두 채널을 <b>똑같이 쓰면 안전</b>(A1을 양쪽에), <b>다르게 쓰면 두 배</b>(B1과 C1). 대신 여러 부품 회사가 시간표를 겹치지 않게 맞추기가 어렵다.</div></div>
+<h2 id="s45">45~46쪽<small>MOST</small></h2>
+<div class="row"><div class="orig">MOST (Media Oriented Systems Transport) is a high-speed multimedia network technology for the IVN. uses a ring topology and synchronous serial communication to transport audio, video, voice, and data signals via plastic optical fiber (POF) or electrical conductor. up to 64 MOST devices in a ring configuration. plug-and-play. One device in a MOST network is designated the timing master. The MOST technology is associated with monopoly</div><div class="exp">오디오·비디오용 <b>고리(ring)</b>. 한 바퀴 도는 기차에 칸을 나눠 싣는다.</div></div>
+<h2 id="s47">47~50쪽<small>MOST 25 frame, networks, physical layer</small></h2>
+<div class="row"><div class="orig">MOST 25 frame is partitioned into 64-byte slots. synchronous mode is its main operating mode (24 ~ 60 bytes): master supplies a clock signal. asynchronous mode: application data such as map of navigation or TCP/IP traffic: a node that has a token can use all available bytes. 32 byte control message is spread over 16 frames. MOST 50: frame length to 128 bytes. MOST 150: physical layer to implement Ethernet, frame length up to 384 bytes. POF with a core diameter of 1 mm with LEDs: greater immunity to external parasitic signals</div><div class="exp">기본은 오디오 CD를 끊김 없이 나르는 것.</div></div>
+<div class="sol"><div class="solh">숫자</div>60바이트를 4바이트씩 나누면 15칸 → "스테레오 CD 채널 15개". 제어 메시지는 프레임마다 2바이트씩 16번에 나눠 싣는다(2 × 16 = 32).</div>
+<h2 id="s51">51~53쪽<small>차량용 이더넷이 필요해진 이유</small></h2>
+<div class="row"><div class="orig">In 2004, BMW introduced a central gateway ECU: to route data between the different IVN buses, to function as the diagnostic and programming interface with the outside. Limitations of CAN, MOST, and USB: insufficient data rate – CAN, MOST; high resource demand – MOST; no IP support – CAN, MOST, USB; … target: 15 minutes: 30 MB 30 min (2001), 80 MB 1.5 h (2004), 1 GB 16 h (2008)</div><div class="exp">소프트웨어 1 GB를 CAN으로 넣으면 <b>16시간</b>. 정비소에서 15분에 끝내려면 새 길이 필요했다.</div></div>
+<h2 id="s54">54쪽<small>New Solution – Automotive Ethernet</small></h2>
+<div class="row"><div class="orig">Automotive Ethernet is a networking technology readily available in computers and laptops with a sufficient data rate. Target applications are ADAS and infotainment. Challenges: Ethernet does not meet the EMI/RFI requirements of OEMs; could not offer sufficiently low latency; does not have the means to control the bandwidth allocation; does not offer any means of time synchronization between devices</div><div class="exp">컴퓨터용 이더넷을 그대로는 못 쓴다.</div></div>
+<div class="tw"><table><tr><th>일반 이더넷의 문제</th><th>해결</th></tr><tr><td>전자파 잡음(EMI)</td><td><b>OABR</b> (한 쌍의 꼬임선, 56쪽)</td></tr><tr><td>지연이 길고 들쭉날쭉</td><td><b>802.1Qbv</b> guard band, <b>802.1Qbu</b> preemption</td></tr><tr><td>대역폭 배분 불가</td><td><b>802.1Q</b> 우선순위</td></tr><tr><td>시간 동기 없음</td><td><b>802.1AS</b> / IEEE 1588</td></tr></table></div>
+<div class="note"><b>필기</b> 문제마다 해결책을 화살표로 이어 놓았다. 이 표가 그것이고, 모두 맞다.</div>
+<h2 id="s55">55~58쪽<small>OPEN Alliance BroadR-Reach (OABR)</small></h2>
+<div class="row"><div class="orig">emissions are beyond the limit lines. BMW and Broadcom has shown that transmitting Ethernet packets at 100 Mbps over unshielded cabling is possible. Single Unshielded Twisted Pair (S-UTP). BR-PHY: 100 Mbps databits mapped to 4-bit symbols at 25 MHz → 3-bit packets at 33 MHz by 4B/3B converter → scrambled, converted to pairs of ternary symbols at 66 MHz. PAM-3. Symbol rate: 66.67 Mbaud, Data rate: 100 Mbit/s (66.67 Mbaud * 3 bit / 2 symbols)</div><div class="exp">선 한 쌍으로 전자파를 줄이며 100 Mbps.</div></div>
+<div class="sol"><div class="solh">왜 3비트를 2심볼로</div>PAM-3은 −1, 0, +1 세 값. 두 심볼이면 3 × 3 = 9가지라 3비트(8가지)를 담는다. 그래서 100 Mbps를 <b>66.7 MHz</b>로 보낸다. 주파수가 낮으니 전자파도 줄어든다.</div>
+<h2 id="s59">59~62쪽<small>Pilot project, standardization, protocol stack</small></h2>
+<div class="row"><div class="orig">BMW chose to use the Surround View System (SVS) as a pilot application for BroadR-Reach/100BASE-T1 Ethernet. In 2011, BMW decides to migrate the infotainment and ADAS domains from MOST to 100BASE-T1. In Nov. 2011, BMW, NXP, and Broadcom started the One Pair EtherNet (OPEN) Alliance. IEEE 1000BASE-T1 (802.3bp), 100BASE-T1 (802.3bw), 10BASE-T1S (802.3cg) … Audio Video Bridging (AVB): improved synchronization, low-latency, and reliability for switched Ethernet. DoIP, SOME/IP</div><div class="exp">장점은 <b>위층(IP, TCP, 앱)을 그대로 쓰고 물리층만</b> 바꾸면 된다는 것. 계층화의 힘이다(Ch.1).</div></div>
+<h2 id="s63">63~66쪽<small>Time-Sensitive Networking (TSN)</small></h2>
+<div class="row"><div class="orig">Time-Sensitive Networking (TSN) is a set of standards under development by IEEE 802.1 working group. Renamed from Audio Video Bridging task group in Nov. 2012. three categories: Time synchronization / Scheduling and traffic shaping / Selection of paths, path reservation, and fault-tolerance. Time in TSN networks is usually distributed from one central time source using IEEE 1588 Precision Time Protocol. Priorities are indicated by PRIO field of IEEE 802.1Q VLAN header</div><div class="exp"><b>시계를 맞추고 → 시간표를 지키고 → 길을 예약한다.</b> 이더넷에 FlexRay의 장점을 넣은 것이다. 우선순위는 3비트(0~7).</div></div>
+<h2 id="s67">67쪽<small>802.1Qbv Time-Aware Scheduler</small></h2>
+<div class="row"><div class="orig">IEEE 802.1Qbv time-aware scheduler is designed to separate the different forms of communication on the Ethernet network into fixed-length, repeating time cycles, as is the case with FlexRay. Time slice 1 is only used for transmission of VLAN priority-tagged traffic. Time slice 2 is used to transfer the rest of priorities</div><div class="exp">시간을 주기로 나누고, 앞 칸은 <b>중요한 것 전용</b>, 뒤 칸은 나머지.</div></div>
+<h2 id="s68">68~69쪽<small>Scheduling Problem과 Guard Band</small></h2>
+<div class="row"><div class="orig">Time critical or real-time frames may be delayed due to too late transmission in the previous time slice. Placing a guard band in advance of time slice 1 solves the scheduling problem: No new Ethernet frames may be transmitted, but the time may be used to complete transmissions that are already in progress. It must be the transmission time of maximum-size frame, e.g., 123.36 μsec for Fast Ethernet (100 Mbps)</div><div class="exp">중요한 칸이 시작되기 직전을 비워 둔다.</div></div>
+<div class="sol"><div class="solh">왜 필요한가</div>이더넷은 <b>보내던 프레임을 중간에 못 끊는다.</b> 큰 트럭이 막차로 들어오면 다음 칸의 구급차가 막힌다. 그래서 구급차 시간 직전에는 <b>새 차를 못 들어오게</b> 한다.<br>크기: 가장 긴 프레임이 빠져나갈 시간. 1542바이트 × 8 / 100 Mbps = <b>123.36 μs</b></div>
+<div class="fig"><b>1542는 어디서 나왔나</b> 프레임 1522(VLAN 포함) + preamble 8 + 프레임 간격 12 = 1542바이트.</div>
+<h2 id="s70">70쪽<small>802.1Qbu/802.3br Frame Preemption</small></h2>
+<div class="row"><div class="orig">Frame preemption always operate on a pure link-by-link basis and only fragments from one Ethernet switch to the next. Each partial frame is completed by CRC32 for error detection and is stored in the next switch to await delivery of the second part of the frame. Frame preemption significantly reduces the guard band (to 127 bytes)</div><div class="exp">비워 두는 시간이 아까우니 줄여 보자.</div></div>
+<div class="sol"><div class="solh">효과</div>트럭을 <b>칸칸이 끊을 수 있게</b> 하면 마지막 한 칸이 지나갈 시간만 비우면 된다. guard band 1542 → <b>127바이트</b>: 100 Mbps에서 123.4 μs → <b>10.2 μs</b>.</div>
+<div class="note"><b>필기</b> "slice 1 시간이 되면 slice 2 데이터를 잘라서 멈추고, slice 1이 끝나면 나머지를 전송". 맞다.</div>
+<h2 id="s71">71~73쪽<small>Hyundai-Kia Motors</small></h2>
+<div class="row"><div class="orig">Adoption of IVN Technology: LIN, CAN, FlexRay (2011~2016), MOST (2011~), Automotive Ethernet (2019~)</div><div class="exp">그림상 FlexRay는 2016년쯤 끝나고 이더넷이 2019년부터 들어온다.</div></div>
+<h2 id="e1">기출 — CAN 비트 경쟁<small>2023 기말 4번, 15점</small></h2>
+<div class="sol"><div class="solh">문제</div>A 00100110010, B 00101001110, C 01001010111, D 00100101101이 동시에 시작한다. 비트별 상태와 탈락 지점은? (D = dominant = 0, R = recessive = 1. 시험지는 recessive를 S로 표기)</div>
+<div class="tw"><table><tr><th>비트</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr><tr><td>A</td><td>D</td><td>D</td><td>R</td><td>D</td><td>D</td><td>R</td><td><b>R ✕</b></td><td></td><td></td><td></td><td></td></tr><tr><td>B</td><td>D</td><td>D</td><td>R</td><td>D</td><td><b>R ✕</b></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>C</td><td>D</td><td><b>R ✕</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>D</td><td>D</td><td>D</td><td>R</td><td>D</td><td>D</td><td>R</td><td>D</td><td>R</td><td>R</td><td>D</td><td>R</td></tr><tr><td>버스</td><td>D</td><td>D</td><td>R</td><td>D</td><td>D</td><td>R</td><td>D</td><td>R</td><td>R</td><td>D</td><td>R</td></tr></table></div>
+<div class="sol"><div class="solh">답</div>C는 2번째, B는 5번째, A는 7번째 비트에서 탈락. <b>D가 이긴다.</b><br>검산: 수로 바꾸면 D 0x12D &lt; A 0x132 &lt; B 0x14E &lt; C 0x257. 가장 작은 D가 이기고, <b>큰 것부터 먼저 떨어진다.</b></div>
+<h2 id="e2">기출 — CAN 전송 순서<small>2024 기말 3번, 15점</small></h2>
+<div class="sol"><div class="solh">문제</div>17쪽 그림. 도착: 칸 1에 0x34(B), 칸 1 도중 0x12(A)와 0x67(C), 칸 2 도중 0x52(D), 그다음 0x34(B)와 0xC5(A), 0xB4(C), 뒤에 0x34(B). 전송 순서는?</div>
+<div class="tw"><table><tr><th>순서</th><th>기다리는 것</th><th>나가는 것</th></tr><tr><td>1</td><td>34</td><td><b>0x34</b></td></tr><tr><td>2</td><td>12, 67</td><td><b>0x12</b></td></tr><tr><td>3</td><td>52, 67</td><td><b>0x52</b></td></tr><tr><td>4</td><td>34, 67, C5</td><td><b>0x34</b></td></tr><tr><td>5</td><td>67, B4, C5</td><td><b>0x67</b></td></tr><tr><td>6</td><td>34, B4, C5</td><td><b>0x34</b></td></tr><tr><td>7</td><td>B4, C5</td><td><b>0xB4</b></td></tr><tr><td>8</td><td>C5</td><td><b>0xC5</b></td></tr></table></div>
+<div class="only"><b>필기·자료 바로잡기</b> 시험지 표에는 0x84, 그림에는 0xB4로 다르게 적혀 있다. 어느 쪽이든 0x67보다 크고 0xC5보다 작아 순서는 같다. 5번째의 0x67은 마지막 0x34가 도착하기 전에 시작했으므로 먼저 나간다(전송 중에는 끼어들 수 없다).</div>
+<div class="sol"><div class="solh">충돌 해결 방식 서술</div>동시에 시작하면 ID를 앞 비트부터 비교하고, recessive를 보냈는데 dominant를 읽은 노드가 물러난다. ID가 작은 메시지가 손상 없이 이어진다. 진 노드는 버스가 비면 다시 시도한다.</div>
+<h2 id="e4">기출 — LIN과 FlexRay<small>2023 기말 5번, 15점</small></h2>
+<div class="tw"><table><tr><th></th><th>LIN</th><th>FlexRay</th></tr><tr><td>CAN의 어떤 문제를</td><td>단순한 장치에 쓰기엔 <b>비싸다</b></td><td><b>느리고(1 Mbps), 지연이 확률적</b>이고, 이중화가 안 된다</td></tr><tr><td>속도</td><td>19.2 kbps</td><td>10 Mbps</td></tr><tr><td>MAC</td><td>master가 polling, 충돌 없음</td><td>static은 TDMA, dynamic은 mini-slot</td></tr><tr><td>특징</td><td>한 가닥, slave에 수정 발진기 없음, 최대 16노드</td><td>채널 2개, 지연 상한 보장</td></tr><tr><td>응용</td><td>창문, 문, 시트, 미러, 비 센서</td><td>파워트레인, 섀시, X-by-wire</td></tr></table></div>
+<h2 id="e5">기출 — TSN<small>2026 기말 2번</small></h2>
+<div class="sol"><div class="solh">(a) TAS의 QoS</div>통신 주기를 Static과 Dynamic으로 나눈다. Static에는 제어용 고우선 프레임만 정해진 시각에 보내 지연과 jitter를 묶어 두고, Dynamic에는 나머지를 유연하게 보낸다. 게이트를 시간표대로 여닫는다.</div>
+<div class="sol"><div class="solh">(b) Guard Band</div>이더넷은 전송 중인 프레임을 끊을 수 없어, Static 직전에 시작한 프레임이 Static을 침범한다. 직전 구간에 새 전송을 막아 이를 없앤다. 크기는 최대 프레임의 전송 시간. <b>단점: 그동안 링크가 놀아 효율이 떨어진다.</b></div>
+<div class="sol"><div class="solh">(c) 802.1Qbu</div>낮은 순위 프레임을 조각으로 나눠 중간에 멈출 수 있게 한다. guard band가 <b>조각 하나의 시간</b>이면 충분하므로 결정성은 그대로 두고 효율이 오른다.</div>
+<h2 id="e6">한 장 요약<small></small></h2>
+<details class="q"><summary>CAN에서 0이 이기는 이유?</summary><div>버스가 wired-AND라 한 노드라도 dominant(0)를 내보내면 전체가 dominant가 된다.</div></details>
+<details class="q"><summary>CSMA/BA가 CSMA/CD보다 나은 점?</summary><div>충돌해도 우선순위가 가장 높은 프레임이 손상 없이 계속되어 낭비가 없고 실시간성이 있다. 대신 비트 시간이 전파 지연보다 충분히 길어야 해서 속도와 거리에 한계가 있다.</div></details>
+<details class="q"><summary>event-triggered와 time-triggered?</summary><div>사건이 생길 때 보냄(유연, 지연 불확정) / 정해진 시각에 보냄(결정적, 빈 칸 낭비).</div></details>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 In-Vehicle Networking 강의자료 73쪽(영어 원문을 줄여 옮김). PDF의 15~25쪽은 인쇄된 번호와 순서가 달라 둘 다 적었다. 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 기출은 2023·2024·2026 기말(2026은 복원본)이고 비트 경쟁은 다시 확인했다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: 23쪽 remote frame의 데이터 칸, 33쪽 LIN start/stop 비트(1/0 → 0/1), 67쪽 "IEEE 02.1Qbv" → 802.1Qbv. 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
