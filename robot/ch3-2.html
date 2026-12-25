@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지능형로봇공학 Ch.3-2 — 동차변환과 회전 표현 · 통합 해설</title>
+<style>/* 강의 통합 해설 표준 서식. build_html.py 에서 <style> 안에 그대로 넣는다. */
+:root{--ink:#1a1a1a;--dim:#6b7280;--line:#e3e7ec;--navy:#12305e;--acc:#0057b8;
+      --bg:#fff;--soft:#f5f8fc;--code:#f7f9fb;--hand:#c0392b;--handbg:#fff5f4;
+      --exam:#fff8e1;--examb:#d4a017;--key:#e8f4ea;--keyb:#4a9d5f;
+      --said:#eef4fb;--saidb:#5b87c4;--only:#f3eefb;--onlyb:#7d5ba6;
+      --board:#fdf0ea;--boardb:#c2612f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+     font-size:15.5px;line-height:1.85;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 110px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.5px;color:var(--navy)}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.intro{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;
+       margin:22px 0 8px;font-size:14.5px;border-radius:0 8px 8px 0}
+.intro b{color:var(--navy)}
+.cov{margin:10px 0 4px;padding:10px 16px;border-radius:7px;font-size:14px}
+.cov.ok{background:var(--key);border:1px solid var(--keyb);color:#2f6b40}
+.cov.bad{background:#fdecea;border:1px solid #d9534f;color:#a3372f}
+.cov b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 30px;font-size:13.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chip{display:inline-block;width:15px;height:15px;border-radius:3px;border:1px solid #ccc}
+.c1{background:var(--code)} .c2{background:var(--handbg);border-color:#e6b0aa}
+.c3{background:var(--exam);border-color:var(--examb)} .c4{background:var(--key);border-color:var(--keyb)}
+.c5{background:var(--said);border-color:var(--saidb)} .c6{background:var(--only);border-color:var(--onlyb)}
+.c7{background:var(--board);border-color:var(--boardb)}
+h2{font-size:19px;margin:56px 0 2px;padding:11px 16px;background:var(--navy);
+   color:#fff;border-radius:7px 7px 0 0;line-height:1.4}
+h2 small{font-weight:400;opacity:.8;font-size:13.5px;display:block;margin-top:2px}
+h3{font-size:15.5px;margin:26px 0 8px;color:#22406e;border-bottom:2px solid var(--line);padding-bottom:5px}
+.row{margin:0 0 -1px;border:1px solid var(--line)}
+.orig{background:var(--code);padding:9px 15px;font-size:14px;color:#2b2b2b;
+      border-bottom:1px dashed var(--line)}
+.hand{background:var(--handbg);color:var(--hand);font-weight:600;
+      padding:1px 5px;border-radius:3px}
+.exp{padding:11px 15px;background:#fff}
+.exp b{color:var(--navy)}
+.fig{margin:14px 0;padding:11px 16px;background:var(--soft);border-left:3px solid #90a4b8;
+     font-size:14.3px;border-radius:0 6px 6px 0}
+.said{margin:12px 0;padding:11px 16px;background:var(--said);
+      border-left:3px solid var(--saidb);border-radius:0 6px 6px 0;font-size:14.3px}
+.said b{color:#28527f}
+.said .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--saidb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.said q{font-style:normal;color:#1f3f63}
+.only{margin:12px 0;padding:11px 16px;background:var(--only);
+      border-left:3px solid var(--onlyb);border-radius:0 6px 6px 0;font-size:14.3px}
+.only>b:first-child{color:#5c3f80}
+.only .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--onlyb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.board{margin:12px 0;padding:11px 16px;background:var(--board);
+       border-left:3px solid var(--boardb);border-radius:0 6px 6px 0;font-size:14.3px}
+.board>b:first-child{color:#9c4a1f}
+.board .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+           background:var(--boardb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+           vertical-align:1px}
+.exam{margin:16px 0;padding:12px 16px;background:var(--exam);border:1px solid var(--examb);
+      border-radius:7px;font-size:14.5px}
+.exam b{color:#8a6d0b}
+.exam .ts{display:inline-block;font-family:Consolas,"D2Coding",monospace;font-size:12px;
+          background:var(--examb);color:#fff;border-radius:3px;padding:0 5px;margin:0 5px 0 2px;
+          vertical-align:1px}
+.key{margin:16px 0;padding:12px 16px;background:var(--key);border:1px solid var(--keyb);
+     border-radius:7px;font-size:14.5px}
+.key b{color:#2f6b40}
+.eq{font-family:Consolas,"D2Coding",monospace;font-size:14px;background:#fff;
+    padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+sub,sup{font-size:11px}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:8px 0 10px}
+.toc b{display:block;margin-bottom:6px;color:var(--navy)}
+.toc a{color:var(--acc);text-decoration:none;display:inline-block;margin:3px 14px 3px 0;font-size:13.5px}
+.toc a:hover{text-decoration:underline}
+.toc a.apx{color:var(--onlyb)}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;
+     padding:9px 14px;border-radius:22px;text-decoration:none;font-size:13px;opacity:.9}
+@media(max-width:640px){.wrap{padding:24px 13px 80px}h1{font-size:21px}.eq{white-space:normal}}
+
+
+.eq{white-space:normal;font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:15.5px;border:0;padding:0 2px;background:none}
+.eqb{font-family:"Cambria Math",Cambria,"Malgun Gothic",serif;font-size:17px;text-align:center;margin:12px 0;overflow-x:auto;padding:4px}
+.f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.94em}
+.f i{display:block;font-style:normal;padding:0 5px;white-space:nowrap}.f i:first-child{border-bottom:1.3px solid currentColor}
+.note{margin:12px 0;padding:11px 16px;background:var(--handbg);border-left:3px solid var(--hand);border-radius:0 6px 6px 0;font-size:14.3px}
+.note>b:first-child{color:var(--hand);margin-right:4px}.note .hand{background:none;padding:0}
+.fig>b:first-child,.only>b:first-child,.key>b:first-child,.exam>b:first-child{margin-right:5px}
+.sol{margin:12px 0;padding:11px 16px 13px;border:1px solid #b9cbe2;border-radius:7px;background:#fbfdff}
+.solh{font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:3px}
+figure{margin:16px 0;text-align:center}figure svg{width:100%;height:auto;font-family:"Malgun Gothic",system-ui,sans-serif}
+figcaption{font-size:13.3px;color:var(--dim)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.3px}
+th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--navy);white-space:nowrap}
+.q{margin:10px 0;border:1px solid var(--line);border-radius:7px;padding:9px 15px;font-size:14.5px}.q summary{cursor:pointer;font-weight:600;color:var(--navy)}.q div{padding-top:7px}
+.mono{font-family:Consolas,monospace;letter-spacing:1px}
+.toc .pt{display:block;margin:12px 0 2px;font-size:13.5px}
+sub,sup{line-height:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>지능형로봇공학 Ch.3-2 — 동차변환과 회전 표현 · 통합 해설</h1>
+<div class="intro">앞 자료의 "돌리고 옮기기"를 <b>4×4 행렬 하나(T)</b>로 묶는다. 그러면 좌표계가 열 개라도 <b>곱하기만</b> 하면 된다. 뒤쪽은 회전을 숫자 3개로 줄여 쓰는 법(고정각, 오일러각, 축-각도)이다. <b>중간고사 2, 3, 4번이 모두 여기서 나왔다.</b></div><div class="key"><b>시간이 없으면</b> 8쪽(T의 생김새) → 21~22쪽(곱하기, 뒤집기) → <b>24~26쪽</b> → 31·33·34쪽(각도 꺼내기) → 36쪽 → 부록 중간고사 2, 3, 4번.</div>
+<div class="legend"><span><i class="chip c1"></i>원문</span><span><i class="chip c2"></i>손글씨 필기</span><span><i class="chip c6"></i>바로잡기</span><span><i class="chip c3"></i>시험 · 주의</span><span><i class="chip c4"></i>정리</span></div>
+<div class="toc"><b>목차</b><b class="pt">0부 · 준비 운동</b><a href="#p1">0-1 T 하나로 읽는 법 · 4×4 행렬의 네 구역</a><a href="#p2">0-2 atan2(y, x) · 각도를 정확히 꺼내는 함수</a><b class="pt">동차변환 T</b><a href="#s1">1~7쪽 · Review — 앞 자료 복습</a><a href="#s8">8쪽 · Homogeneous Transform</a><a href="#s9">9쪽 · Example 2.2</a><a href="#s10">10~12쪽 · Translation operator를 T로</a><a href="#s13">13~14쪽 · Rotation operator를 T로</a><a href="#s15">15쪽 · Example 2.3</a><a href="#s16">16~17쪽 · Transformation operators, Example 2.4</a><a href="#s18">18쪽 · Mapping vs Operator</a><a href="#s19">19쪽 · T의 세 가지 쓰임</a><b class="pt">T의 계산</b><a href="#s20">20쪽 · Transform arithmetic</a><a href="#s21">21쪽 · Compound Transforms — 곱하기</a><a href="#s22">22쪽 · Inverting a transform — 뒤집기</a><a href="#s23">23쪽 · Example 2.5</a><a href="#s24">24쪽 · Transform Equations ①</a><a href="#s25">25쪽 · Transform Equations ②</a><a href="#s26">26쪽 · Example 2.6 — 볼트 집기</a><b class="pt">회전을 나타내는 여러 방법</b><a href="#s27">27쪽 · 회전은 숫자 몇 개인가</a><a href="#s28">28쪽 · Example 2.7 — 순서를 바꾸면 다르다</a><a href="#s29">29~30쪽 · X-Y-Z fixed angles</a><a href="#s31">31쪽 · X-Y-Z fixed angles — 행렬과 각도 꺼내기</a><a href="#s32">32쪽 · 움직이는 축으로 돌리기</a><a href="#s33">33쪽 · Z-Y-X Euler Angles</a><a href="#s34">34쪽 · Z-Y-Z Euler Angles</a><a href="#s35">35쪽 · Axis-Angle rotation</a><a href="#s36">36쪽 · 축-각도 ↔ 회전행렬</a><a href="#s37">37쪽 · Review</a><b class="pt">부록</b><a href="#e0" class=apx>한 장 요약 · 오픈북이면 이것만 들고 간다</a><a href="#e1" class=apx>2026 중간고사 (학생 복원본) · 2, 3, 4번</a><a href="#e2" class=apx>모의고사 중 3장 문제 · 1~3회</a><a href="#e3" class=apx>이 문서 읽는 법 · 출처 · 무엇을 보고 만들었나</a></div>
+<h2 id="p1">0-1 T 하나로 읽는 법<small>4×4 행렬의 네 구역</small></h2>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;overflow-x:auto"><span class="eq">T =</span><table style="width:auto;margin:0;border:0;border-left:2px solid #1a1a1a;border-right:2px solid #1a1a1a;border-radius:5px;background:none"><tr><td style="border:0;padding:3px 12px;text-align:center">방향 R (3×3)</td><td style="border:0;padding:3px 12px;text-align:center">위치 p (3×1)</td></tr><tr><td style="border:0;padding:3px 12px;text-align:center">0  0  0</td><td style="border:0;padding:3px 12px;text-align:center">1</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> 맨 아래 줄 0 0 0 1은 계산을 맞추려고 붙인 장식이다. 읽을 때는 <b>왼쪽 위 3×3 = 어느 쪽을 보나, 오른쪽 세로 = 어디 있나</b>만 본다.</div>
+<h2 id="p2">0-2 atan2(y, x)<small>각도를 정확히 꺼내는 함수</small></h2>
+<div class="tw"><table><tr><th></th><th>tan⁻¹(y/x)</th><th>atan2(y, x)</th></tr><tr><td>(1, 1)</td><td>45°</td><td>45°</td></tr><tr><td>(−1, −1)</td><td><b>45° (틀림)</b></td><td><b>−135°</b></td></tr><tr><td>x = 0</td><td>0으로 나눔</td><td>±90°</td></tr></table></div>
+<div class="fig"><b>쉽게 말하면</b> 두 수의 <b>부호를 따로</b> 보기 때문에 몇 사분면인지 안다. 순서는 항상 <b>y(sin 쪽) 먼저</b>.</div>
+<h2 id="s1">1~7쪽<small>Review — 앞 자료 복습</small></h2>
+<div class="row"><div class="orig">Review: Positions / Coordinate Frames / Translation and Rotation of Frames / Rotation Matrix / Mapping. ᴬP = ᴮP + ᴬP<sub>BORG</sub> (translation), ᴬP = ᴬ<sub>B</sub>R ᴮP (rotation), ᴬP = ᴬ<sub>B</sub>R ᴮP + ᴬP<sub>BORG</sub> (general)</div><div class="exp">Ch.3-1의 22~29쪽과 같은 내용이다. 결론 식 하나만 들고 넘어간다.</div></div>
+<h2 id="s8">8쪽<small>Homogeneous Transform</small></h2>
+<div class="row"><div class="orig">Can we devise a cleaner operator for general transform? ᴬP = ᴬ<sub>B</sub>R ᴮP + ᴬP<sub>BORG</sub> is a bit messy. We need something like ᴬP = ᴬ<sub>B</sub>T ᴮP. [ᴬP; 1] = [ᴬ<sub>B</sub>R ᴬP<sub>BORG</sub>; 0 0 0 1][ᴮP; 1]. This 4x4 matrix is called a homogeneous transform!</div><div class="exp">곱하고 더하기가 계속 섞이면 지저분하다. 벡터 끝에 <b>1을 하나 붙이면</b> 더하기가 곱하기 안으로 들어간다. 첫 줄을 곱해 보면 R·P + p·1이 그대로 나온다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">회전 후 평행이동 ⇒ 불편</span>, R에 <span class="hand">회전</span>, P에 <span class="hand">평행이동</span>. 맞다.</div>
+<h2 id="s9">9쪽<small>Example 2.2</small></h2>
+<div class="row"><div class="orig">Frame {B} is rotated relative to frame {A} about Ẑ by 30 degrees, translated 10 units in X̂<sub>A</sub>, and translated 5 units in Ŷ<sub>A</sub>. Find ᴬP, where ᴮP = [3 7 0]ᵀ.</div><div class="exp">T를 만들고 곱한다.</div></div>
+<div class="sol"><div class="solh">풀이</div>T = [0.866 −0.5 0 10; 0.5 0.866 0 5; 0 0 1 0; 0 0 0 1]<br><span class="eq"><sup>A</sup>P = [0.866×3−0.5×7+10, 0.5×3+0.866×7+5, 0] = </span> <b>[9.098, 12.562, 0]ᵀ</b></div>
+<div class="note"><b>필기</b> <span class="hand">* Mapping 시 T matrix 사용</span>, 옆에 3, 7, 0, 1. 끝에 1을 붙이는 걸 표시했다. 맞다.</div>
+<h2 id="s10">10~12쪽<small>Translation operator를 T로</small></h2>
+<div class="row"><div class="orig">Operators can: Move a point / Rotate a vector / Or both. Operator is usually used in a single coordinate frame! ᴬP₂ = ᴬP₁ + ᴬQ = D<sub>Q</sub>(q) ᴬP₁, D<sub>Q</sub>(q) = [I q; 0 1]. Moving a point in space / Moving the frame in space</div><div class="exp">이동만 하는 T는 왼쪽 위가 <b>단위행렬 I</b>다. D는 displacement. 점을 옮기나 좌표계를 옮기나 식은 같다.</div></div>
+<div class="note"><b>필기</b> R과 P가 T 하나로 들어가는 그림. 맞다.</div>
+<h2 id="s13">13~14쪽<small>Rotation operator를 T로</small></h2>
+<div class="row"><div class="orig">ᴬP₂ = R ᴬP₁. R is the same as the rotation matrix that describes a frame rotated by R related to the reference frame! Rotation operator along the axis K̂ by θ: ᴬP₂ = R<sub>K</sub>(θ) ᴬP₁. R<sub>z</sub>(θ) = [cθ −sθ 0 0; sθ cθ 0 0; 0 0 1 0; 0 0 0 1]</div><div class="exp">회전만 하는 T는 오른쪽 세로가 0이다.</div></div>
+<h2 id="s15">15쪽<small>Example 2.3</small></h2>
+<div class="row"><div class="orig">ᴬP₁ = [0 2 0]ᵀ를 Ẑ로 30° 회전: ᴬP₂ = [−1.000 1.732 0.000]ᵀ</div><div class="exp">Ch.3-1의 32쪽과 같은 문제.</div></div>
+<div class="note"><b>필기</b> <span class="hand">* Vector의 Rot.</span></div>
+<h2 id="s16">16~17쪽<small>Transformation operators, Example 2.4</small></h2>
+<div class="row"><div class="orig">Translation+Rotation: ᴬP₂ = T ᴬP₁. Transform that rotates by R and translates by Q is the same as the transform that describes a frame rotated by R and translated by Q relative to the reference frame. Example 2.4: ᴬP₁ = [3 7 0]ᵀ를 Ẑ로 30° 회전하고 10, 5 이동 → [9.098 12.562 0.000]ᵀ</div><div class="exp">9쪽과 숫자가 같다. 하나는 보는 사람을 바꾼 것, 하나는 점을 옮긴 것.</div></div>
+<div class="note"><b>필기</b> <span class="hand">* Vector 이동 시 T matrix 사용</span>. 맞다.</div>
+<h2 id="s18">18쪽<small>Mapping vs Operator</small></h2>
+<div class="row"><div class="orig">ᴬP = ᴬ<sub>B</sub>T ᴮP = [9.098 12.562 0.000]ᵀ / ᴬP₂ = T ᴬP₁ = [9.098 12.562 0.000]ᵀ</div><div class="exp">9쪽과 17쪽을 나란히 놓았다.</div></div>
+<div class="tw"><table><tr><th></th><th>Mapping</th><th>Operator</th></tr><tr><td>무엇이 움직이나</td><td>보는 사람(좌표계)</td><td>점</td></tr><tr><td>점의 개수</td><td>하나 (이름만 바뀜: ᴮP → ᴬP)</td><td>둘 (P₁ → P₂)</td></tr><tr><td>좌표계</td><td>둘 ({A}, {B})</td><td>하나 ({A})</td></tr><tr><td>계산</td><td><b>똑같다</b></td><td><b>똑같다</b></td></tr></table></div>
+<div class="note"><b>필기</b> <span class="hand">좌표계 이동 / 점의 이동</span>, <span class="hand">동일</span>. 맞다.</div>
+<h2 id="s19">19쪽<small>T의 세 가지 쓰임</small></h2>
+<div class="row"><div class="orig">1. It is a description of a frame. ᴬ<sub>B</sub>T describes the frame {B} relative to the frame {A}. The columns of ᴬ<sub>B</sub>R are unit vectors defining the directions of the principal axes of {B}, and ᴬP<sub>BORG</sub> locates the position of the origin of {B}. 2. It is a transform mapping. ᴬ<sub>B</sub>T maps ᴮP → ᴬP. 3. It is a transform operator. T operates on ᴬP₁ to create ᴬP₂.</div><div class="exp"><b>설명 / 통역 / 이동.</b></div></div>
+<div class="note"><b>필기</b> description, mapping, operator에 동그라미.</div>
+<h2 id="s20">20쪽<small>Transform arithmetic</small></h2>
+<div class="row"><div class="orig">Compound transformations / Inverting a transform / Transform equation</div><div class="exp">곱하기, 뒤집기, 방정식 풀기. 이 셋이 시험이다.</div></div>
+<h2 id="s21">21쪽<small>Compound Transforms — 곱하기</small></h2>
+<div class="row"><div class="orig">ᴮP = ᴮ<sub>C</sub>T ᶜP, ᴬP = ᴬ<sub>B</sub>T ᴮP → ᴬP = ᴬ<sub>B</sub>T ᴮ<sub>C</sub>T ᶜP → ᴬ<sub>C</sub>T = ᴬ<sub>B</sub>T ᴮ<sub>C</sub>T = [ᴬ<sub>B</sub>R ᴮ<sub>C</sub>R, ᴬ<sub>B</sub>R ᴮP<sub>CORG</sub>+ᴬP<sub>BORG</sub>; 0 0 0 1]</div><div class="exp">C → B → A로 통역을 두 번 한다.</div></div>
+<div class="eqb"><sup>A</sup><sub>C</sub>T = <sup>A</sup><sub>B</sub>T · <sup>B</sup><sub>C</sub>T</div>
+<div class="sol"><div class="solh">손으로 곱할 때</div>4×4를 다 곱하지 말고 둘로 나눈다. <b>방향: R₁R₂. 위치: R₁p₂ + p₁.</b></div>
+<div class="note"><b>필기</b> B끼리 지우는 빗금. 맞다.</div>
+<h2 id="s22">22쪽<small>Inverting a transform — 뒤집기</small></h2>
+<div class="row"><div class="orig">Inverse of ᴬ<sub>B</sub>T should be ᴮ<sub>A</sub>T. We can use matrix inverse. Or we can leverage the structure: ᴮ<sub>A</sub>R = ᴬ<sub>B</sub>Rᵀ, ᴬ<sub>B</sub>R ᴮP<sub>AORG</sub> + ᴬP<sub>BORG</sub> = 0 → ᴮ<sub>A</sub>T = [ᴬ<sub>B</sub>Rᵀ, −ᴬ<sub>B</sub>Rᵀ ᴬP<sub>BORG</sub>; 0 0 0 1]</div><div class="exp">4×4 역행렬 공식 없이 <b>두 조각</b>으로 뒤집는다.</div></div>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;overflow-x:auto"><span class="eq">T<sup>−1</sup> =</span><table style="width:auto;margin:0;border:0;border-left:2px solid #1a1a1a;border-right:2px solid #1a1a1a;border-radius:5px;background:none"><tr><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">R<sup>T</sup></span></td><td style="border:0;padding:3px 12px;text-align:center"><span class="eq">−R<sup>T</sup>p</span></td></tr><tr><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">1</td></tr></table></div>
+<div class="exam"><b>실수 1위</b> 위치를 그냥 <b>−p로 쓰는 것.</b> "내가 보기에 너는 앞쪽 3m"를 네 입장에서 말하면, 네가 보는 방향에 따라 "왼쪽 3m"일 수도 있다. 그래서 Rᵀ를 곱해 상대의 방향으로 바꿔야 한다.</div>
+<div class="note"><b>필기</b> <span class="hand">ᴬ<sub>B</sub>T와 ᴮ<sub>A</sub>T 관계</span>, Rᵀ = R⁻¹. 맞다.</div>
+<h2 id="s23">23쪽<small>Example 2.5</small></h2>
+<div class="row"><div class="orig">{B} is rotated relative to {A} about Ẑ by 30 degree and translated 4 units in X̂<sub>A</sub> and 3 units in Ŷ<sub>A</sub>. Find ᴮ<sub>A</sub>T.</div><div class="exp">22쪽 공식에 넣는다.</div></div>
+<div class="sol"><div class="solh">풀이</div>Rᵀ = [0.866 0.5 0; −0.5 0.866 0; 0 0 1]<br><span class="eq">−R<sup>T</sup>p = −[0.866×4+0.5×3, −0.5×4+0.866×3, 0] = [−4.964, −0.598, 0]</span></div>
+<div class="note"><b>필기</b> <span class="hand">−30°, transpose</span>, <span class="hand">→ −ᴬ<sub>B</sub>Rᵀ P<sub>BORG</sub></span>. 30° 회전의 반대는 −30° 회전이라는 뜻. 맞다.</div>
+<h2 id="s24">24쪽<small>Transform Equations ①</small></h2>
+<div class="row"><div class="orig">ᵁ<sub>D</sub>T = ᵁ<sub>A</sub>T ᴬ<sub>D</sub>T, ᵁ<sub>D</sub>T = ᵁ<sub>B</sub>T ᴮ<sub>C</sub>T ᶜ<sub>D</sub>T → ᵁ<sub>A</sub>T ᴬ<sub>D</sub>T = ᵁ<sub>B</sub>T ᴮ<sub>C</sub>T ᶜ<sub>D</sub>T → ᴮ<sub>C</sub>T = ᵁ<sub>B</sub>T⁻¹ ᵁ<sub>A</sub>T ᴬ<sub>D</sub>T ᶜ<sub>D</sub>T⁻¹</div><div class="exp">U에서 D로 가는 길이 <b>두 갈래</b>. 어느 길로 가든 도착은 같으니 등호로 놓고, 모르는 것만 남긴다.</div></div>
+<figure><svg viewBox="0 0 400 185" style="max-width:400px" role="img"><line x1="69.0" y1="121.0" x2="134.63603896932108" y2="55.36396103067893" stroke="#c0392b" stroke-width="2.6" stroke-dasharray=""/><polygon points="141.0,49.0 137.8,58.5 131.5,52.2" fill="#c0392b"/><line x1="168.0" y1="40.0" x2="303.0" y2="40.0" stroke="#c0392b" stroke-width="2.6" stroke-dasharray=""/><polygon points="312.0,40.0 303.0,44.5 303.0,35.5" fill="#c0392b"/><line x1="70.0" y1="132.0" x2="141.1747739187817" y2="146.23495478375634" stroke="#2563b8" stroke-width="2.6" stroke-dasharray=""/><polygon points="150.0,148.0 140.3,150.6 142.1,141.8" fill="#2563b8"/><line x1="173.0" y1="147.0" x2="268.23047923874844" y2="125.02373556028883" stroke="#2f7d4a" stroke-width="2.6" stroke-dasharray=""/><polygon points="277.0,123.0 269.2,129.4 267.2,120.6" fill="#2f7d4a"/><line x1="294.0" y1="112.0" x2="321.9750776405004" y2="56.04984471899924" stroke="#2563b8" stroke-width="2.6" stroke-dasharray=""/><polygon points="326.0,48.0 326.0,58.1 318.0,54.0" fill="#2563b8"/><circle cx="60" cy="130" r="3.5" fill="#1a1a1a"/><text x="46" y="152" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">{U}</text><circle cx="150" cy="40" r="3.5" fill="#1a1a1a"/><text x="150" y="28" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">{A}</text><circle cx="330" cy="40" r="3.5" fill="#1a1a1a"/><text x="330" y="28" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">{D}</text><circle cx="160" cy="150" r="3.5" fill="#1a1a1a"/><text x="160" y="172" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">{B}</text><circle cx="290" cy="120" r="3.5" fill="#1a1a1a"/><text x="290" y="142" fill="#1a1a1a" font-size="14" text-anchor="middle" font-weight="700">{C}</text><text x="225" y="128" fill="#2f7d4a" font-size="12.5" text-anchor="middle" font-weight="400">모르는 것</text><text x="240" y="30" fill="#c0392b" font-size="12.5" text-anchor="middle" font-weight="400">윗길</text><text x="95" y="163" fill="#2563b8" font-size="12.5" text-anchor="middle" font-weight="400">아랫길</text></svg><figcaption>윗길 = 아랫길</figcaption></figure>
+<div class="note"><b>필기</b> 로봇 팔 그림에 <span class="hand">given, given, goal</span>, <span class="hand">S→E→C→O</span>. 주어진 화살표와 구할 화살표를 먼저 그리는 습관. 아주 좋다.</div>
+<h2 id="s25">25쪽<small>Transform Equations ②</small></h2>
+<div class="row"><div class="orig">ᵁ<sub>C</sub>T = ᵁ<sub>A</sub>T ᴰ<sub>A</sub>T⁻¹ ᴰ<sub>C</sub>T, ᵁ<sub>C</sub>T = ᵁ<sub>B</sub>T ᴮ<sub>C</sub>T</div><div class="exp">화살표를 <b>거꾸로 지나가면 역행렬</b>을 쓴다. A에서 D로 가고 싶은데 가진 게 ᴰ<sub>A</sub>T(D에서 A)라면 뒤집는다.</div></div>
+<h2 id="s26">26쪽<small>Example 2.6 — 볼트 집기</small></h2>
+<div class="row"><div class="orig">{B} is manipulator base frame, {T} is the end effector frame, {S} is the tabletop frame and {G} is the bolt frame. We have ᴮ<sub>T</sub>T, ᴮ<sub>S</sub>T and ˢ<sub>G</sub>T. What is the position/orientation of the bolt relative to the end effector? ᵀ<sub>G</sub>T = ᴮ<sub>T</sub>T⁻¹ ᴮ<sub>S</sub>T ˢ<sub>G</sub>T</div><div class="exp">손끝에서 볼트까지: 손끝 → 베이스(<b>거꾸로</b>) → 책상 → 볼트.</div></div>
+<div class="note"><b>필기</b> 초록색으로 given 세 개와 goal. 맞다.</div>
+<div class="exam"><b>시험</b> <b>2026 중간 4번</b>, 모의고사 1·2·3회 4번이 모두 이 유형.</div>
+<h2 id="s27">27쪽<small>회전은 숫자 몇 개인가</small></h2>
+<div class="row"><div class="orig">R = [r₁₁ … r₃₃]. (a) unit norm condition (3 equations) (b) orthogonality condition (3 equations). 9 parameters, 6 constraints: 3 degrees of freedom. Can we just use 3 parameters instead of 9? Cayley's formula: R = (I₃ − S)⁻¹(I₃ + S)</div><div class="exp">9 − 6 = 3. 숫자 9개는 낭비고 <b>3개면 충분하다.</b></div></div>
+<div class="note"><b>필기</b> <span class="hand">단위 벡터</span>, <span class="hand">서로 수직 ⇒ 내적 0</span>, <span class="hand">9 − 6 = 3</span>, <span class="hand">why 9개?</span>, S 행렬에 대각선 하나.</div>
+<div class="fig"><b>why 9개? 의 답</b> S도 칸은 9개지만 대각선이 0이고 위아래가 부호만 반대라 <b>독립인 숫자는 s<sub>x</sub>, s<sub>y</sub>, s<sub>z</sub> 셋</b>뿐이다. 이 셋만 고르면 R이 나온다는 게 Cayley 공식이다.</div>
+<h2 id="s28">28쪽<small>Example 2.7 — 순서를 바꾸면 다르다</small></h2>
+<div class="row"><div class="orig">R<sub>z</sub>(30)R<sub>x</sub>(30) = [0.87 −0.43 0.25; 0.50 0.75 −0.43; 0.00 0.50 0.87] ≠ R<sub>x</sub>(30)R<sub>z</sub>(30) = [0.87 −0.50 0.00; 0.43 0.75 −0.50; 0.25 0.43 0.87]. R<sub>a</sub>R<sub>b</sub> ≠ R<sub>b</sub>R<sub>a</sub>!</div><div class="exp">핸드폰을 들고 해 보면 안다. 옆으로 돌리고 앞으로 눕히기와, 앞으로 눕히고 옆으로 돌리기는 결과가 다르다.</div></div>
+<div class="note"><b>필기</b> <span class="hand">다르다!</span></div>
+<h2 id="s29">29~30쪽<small>X-Y-Z fixed angles</small></h2>
+<div class="row"><div class="orig">1. Start with a known reference frame {A} 2. Rotate {B} about X̂<sub>A</sub> by an angle γ (roll) 3. Rotate {B} about Ŷ<sub>A</sub> by an angle β (pitch) 4. Rotate {B} about Ẑ<sub>A</sub> by an angle α (yaw). All rotations are about axes of the original frame {A}! (thus fixed). Different from commonly used Euler angle</div><div class="exp"><b>방 벽에 붙은 축</b>을 기준으로 X → Y → Z 순서로 돌린다. 물체가 돌아가도 축은 그대로다.</div></div>
+<h2 id="s31">31쪽<small>X-Y-Z fixed angles — 행렬과 각도 꺼내기</small></h2>
+<div class="row"><div class="orig">ᴬ<sub>B</sub>R<sub>XYZ</sub>(γ, β, α) = R<sub>Z</sub>(α)R<sub>Y</sub>(β)R<sub>X</sub>(γ) = [cαcβ, cαsβsγ−sαcγ, cαsβcγ+sαsγ; sαcβ, sαsβsγ+cαcγ, sαsβcγ−cαsγ; −sβ, cβsγ, cβcγ]. α = atan2(r₂₁, r₁₁), β = −asin(r₃₁), γ = atan2(r₃₂, r₃₃) Assuming −π/2 &lt; β &lt; π/2. β = −atan2(−r₃₁, √(r₁₁²+r₂₁²)), α = atan2(r₂₁/cosβ, r₁₁/cosβ), γ = atan2(r₃₂/cosβ, r₃₃/cosβ)</div><div class="exp">고정축이면 <b>나중에 돌린 것을 왼쪽에</b> 붙인다. X 먼저, Z 나중 → Z가 맨 왼쪽.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 오른쪽 식의 <b>β = −atan2(−r₃₁, …)는 부호가 두 번</b> 들어갔다. <span class="eq">r<sub>31</sub> = −sinβ</span>이므로<br><span class="eq">β = atan2(−r<sub>31</sub>, √(r<sub>11</sub><sup>2</sup>+r<sub>21</sub><sup>2</sup>))</span> 가 맞다. 왼쪽의 <span class="eq">β = −asin(r<sub>31</sub>)</span>과도 이래야 같다. 예: r₃₁ = −0.866이면 β = +60°.</div>
+<div class="note"><b>필기</b> <span class="hand">절대좌표 ⇒ 앞에</span>와 왼쪽 화살표. 고정축 회전은 앞(왼쪽)에 곱한다는 규칙. 맞다.</div>
+<div class="exam"><b>각도 이름 순서</b> ROT<sub>XYZ</sub>(γ, β, α)는 <b>X에 γ, Y에 β, Z에 α</b>다. 괄호 순서와 축 순서가 맞춰져 있다. α는 항상 Z.</div>
+<h2 id="s32">32쪽<small>움직이는 축으로 돌리기</small></h2>
+<div class="row"><div class="orig">Z-Y-X Fixed Angles: 1. Start with a known reference frame {A} 2. Rotate {B} about Ẑ<sub>B</sub> by an angle α (yaw) 3. Rotate {B} about Ŷ<sub>B</sub> by an angle β (pitch) 4. Rotate {B} about X̂<sub>B</sub> by an angle γ (roll). All rotations are about axes of current frame {B}</div><div class="exp">이번엔 <b>물체에 붙은 축</b>. 돌 때마다 축도 같이 돈다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> 제목이 "Z-Y-X <b>Fixed</b> Angles"인데 내용은 현재 프레임 {B}의 축으로 도는 <b>Z-Y-X Euler Angles</b>다. 다음 쪽 제목이 맞다.</div>
+<h2 id="s33">33쪽<small>Z-Y-X Euler Angles</small></h2>
+<div class="row"><div class="orig">ᴬ<sub>B</sub>R = ᴬ<sub>B′</sub>R ᴮ′<sub>B″</sub>R ᴮ″<sub>B</sub>R = R<sub>Z</sub>(α)R<sub>Y</sub>(β)R<sub>X</sub>(γ). The resulting R is exactly the same as XYZ fixed angles!</div><div class="exp">자기 축이면 <b>나중에 돌린 것을 오른쪽에</b> 붙인다. Z 먼저 → Z가 맨 왼쪽. 결과가 31쪽과 완전히 같다.</div></div>
+<div class="key"><b>핵심</b> <b>고정축 = 왼쪽에 곱하기. 자기 축 = 오른쪽에 곱하기.</b><br>그래서 <b>X-Y-Z 고정각 = Z-Y-X 오일러각</b> (순서를 거꾸로 읽은 것).</div>
+<div class="note"><b>필기</b> Z-Y-X에 동그라미와 <span class="hand">주로 사용</span>.</div>
+<div class="exam"><b>시험</b> <b>2026 중간 3번</b>: 같은 R을 두 방식으로 풀게 했다. 두 답이 같다는 걸 알면 (2)는 거저다.</div>
+<h2 id="s34">34쪽<small>Z-Y-Z Euler Angles</small></h2>
+<div class="row"><div class="orig">R = R<sub>Z</sub>(α)R<sub>Y</sub>(β)R<sub>Z</sub>(γ) = [cαcβcγ−sαsγ, −cαcβsγ−sαcγ, cαsβ; sαcβcγ+cαsγ, −sαcβsγ+cαcγ, sαsβ; −sβcγ, sβsγ, cβ]. β = −atan2(√(r₃₁²+r₃₁²), r₃₃), α = atan2(r₂₃/sinβ, r₁₃/sinβ), γ = atan2(r₃₂/sinβ, −r₃₁/sinβ)</div><div class="exp">깨끗한 칸은 <b>마지막 행과 마지막 열</b>이다. <span class="eq">r<sub>33</sub> = cβ</span>. 로봇 손목(Ch.5)이 이 모양이라 중요하다.</div></div>
+<div class="only"><b>필기·자료 바로잡기</b> β 식에 오류가 둘이다. ① 앞의 <b>마이너스는 없어야</b> 하고 ② 루트 안은 r₃₁²+<b>r₃₂²</b>이다.<br><span class="eq">β = atan2(√(r<sub>31</sub><sup>2</sup>+r<sub>32</sub><sup>2</sup>), r<sub>33</sub>)</span>. 앞에 −를 붙인 것은 "나머지 한 해"를 구할 때다.</div>
+<h2 id="s35">35쪽<small>Axis-Angle rotation</small></h2>
+<div class="row"><div class="orig">R<sub>K</sub>(θ): (Unit vector K̂, rotation angle θ) Or non-unit vector K (where |K| = θ)</div><div class="exp">어떤 회전이든 <b>축 하나를 잡고 한 번</b> 돌린 것과 같다(오일러의 정리). 축 방향 2개 + 각도 1개 = 숫자 3개.</div></div>
+<div class="note"><b>필기</b> R<sub>x</sub>, R<sub>y</sub>, R<sub>z</sub> 아래에 <span class="hand">확장 ⇒ 임의의 축 회전</span>. 맞다.</div>
+<h2 id="s36">36쪽<small>축-각도 ↔ 회전행렬</small></h2>
+<div class="row"><div class="orig">Axis-angle to rotation matrix: Rot(ω̂, θ) = [cθ+ω₁²(1−cθ), ω₁ω₂(1−cθ)−ω₃sθ, ω₁ω₃(1−cθ)+ω₂sθ; ω₁ω₂(1−cθ)+ω₃sθ, cθ+ω₂²(1−cθ), ω₂ω₃(1−cθ)−ω₁sθ; ω₁ω₃(1−cθ)−ω₂sθ, ω₂ω₃(1−cθ)+ω₁sθ, cθ+ω₃²(1−cθ)] (Rodrigues' formula). Rotation matrix to axis-angle: θ = Acos((r₁₁+r₂₂+r₃₃−1)/2), K̂ = (1/2sinθ)[r₃₂−r₂₃; r₁₃−r₃₁; r₂₁−r₁₂]</div><div class="exp">R에서 각도는 <b>대각선 합</b>으로, 축은 <b>대칭 위치 칸의 차</b>로 꺼낸다.</div></div>
+<div class="eqb">θ = cos<sup>−1</sup><span class="f"><i>r<sub>11</sub>+r<sub>22</sub>+r<sub>33</sub>−1</i><i>2</i></span></div>
+<div class="exam"><b>θ = 180°면 공식이 안 된다</b> sinθ = 0이라 0으로 나누게 된다. 이때는 <b><span class="eq">KK<sup>T</sup> = <span class="f"><i>R+I</i><i>2</i></span></span></b>를 쓴다. 대각선이 축 성분의 제곱이다. 중간고사 2번 (2)가 정확히 이 경우였다.</div>
+<h2 id="s37">37쪽<small>Review</small></h2>
+<div class="row"><div class="orig">Mappings / Transform arithmetic / Fixed-angles and Euler angle notation / Axis-angle rotation</div><div class="exp">여기까지가 중간고사의 절반이다.</div></div>
+<div class="note"><b>필기</b> T 행렬의 구역(R 3×3, P 3×1, 0, 1)을 다시 그렸다.</div>
+<h2 id="e0">한 장 요약<small>오픈북이면 이것만 들고 간다</small></h2>
+<div class="tw"><table><tr><th>하고 싶은 것</th><th>식</th></tr><tr><td>이어 붙이기</td><td><span class="eq"><sup>A</sup><sub>C</sub>T = <sup>A</sup><sub>B</sub>T·<sup>B</sup><sub>C</sub>T</span> → R₁R₂, R₁p₂+p₁</td></tr><tr><td>뒤집기</td><td>[Rᵀ | −Rᵀp]</td></tr><tr><td>고정축 회전 추가</td><td>왼쪽에 곱하기</td></tr><tr><td>자기 축 회전 추가</td><td>오른쪽에 곱하기</td></tr><tr><td>XYZ 고정 = ZYX 오일러</td><td><span class="eq">β = atan2(−r<sub>31</sub>, √(r<sub>11</sub><sup>2</sup>+r<sub>21</sub><sup>2</sup>))</span>, <span class="eq">α = atan2(r<sub>21</sub>, r<sub>11</sub>)</span>, <span class="eq">γ = atan2(r<sub>32</sub>, r<sub>33</sub>)</span></td></tr><tr><td>ZYZ 오일러</td><td><span class="eq">β = atan2(√(r<sub>31</sub><sup>2</sup>+r<sub>32</sub><sup>2</sup>), r<sub>33</sub>)</span>, <span class="eq">α = atan2(r<sub>23</sub>, r<sub>13</sub>)</span>, <span class="eq">γ = atan2(r<sub>32</sub>, −r<sub>31</sub>)</span></td></tr><tr><td>두 번째 해 (ZYX)</td><td>(α+180°, 180°−β, γ+180°)</td></tr><tr><td>두 번째 해 (ZYZ)</td><td>(α+180°, −β, γ+180°)</td></tr><tr><td>축-각도</td><td>대각선 합, 대칭 칸의 차</td></tr></table></div>
+<h2 id="e1">2026 중간고사 (학생 복원본)<small>2, 3, 4번</small></h2>
+<h3>2번 — 프레임 변환과 축-각도 (20점)</h3>
+<div class="sol"><div class="solh">문제</div>ᴬP = ᴮP = [1 −1 0]ᵀ, ᴬ<sub>C</sub>T = ᶜ<sub>B</sub>T. 세 프레임의 z축은 모두 위, {B}의 x, y축은 {A}와 반대 방향. (1) ᴬ<sub>B</sub>T (2) 그 회전을 Rot(ω̂, θ)로 (3) 가능한 ᴬ<sub>C</sub>T를 모두</div>
+<div class="sol"><div class="solh">풀이</div>(1) R의 열 = B의 축: x → (−1,0,0), y → (0,−1,0), z → (0,0,1), 즉 R<sub>z</sub>(180°)<br><span class="eq">p = <sup>A</sup>P − R·<sup>B</sup>P = (1,−1,0) − (−1,1,0) = (2,−2,0)</span></div>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;overflow-x:auto"><span class="eq"><sup>A</sup><sub>B</sub>T =</span><table style="width:auto;margin:0;border:0;border-left:2px solid #1a1a1a;border-right:2px solid #1a1a1a;border-radius:5px;background:none"><tr><td style="border:0;padding:3px 12px;text-align:center">−1</td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">2</td></tr><tr><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">−1</td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">−2</td></tr><tr><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">1</td><td style="border:0;padding:3px 12px;text-align:center">0</td></tr><tr><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">0</td><td style="border:0;padding:3px 12px;text-align:center">1</td></tr></table></div>
+<div class="sol"><div class="solh">풀이 (이어서)</div>(2) 대각선 합 = −1 → θ = 180°. 공식이 안 되니 (R+I)/2 = diag(0, 0, 1) → <b>Rot((0,0,1), 180°)</b><br>(3) <span class="eq"><sup>A</sup><sub>B</sub>T = <sup>A</sup><sub>C</sub>T·<sup>C</sup><sub>B</sub>T = (<sup>A</sup><sub>C</sub>T)<sup>2</sup></span>. "두 번 하면 180° 도는 회전"은 <b>90° 또는 −90°</b>.<br>위치: <span class="eq">R<sub>C</sub>p<sub>C</sub>+p<sub>C</sub> = (2,−2,0)</span><br>R<sub>z</sub>(90°): x−y = 2, x+y = −2 → <span class="eq">p<sub>C</sub> = (0,−2,0)</span><br>R<sub>z</sub>(−90°): x+y = 2, −x+y = −2 → <span class="eq">p<sub>C</sub> = (2,0,0)</span></div>
+<div class="exam"><b>"모두 구하시오"</b> 제곱근이 ±인 것처럼 <b>회전의 제곱근도 둘</b>이다(180° 차이). 하나만 쓰면 반만 맞는다.</div>
+<h3>3번 — 고정각과 오일러각 (15점)</h3>
+<div class="sol"><div class="solh">문제</div>R = [0 0 1; 1 0 0; 0 1 0]. (1) ROT<sub>XYZ</sub>(γ, β, α) (2) ROT<sub>ZYX</sub>(α, β, γ)일 때 각도</div>
+<div class="sol"><div class="solh">풀이</div><span class="eq">β = atan2(−0, √(0+1)) = 0°</span>, <span class="eq">α = atan2(1, 0) = 90°</span>, <span class="eq">γ = atan2(1, 0) = 90°</span><br>(1) <b>α = 90°, β = 0°, γ = 90°</b> (2) R = R<sub>z</sub>(α)R<sub>y</sub>(β)R<sub>x</sub>(γ)로 같은 식 → <b>같은 답</b><br>검산: R<sub>z</sub>(90°)R<sub>x</sub>(90°) = R ✓. 나머지 한 해는 (−90°, 180°, −90°)</div>
+<h3>4번 — 볼트 (10점)</h3>
+<div class="sol"><div class="solh">문제</div>ᴮ<sub>S</sub>T = [I | (400, 0, 100)], ˢ<sub>G</sub>T = [R<sub>z</sub>(90°) | (100, 100, 0)], ᴮ<sub>T</sub>T = [R<sub>x</sub>(180°) | (500, 100, 300)] mm. ᵀ<sub>G</sub>T는? (원본이 누락되어 같은 유형으로 채운 문제)</div>
+<div class="sol"><div class="solh">풀이</div>베이스에서 볼트: <span class="eq"><sup>B</sup><sub>G</sub>T = [R<sub>z</sub>(90°) | (500, 100, 100)]</span><br>위치: <span class="eq">R<sub>x</sub>(180°)<sup>T</sup>[(500,100,100)−(500,100,300)] = R<sub>x</sub>(180°)(0,0,−200) = </span> <b>(0, 0, 200) mm</b><br>방향: <span class="eq">R<sub>x</sub>(180°)<sup>T</sup>R<sub>z</sub>(90°)</span> = <b>[0 −1 0; −1 0 0; 0 0 −1]</b><br>해석: 손끝 바로 앞(z 방향) 200mm에 볼트가 있다.</div>
+<h2 id="e2">모의고사 중 3장 문제<small>1~3회</small></h2>
+<h3>1회 2번 — 90° 버전</h3>
+<div class="sol"><div class="solh">문제·풀이</div>{B} = {A}를 z로 90° 회전, ᴬP = (3,1,0), ᴮP = (1,−1,0). (1) ᴬ<sub>B</sub>T (2) ᴮ<sub>A</sub>T (3) ᴬ<sub>C</sub>T = ᶜ<sub>B</sub>T인 것 모두<br>(1) <span class="eq">p = (3,1,0)−(1,1,0) = (2,0,0)</span> (2) <span class="eq">[R<sub>z</sub>(−90°) | (0,2,0)]</span><br>(3) 45° → p = (1, −0.414, 0), 225° → p = (1, 2.414, 0)</div>
+<h3>1회 3번 — 두 번째 해까지</h3>
+<div class="sol"><div class="solh">풀이</div>R = [0.433 0.177 0.884; 0.25 0.919 −0.306; −0.866 0.354 0.354] → <b>(α, β, γ) = (30°, 60°, 45°)</b><br>β 범위 제한이 없으면 루트를 −로: <b>(−150°, 120°, −135°)</b></div>
+<h3>1회 4번, 2회 4번 — transform equation</h3>
+<div class="sol"><div class="solh">1회</div>ᴮ<sub>S</sub>T = [I|(600,200,0)], ˢ<sub>G</sub>T = [R<sub>z</sub>(90°)|(100,50,40)], ᴮ<sub>T</sub>T = [R<sub>x</sub>(180°)|(500,300,240)] → 위치 <b>(200, 50, 200)</b>, 방향 [0 −1 0; −1 0 0; 0 0 −1]</div>
+<div class="sol"><div class="solh">2회 (공구 보정)</div>공구 {T}를 구멍 {G}에 끼워 일치시켰다. <span class="eq"><sup>B</sup><sub>W</sub>T·<sup>W</sup><sub>T</sub>T = <sup>B</sup><sub>S</sub>T·<sup>S</sup><sub>G</sub>T</span> → <span class="eq"><sup>W</sup><sub>T</sub>T = (<sup>B</sup><sub>W</sub>T)<sup>−1</sup>·<sup>B</sup><sub>S</sub>T·<sup>S</sup><sub>G</sub>T</span><br>ᴮ<sub>W</sub>T = [R<sub>z</sub>(90°)|(400,300,500)], ᴮ<sub>S</sub>T = [I|(300,500,100)], ˢ<sub>G</sub>T = [R<sub>x</sub>(180°)|(100,0,200)] → 위치 <b>(200, 0, −200)</b>, 방향 [0 −1 0; −1 0 0; 0 0 −1]</div>
+<h3>2회 2번 — 축-각도</h3>
+<div class="sol"><div class="solh">풀이</div>R = [0 0 1; 1 0 0; 0 1 0]: 대각선 합 0 → θ = cos⁻¹(−½) = 120°, 축 = (1,1,1)/√3<br>같은 회전의 다른 표현: 축을 뒤집고 각도도 뒤집은 Rot(−(1,1,1)/√3, −120°)</div>
+<h3>2회 3번 — Z-Y-Z</h3>
+<div class="sol"><div class="solh">풀이</div>R = [−0.5 −0.433 0.75; 0.866 −0.25 0.433; 0 0.866 0.5] → <b>(30°, 60°, 90°)</b>, 나머지 <b>(−150°, −60°, −90°)</b><br>β = 0이면 R = R<sub>z</sub>(α+γ)라 α와 γ의 <b>합만</b> 정해진다(특이점).</div>
+<h3>3회 2번 — 그림에서 변환 읽기</h3>
+<div class="sol"><div class="solh">문제·풀이</div>4×3×2 직육면체. {A}는 원점, {B}는 (4,3,0)에서 x, y가 반대, {C}는 (4,0,2)에서 x가 위(z), y가 −y, z가 +x 방향.<br>ᴬ<sub>B</sub>T = [−1 0 0 4; 0 −1 0 3; 0 0 1 0; 0 0 0 1], ᴬ<sub>C</sub>T = [0 0 1 4; 0 −1 0 0; 1 0 0 2; 0 0 0 1]<br>ᴮ<sub>C</sub>T = (ᴬ<sub>B</sub>T)⁻¹ᴬ<sub>C</sub>T = [0 0 −1 0; 0 1 0 3; 1 0 0 2; 0 0 0 1]<br>ᴬ<sub>C</sub>R의 축-각도: 대각선 합 −1 → 180°, (R+I)/2에서 축 (1,0,1)/√2</div>
+<h3>3회 3번 (1)(2) — 특이점</h3>
+<div class="sol"><div class="solh">풀이</div>R = [0 0.5 0.866; 0 0.866 −0.5; −1 0 0]: r₃₁ = −1 → β = 90°, cosβ = 0<br>남은 칸이 r₁₂ = sin(γ−α), r₂₂ = cos(γ−α)뿐이라 <b>차이만</b> 정해진다. α = 0으로 두면 γ = 30°.</div>
+<h3>3회 4번 — 첨자 맞추기</h3>
+<div class="sol"><div class="solh">풀이</div>ᵁ<sub>A</sub>T, ᴮ<sub>A</sub>T, ᶜ<sub>U</sub>T가 주어지고 ᴮ<sub>C</sub>T를 구하라. <span class="eq"><sup>B</sup><sub>C</sub>T = <sup>B</sup><sub>A</sub>T·<sup>A</sup><sub>U</sub>T·<sup>U</sup><sub>C</sub>T = <sup>B</sup><sub>A</sub>T·(<sup>U</sup><sub>A</sub>T)<sup>−1</sup>·(<sup>C</sup><sub>U</sub>T)<sup>−1</sup></span><br>ᵁ<sub>A</sub>T = [R<sub>z</sub>(90°)|(2,0,1)], ᴮ<sub>A</sub>T = [R<sub>x</sub>(90°)|(0,1,3)], ᶜ<sub>U</sub>T = [I|(−1,2,0)] → <b>[0 1 0 −2; 0 0 −1 2; −1 0 0 4; 0 0 0 1]</b></div>
+<h2 id="e3">이 문서 읽는 법 · 출처<small>무엇을 보고 만들었나</small></h2>
+<div class="key"><b>정리</b> 원문은 Ch.3-2 강의자료 37쪽(영어 원문을 조금 줄임, 1~7쪽은 앞 자료와 겹쳐 묶음), 손글씨는 같은 자료의 수강생 필기에서 옮겼다. 중간고사는 학생이 기억으로 복원한 것이고, 4번은 같은 유형으로 채운 문제다. 숫자는 전부 코드로 다시 계산했다. 행렬은 [첫 행; 둘째 행; …] 순서로 적었다.</div>
+<div class="key"><b>바로잡은 곳 모음</b> 슬라이드: <b>31쪽 β = −atan2(−r₃₁, …) → atan2(−r₃₁, …)</b>, 32쪽 제목 Fixed → Euler, <b>34쪽 β = −atan2(√(r₃₁²+r₃₁²), r₃₃) → atan2(√(r₃₁²+r₃₂²), r₃₃)</b>. 필기에는 틀린 곳이 없었다.</div>
+<a class="top" href="#top">맨 위로</a>
+</div>
+</body>
+</html>
